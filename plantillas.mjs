@@ -14,7 +14,10 @@ function shell(cuerpo, { alto = 1350, transparente = false } = {}) {
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { width:1080px; height:${alto}px; overflow:hidden; }
   body {
-    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif;
+    /* Inter va detrás de la de Apple a propósito: en el Mac manda SF, y en Linux (GitHub
+       Actions) Inter es lo más parecido. Sin ella, Chromium caería a DejaVu y el render
+       cambiaría de un sitio a otro. */
+    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", "Inter", "Noto Sans", sans-serif;
     ${transparente ? 'background:transparent;' : `background:
       radial-gradient(ellipse 900px 600px at 85% -10%, rgba(59,130,246,.28), transparent 60%),
       radial-gradient(ellipse 700px 500px at 0% 110%, rgba(37,99,235,.20), transparent 60%),

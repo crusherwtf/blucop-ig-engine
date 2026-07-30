@@ -1,0 +1,22 @@
+name: Renovar el token de Meta
+
+# Domingos a las 20:00 UTC. El token dura 60 días y se renueva cada semana, así que
+# nunca llega a caducar aunque el Mac esté apagado meses.
+on:
+  schedule:
+    - cron: '0 20 * * 0'
+  workflow_dispatch:
+
+jobs:
+  refrescar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Renovar
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: node refrescar-token.mjs
