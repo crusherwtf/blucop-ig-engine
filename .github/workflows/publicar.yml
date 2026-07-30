@@ -1,9 +1,12 @@
 name: Publicación diaria en Instagram
 
-# 09:50 UTC = 11:50 en Madrid en horario de verano (10:50 en invierno: GitHub solo entiende UTC).
+# 10:20 UTC = 12:20 en Madrid (11:20 en invierno: GitHub solo entiende UTC).
+# Va MEDIA HORA DESPUÉS de la tarea del Mac (11:50) a propósito: si el Mac estaba encendido
+# y ya publicó, el candado compartido para esta ejecución; si estaba apagado, publica la nube.
+# Así hay dos oportunidades al día y ninguna carrera entre ambas.
 on:
   schedule:
-    - cron: '50 9 * * *'
+    - cron: '20 10 * * *'
   workflow_dispatch:
     inputs:
       ensayo:

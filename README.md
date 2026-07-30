@@ -56,3 +56,20 @@ cd ~/Projects/blucop-growth/ig-engine && ./motor.sh            # post del día
 node generar.mjs esquema 2026-08-09                            # un tipo/fecha concreto
 node publicar.mjs cola/2026-08-09-esquema                      # publicar una carpeta
 ```
+
+## Dónde corre esto (2026-07-30)
+
+Dos ejecuciones al día, con el mismo candado compartido en Supabase (`ig_engine_kv`):
+
+1. **Mac · 11:50** — tarea programada `blucop-ig-motor`. Solo si el ordenador está encendido.
+2. **GitHub Actions · 12:20** (10:20 UTC) — repo privado `crusherwtf/blucop-ig-engine`.
+   Si el Mac ya publicó, esta ejecución se para sola en el candado. Si el Mac estaba
+   apagado, publica ella. **Es la que garantiza que no falte ningún día.**
+
+El token de Meta y el estado (contenido usado, registro) viven en la tabla `ig_engine_kv`
+de Supabase, no en disco: por eso da igual desde qué máquina se ejecute.
+
+Único secreto en GitHub: `SUPABASE_ACCESS_TOKEN` (de él se saca todo lo demás).
+
+Para probar sin publicar: Actions → *Publicación diaria en Instagram* → *Run workflow*
+con **ensayo = true**. Deja las imágenes como artefacto descargable.
