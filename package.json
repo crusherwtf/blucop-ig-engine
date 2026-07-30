@@ -1,0 +1,10 @@
+{
+  "name": "blucop-ig-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Motor de publicaciones de Instagram de BluCop: genera y publica contenido automáticamente",
+  "dependencies": {
+    "playwright": "^1.61.1"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+cola/
+muestras/
+.media/
+estado.json
+registro.md
+*.log

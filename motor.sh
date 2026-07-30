@@ -1,0 +1,55 @@
+#!/bin/zsh
+# Motor diario de Instagram de BluCop: genera el post del día y lo publica.
+# Corre igual en el Mac (scheduled task) que en GitHub Actions: todo el estado
+# (token, contenido usado, registro de publicaciones) vive en Supabase.
+#
+# Salida 0 = publicado · 2 = sin token · 3 = reel no soportado por el feed · otro = error.
+set -e
+cd "$(dirname "$0")"
+source ~/.zshenv 2>/dev/null || true
+
+echo "── BluCop IG · $(date '+%Y-%m-%d %H:%M') ──"
+
+# Candado compartido: si ya hay publicación de hoy (la haya hecho quien la haya hecho), fuera.
+set +e
+node lib/candado.mjs
+YA=$?
+set -e
+[ "$YA" -eq 0 ] && exit 0
+
+CARPETA=$(node generar.mjs "$@")
+echo "Generado: $CARPETA"
+
+# Modo ensayo: genera y renderiza, pero no publica (se usa para probar el runner de CI).
+if [ -n "$IG_DRY_RUN" ]; then
+  echo "DRY_RUN: no se publica. Ficheros en $CARPETA"
+  exit 0
+fi
+
+# Vía 1: API oficial de Instagram — carruseles completos y reels.
+# OJO: tras un `if` fallido zsh pone $? a 0, así que hay que capturar el código
+# ejecutando el comando fuera de la condición (si no, un fallo se lee como éxito).
+set +e
+node publicar.mjs "$CARPETA"
+COD=$?
+set -e
+[ "$COD" -eq 0 ] && exit 0
+
+# Vía 2 (red de seguridad): feed RSS público → Zap "BluCop IG diario" publica en ≤15 min.
+# Solo imagen simple: con un reel sale 3 y hay que subirlo a mano.
+echo ""
+echo "⚠️  La API falló (código $COD). Probando la red de seguridad del feed…"
+set +e
+node feed.mjs "$CARPETA"
+CODFEED=$?
+set -e
+if [ "$CODFEED" -eq 0 ]; then
+  echo ""
+  echo "✓ En el feed. El Zap lo publica en @blucop_app en menos de 15 minutos."
+  exit 0
+fi
+
+echo ""
+echo "⚠️  NO SE HA PUBLICADO NADA (ni API ni feed)."
+echo "    El post de hoy está listo en: $CARPETA"
+exit $CODFEED
