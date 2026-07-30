@@ -1,5 +1,6 @@
-#!/bin/zsh
+#!/usr/bin/env bash
 # Motor diario de Instagram de BluCop: genera el post del día y lo publica.
+# (bash, no zsh: los runners de GitHub Actions no traen zsh instalado.)
 # Corre igual en el Mac (scheduled task) que en GitHub Actions: todo el estado
 # (token, contenido usado, registro de publicaciones) vive en Supabase.
 #
