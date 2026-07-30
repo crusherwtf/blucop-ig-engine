@@ -12,11 +12,14 @@ source ~/.zshenv 2>/dev/null || true
 echo "── BluCop IG · $(date '+%Y-%m-%d %H:%M') ──"
 
 # Candado compartido: si ya hay publicación de hoy (la haya hecho quien la haya hecho), fuera.
-set +e
-node lib/candado.mjs
-YA=$?
-set -e
-[ "$YA" -eq 0 ] && exit 0
+# En modo ensayo no aplica: ahí no se publica, así que no hay nada que duplicar.
+if [ -z "$IG_DRY_RUN" ]; then
+  set +e
+  node lib/candado.mjs
+  YA=$?
+  set -e
+  [ "$YA" -eq 0 ] && exit 0
+fi
 
 CARPETA=$(node generar.mjs "$@")
 echo "Generado: $CARPETA"
