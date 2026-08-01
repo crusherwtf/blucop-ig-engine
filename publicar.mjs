@@ -56,15 +56,39 @@ async function graph(ruta, params) {
   return json;
 }
 
-async function esperarContenedor(id, minutos = 6) {
+const pausa = ms => new Promise(r => setTimeout(r, ms));
+
+// Meta procesa TODOS los contenedores en segundo plano, no solo los de vídeo: publicar
+// antes de tiempo devuelve 9007/2207027 "Media ID is not available" (nos pasó el 2026-08-01
+// con un carrusel). Así que se espera a FINISHED siempre: hijos, carrusel, imagen y reel.
+async function esperarContenedor(id, { minutos = 6, etiqueta = 'contenedor' } = {}) {
   for (let i = 0; i < minutos * 12; i++) {
     const res = await fetch(`${GRAPH}/${id}?fields=status_code&access_token=${token}`);
-    const { status_code } = await res.json();
-    if (status_code === 'FINISHED') return;
-    if (status_code === 'ERROR') throw new Error('El contenedor de vídeo falló al procesarse');
-    await new Promise(r => setTimeout(r, 5000));
+    const json = await res.json();
+    if (json.error) throw new Error(`Estado del ${etiqueta} ${id}: ${JSON.stringify(json.error)}`);
+    const estado = json.status_code;
+    if (estado === 'FINISHED' || estado === 'PUBLISHED') return;
+    if (estado === 'ERROR' || estado === 'EXPIRED') throw new Error(`El ${etiqueta} ${id} terminó en ${estado}`);
+    // Si la API no informa del estado, un margen corto y adelante (lo cubre el reintento de publicar).
+    if (!estado) { await pausa(5000); return; }
+    await pausa(5000);
   }
-  throw new Error('Timeout esperando el procesado del vídeo');
+  throw new Error(`Timeout esperando a que Meta procese el ${etiqueta} ${id}`);
+}
+
+// Cinturón y tirantes: aunque el contenedor diga FINISHED, media_publish puede seguir
+// contestando "no está listo" unos segundos. Se reintenta solo en ese caso concreto.
+async function publicar(creationId) {
+  for (let intento = 1; ; intento++) {
+    try {
+      return await graph(`${igUser}/media_publish`, { creation_id: creationId });
+    } catch (e) {
+      const noListo = /2207027|"code":9007|Media ID is not available/.test(String(e.message));
+      if (!noListo || intento >= 6) throw e;
+      console.error(`media_publish: aún no está listo (intento ${intento}/6), reintento en 15 s…`);
+      await pausa(15000);
+    }
+  }
 }
 
 let igUser = envDeZshenv('META_IG_USER_ID');
@@ -84,22 +108,32 @@ if (meta.formato === 'carrusel') {
   const hijos = [];
   for (const u of urls) {
     const h = await graph(`${igUser}/media`, { image_url: u, is_carousel_item: 'true' });
+    await esperarContenedor(h.id, { minutos: 2, etiqueta: 'slide' });
     hijos.push(h.id);
   }
   creacion = await graph(`${igUser}/media`, {
     media_type: 'CAROUSEL', children: hijos.join(','), caption: meta.caption,
   });
+  await esperarContenedor(creacion.id, { minutos: 3, etiqueta: 'carrusel' });
 } else if (meta.formato === 'imagen') {
   const url = await subir(meta.slides[0], clave);
   creacion = await graph(`${igUser}/media`, { image_url: url, caption: meta.caption });
+  await esperarContenedor(creacion.id, { minutos: 2, etiqueta: 'imagen' });
 } else if (meta.formato === 'reel') {
   const url = await subir(meta.video, clave);
   creacion = await graph(`${igUser}/media`, { media_type: 'REELS', video_url: url, caption: meta.caption });
-  await esperarContenedor(creacion.id);
+  await esperarContenedor(creacion.id, { etiqueta: 'reel' });
 } else {
   throw new Error(`Formato desconocido: ${meta.formato}`);
 }
 
-const publicado = await graph(`${igUser}/media_publish`, { creation_id: creacion.id });
+// Ensayo: crea y espera los contenedores pero NO publica (para probar el arreglo sin
+// gastar el post del día).  IG_SIN_PUBLICAR=1 node publicar.mjs cola/<carpeta>
+if (process.env.IG_SIN_PUBLICAR) {
+  console.log(`ENSAYO ✓ contenedor listo (${meta.formato}) → ${creacion.id}. No se publica.`);
+  process.exit(0);
+}
+
+const publicado = await publicar(creacion.id);
 await anotarPublicacion({ carpeta: path.basename(carpeta), formato: meta.formato, via: 'api', media_id: publicado.id });
 console.log(`PUBLICADO ✓ ${path.basename(carpeta)} → media ${publicado.id}`);
