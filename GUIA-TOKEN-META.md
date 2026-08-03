@@ -50,6 +50,12 @@ exige que el dueño de la cuenta autorice el acceso; no puedo hacerlo yo por ti)
    (empieza por `IG...`, es de larga duración: 60 días).
    - Asegúrate de que los permisos incluyen `instagram_business_content_publish`
      (vienen marcados por defecto en ese flujo).
+   - **Y también `instagram_business_manage_insights`**, que NO viene por defecto: hay que
+     añadirlo a mano en **Permisos y funciones** antes de generar el token. Sin él,
+     `/{media-id}/insights` responde `Application does not have permission` (código 10) y
+     nos quedamos sin alcance, guardados ni visitas al perfil — es decir, sin forma de saber
+     si un post funciona. Los likes solos no valen: con pocos seguidores son todo ruido.
+     Si el token ya está generado sin este permiso, hay que añadirlo y **regenerar el token**.
 
 4. **Guárdalo en el Mac**: añade esta línea a `~/.zshenv`:
 

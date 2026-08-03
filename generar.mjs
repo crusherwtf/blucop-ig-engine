@@ -15,8 +15,12 @@ import {
 import * as T from './plantillas.mjs';
 import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO } from './copys.mjs';
 
-// Lunes→domingo. El reel del miércoles alterna pregunta-en-vídeo y anuncio montado.
-const TIPO_POR_DIA = { 1: 'pregunta', 2: 'sabias', 3: 'reel', 4: 'psico', 5: 'pregunta_dificil', 6: 'esquema', 0: 'reto' };
+// Lunes→domingo. Desde el 2026-08-03: 4 reels y 3 estáticos por semana.
+// Antes era 1 reel de 7, y con 129 publicaciones la cuenta seguía en 15 seguidores: los
+// carruseles de texto se enseñan sobre todo a quien ya te sigue, mientras que los reels son
+// casi la única superficie de descubrimiento que le queda a Instagram. No se pierde contenido
+// (el reel ES una pregunta real, la misma que salía en 'pregunta'), cambia el envoltorio.
+const TIPO_POR_DIA = { 1: 'reel', 2: 'sabias', 3: 'reel', 4: 'psico', 5: 'reel', 6: 'esquema', 0: 'reel' };
 
 // Los vídeos base viven en el Escritorio del Mac y, como respaldo, en el bucket
 // `ig-posts/media/` (para que el motor también funcione desde GitHub Actions).
@@ -32,9 +36,11 @@ let tipo = process.argv[2] && process.argv[2] !== 'auto' ? process.argv[2] : TIP
 const rng = rngConSemilla(fecha + tipo);
 const estado = await leerEstado();
 
-// El miércoles alterna: pregunta en vídeo ↔ uno de los anuncios ya montados.
+// Uno de cada cuatro reels es un anuncio ya montado; los otros tres son pregunta en vídeo.
+// La proporción importa: solo hay 4 anuncios (ANUNCIOS), así que al 50% se repetirían cada
+// dos semanas. Las preguntas en vídeo salen de un pozo de decenas de miles y no se agotan.
 if (tipo === 'reel') {
-  tipo = estado.reel_idx % 2 === 0 ? 'reel' : 'reel_anuncio';
+  tipo = estado.reel_idx % 4 === 3 ? 'reel_anuncio' : 'reel';
   estado.reel_idx++;
 }
 
