@@ -18,5 +18,6 @@ jobs:
           node-version: '22'
       - name: Renovar
         env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: node refrescar-token.mjs
