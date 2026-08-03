@@ -20,7 +20,13 @@ import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT,
 // carruseles de texto se enseñan sobre todo a quien ya te sigue, mientras que los reels son
 // casi la única superficie de descubrimiento que le queda a Instagram. No se pierde contenido
 // (el reel ES una pregunta real, la misma que salía en 'pregunta'), cambia el envoltorio.
-const TIPO_POR_DIA = { 1: 'reel', 2: 'sabias', 3: 'reel', 4: 'psico', 5: 'reel', 6: 'esquema', 0: 'reel' };
+const TIPO_POR_DIA = { 1: 'reel', 2: 'estatico', 3: 'reel', 4: 'estatico', 5: 'reel', 6: 'estatico', 0: 'reel' };
+
+// Los tres días estáticos rotan sobre este pozo, en vez de estar clavados a un día fijo.
+// Así se pueden probar tipos nuevos sin quitarle sitio a los reels: con 5 tipos y 3 huecos
+// por semana, el ciclo completo tarda 5 semanas y cada tipo cae en días distintos.
+// `concepto` y `tres_claves` entraron el 2026-08-03 y salen de la tabla `flashcards`.
+const POOL_ESTATICO = ['sabias', 'psico', 'esquema', 'concepto', 'tres_claves'];
 
 // Los vídeos base viven en el Escritorio del Mac y, como respaldo, en el bucket
 // `ig-posts/media/` (para que el motor también funcione desde GitHub Actions).
@@ -33,6 +39,13 @@ const VIDEO_DEMO = 'blucop-app-demo.mp4';
 const fecha = process.argv[3] ?? hoyMadrid();
 const diaSemana = new Date(fecha + 'T12:00:00').getDay();
 let tipo = process.argv[2] && process.argv[2] !== 'auto' ? process.argv[2] : TIPO_POR_DIA[diaSemana];
+
+// Día estático: se elige por el número de día absoluto, no por el de la semana, para que la
+// rotación avance de verdad (si fuese por día de la semana, el martes sería siempre el mismo).
+if (tipo === 'estatico') {
+  const dias = Math.floor(Date.parse(fecha + 'T12:00:00Z') / 86400000);
+  tipo = POOL_ESTATICO[dias % POOL_ESTATICO.length];
+}
 const rng = rngConSemilla(fecha + tipo);
 const estado = await leerEstado();
 
@@ -85,6 +98,91 @@ async function traerSabias() {
   const texto = pagina.split('\n').map(l => l.replace(/^-\s*/, '').trim()).filter(Boolean).join(' · ');
   estado.usadas_sabias.push(f.id);
   return { texto, tema: `Tema ${f.tema_numero} · ${f.titulo.replace(/^Conceptos clave\s*[\d.]*\s*/i, '')}` };
+}
+
+// Las flashcards (`concepto_titulo` → `respuesta_texto`) ya vienen en formato pregunta/respuesta,
+// así que sirven tal cual. Se filtra por longitud para que quepa en el lienzo sin recortar sentido.
+async function traerConcepto() {
+  const usadas = estado.usadas_conceptos.length
+    ? `and id not in (${estado.usadas_conceptos.map(id => `'${id}'`).join(',')})` : '';
+  const filas = await sql(`
+    select id, concepto_titulo, respuesta_texto, norma_referencia, tema_numero
+    from flashcards
+    where activo and coalesce(validada, true)
+      and length(concepto_titulo) between 12 and 70
+      and length(respuesta_texto) between 60 and 320 ${usadas}
+    order by random() limit 1;`);
+  const f = filas[0];
+  if (!f) throw new Error('Sin conceptos candidatos');
+  estado.usadas_conceptos.push(f.id);
+  return {
+    titulo: f.concepto_titulo.trim(),
+    respuesta: f.respuesta_texto.trim(),
+    norma: (f.norma_referencia ?? '').trim(),
+    tema: f.tema_numero,
+  };
+}
+
+const TITULARES_CLAVES = [
+  'Lo que no puedes fallar',
+  'Tres que caen y se olvidan',
+  'Repaso de 30 segundos',
+  'Si te sabes estas tres, vas bien',
+];
+
+// Tres flashcards del MISMO subtema: el valor del post está en que las tres vayan juntas.
+async function traerTresClaves() {
+  // Las tres van del MISMO subtema, no solo del mismo tema: si no, salen tres claves que no
+  // pegan entre sí bajo un titular que solo describe a una (pasó con el tema 19: titular de
+  // armas y claves de resistencia y desórdenes).
+  // Sin CTE a propósito: `ig_sql` solo acepta consultas que empiecen por SELECT.
+  const filas = await sql(`
+    select f.id, f.concepto_titulo, f.respuesta_texto, f.tema_numero, f.subtema_codigo
+    from flashcards f
+    where f.activo and coalesce(f.validada, true)
+      and length(f.concepto_titulo) between 12 and 58
+      and length(f.respuesta_texto) between 50 and 190
+      and f.subtema_codigo = (
+        select subtema_codigo from flashcards
+        where activo and coalesce(validada, true) and subtema_codigo is not null
+          and length(concepto_titulo) between 12 and 58
+          and length(respuesta_texto) between 50 and 190
+        group by subtema_codigo having count(*) >= 3
+        order by random() limit 1)
+    order by random() limit 10;`);
+  if (filas.length < 3) throw new Error('Sin subtema con 3 conceptos candidatos');
+
+  // Dentro de un subtema hay flashcards que dicen casi lo mismo con otro título (dos claves
+  // repitiendo "la soberanía reside en el pueblo español" quedaba fatal). Se piden 10 y se
+  // eligen 3 que no se solapen: si comparten más de la mitad de las palabras largas, fuera.
+  const palabras = s => new Set(String(s).toLowerCase().normalize('NFD')
+    .replace(/[̀-ͯ]/g, '').match(/[a-z]{5,}/g) ?? []);
+  const solapan = (a, b) => {
+    const [x, y] = [palabras(a), palabras(b)];
+    if (!x.size || !y.size) return false;
+    const comunes = [...x].filter(p => y.has(p)).length;
+    return comunes / Math.min(x.size, y.size) > 0.5;
+  };
+  const elegidas = [];
+  for (const f of filas) {
+    if (elegidas.some(e => solapan(e.respuesta_texto, f.respuesta_texto))) continue;
+    elegidas.push(f);
+    if (elegidas.length === 3) break;
+  }
+  // Si el subtema entero es repetitivo, se completa con lo que haya antes que fallar.
+  for (const f of filas) { if (elegidas.length === 3) break; if (!elegidas.includes(f)) elegidas.push(f); }
+  filas.length = 0;
+  filas.push(...elegidas);
+  // El titular NO sale de `resumenes`: su numeración de subtemas no coincide con la de
+  // `flashcards`, así que el título acababa prometiendo otra materia (salió "Economía y
+  // Hacienda" encabezando tres claves sobre el Gobierno). Mejor un titular neutro y honesto
+  // que uno concreto y equivocado: lo que da valor al post son las tres claves.
+  filas.forEach(f => estado.usadas_conceptos.push(f.id));
+  return {
+    tema: filas[0].tema_numero,
+    titulo: elegir(TITULARES_CLAVES, rng),
+    claves: filas.map(f => ({ titulo: f.concepto_titulo.trim(), respuesta: f.respuesta_texto.trim() })),
+  };
 }
 
 async function traerEsquema() {
@@ -209,6 +307,20 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   guardarMeta({ formato: 'carrusel', slides: conCierre(['1-psico.jpg', '2-solucion.jpg']),
     respuesta_correcta: String(reto.solucion),
     caption: montarCaption(elegir(GANCHOS.psico, rng)) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'concepto') {
+  const c = await traerConcepto();
+  await renderizar([T.slideConcepto(c), T.slideConceptoRespuesta(c), T.slideCierre('concepto', { plazas, dato: '3.891 conceptos con su definición' })],
+    ['1-concepto.jpg', '2-respuesta.jpg', CIERRE]);
+  guardarMeta({ formato: 'carrusel', slides: conCierre(['1-concepto.jpg', '2-respuesta.jpg']),
+    caption: montarCaption(elegir(GANCHOS.concepto, rng)) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'tres_claves') {
+  const t = await traerTresClaves();
+  await renderizar([T.slideTresClaves(t), T.slideCierre('tres_claves', { plazas, dato: 'el temario completo, tema a tema' })],
+    ['1-claves.jpg', CIERRE]);
+  guardarMeta({ formato: 'carrusel', slides: conCierre(['1-claves.jpg']),
+    caption: montarCaption(elegir(GANCHOS.tres_claves, rng), `📚 Tema ${t.tema}`) + '\n\n' + bloqueFinal });
 
 } else if (tipo === 'esquema') {
   const esq = await traerEsquema();

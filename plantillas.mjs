@@ -153,6 +153,50 @@ export function slideEsquema(esq) {
     ${pie('🔖 Guárdalo · <strong>330 esquemas más</strong> en blucop.es')}`);
 }
 
+// ── Concepto (flashcard): tapa el móvil y defínelo ─────────────────────────
+// Dos slides con la misma estructura a propósito: el ojo ya sabe dónde mirar en la
+// segunda y la comparación pregunta/respuesta es inmediata.
+export function slideConcepto(c) {
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia" style="margin-top:0;">DEFÍNELO SIN MIRAR 🤔</div>
+      <div class="titulo" style="font-size:${c.titulo.length > 52 ? 60 : 72}px; margin-top:48px;">${escaparHtml(c.titulo)}</div>
+      <div style="margin-top:52px; font-size:31px; font-weight:700; color:#8FAEE8;">📚 Tema ${c.tema}${c.norma ? ` · ${escaparHtml(recortar(c.norma, 46))}` : ''}</div>
+    </div>
+    ${pie('Piénsalo 5 segundos', 'Respuesta')}`);
+}
+
+export function slideConceptoRespuesta(c) {
+  const t = c.respuesta;
+  return shell(`${cabecera()}
+    <div class="insignia verde">LA RESPUESTA</div>
+    <div class="titulo" style="font-size:${c.titulo.length > 52 ? 50 : 58}px; margin-top:40px;">${escaparHtml(c.titulo)}</div>
+    <div style="margin-top:44px; padding:38px 42px; border-radius:26px; background:rgba(30,64,175,.28); border-left:6px solid #60A5FA;
+      font-size:${t.length > 260 ? 30 : 35}px; line-height:1.5; color:#DBEAFE; font-weight:600;">${escaparHtml(t)}</div>
+    ${pie('<strong>3.891 conceptos</strong> como este en blucop.es')}`);
+}
+
+// ── Tres claves de un tema ─────────────────────────────────────────────────
+export function slideTresClaves(t) {
+  // Tope duro de longitud: tres bloques de texto largo se salen del lienzo.
+  const carga = t.claves.reduce((n, c) => n + c.titulo.length + c.respuesta.length, 0);
+  const fTit = carga > 700 ? 32 : 37;
+  const fTxt = carga > 700 ? 26 : 29;
+  const filas = t.claves.map((c, i) => `
+    <div style="display:flex; gap:24px; align-items:flex-start; padding-bottom:30px;">
+      <div style="min-width:56px; height:56px; border-radius:50%; background:linear-gradient(135deg,#1D4ED8,#3B82F6);
+        display:flex; align-items:center; justify-content:center; font-weight:800; font-size:28px; margin-top:2px;">${i + 1}</div>
+      <div>
+        <div style="font-size:${fTit}px; font-weight:800; line-height:1.3;">${escaparHtml(c.titulo)}</div>
+        <div style="font-size:${fTxt}px; font-weight:600; line-height:1.45; color:#C7D8F8; margin-top:10px;">${escaparHtml(c.respuesta)}</div>
+      </div></div>`).join('');
+  return shell(`${cabecera()}
+    <div class="insignia">3 CLAVES DEL TEMA ${t.tema} 📌</div>
+    <div class="titulo" style="font-size:58px;">${escaparHtml(t.titulo)}</div>
+    <div style="display:flex; flex-direction:column; margin-top:44px;">${filas}</div>
+    ${pie('🔖 Guárdalo · <strong>temario completo</strong> en blucop.es')}`);
+}
+
 // ── Reto Fundadores (domingo) ──────────────────────────────────────────────
 export function slideReto(plazas) {
   return shell(`${cabecera()}
@@ -176,6 +220,8 @@ const CIERRES = {
   sabias:    { titulo: 'Esto cae. Y lo olvidarás', razon: 'Guárdalo ahora y repásalo en frío dentro de una semana.' },
   esquema:   { titulo: 'Un tema en una pantalla', razon: 'Guárdalo: es el repaso de 30 segundos antes de dormir.' },
   reto:      { titulo: 'Tu nota real, sin excusas', razon: 'Saber por dónde vas es la mitad del trabajo.' },
+  concepto:  { titulo: 'Saberlo no es definirlo', razon: 'En el test te piden la palabra exacta, no la idea aproximada.' },
+  tres_claves: { titulo: 'Lo mínimo, bien llevado', razon: 'Tres ideas firmes valen más que treinta páginas releídas.' },
 };
 
 export function slideCierre(tipo, { plazas = null, dato = null } = {}) {

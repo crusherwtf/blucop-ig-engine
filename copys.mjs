@@ -4,8 +4,12 @@
 // "… más". Los ganchos van cortos A PROPÓSITO: si el gancho se corta, no engancha.
 
 export const GANCHOS = {
+  // OJO: nada de porcentajes inventados ("el 80% falla", "solo 2 de cada 10 aciertan").
+  // El gancho se elige al azar, sin relación con la pregunta, así que esos datos eran
+  // falsos: no hay estadística de aciertos por pregunta (la tabla `resultados` tiene
+  // ~235 filas). Una marca que vende preparación no puede publicar cifras que se inventa.
   pregunta: [
-    'El 80% falla esta pregunta 👇',
+    'De las que más se fallan 👇',
     'Cayó en el examen oficial 👇',
     'Pregunta real. ¿La tienes?',
     '¿La aciertas a la primera?',
@@ -14,9 +18,21 @@ export const GANCHOS = {
   ],
   pregunta_dificil: [
     'La trampa está en una palabra ⚠️',
-    'Solo 2 de cada 10 la aciertan.',
+    'Esta se falla por leer rápido.',
     'Esta separa a los que aprueban.',
     'Nivel examen real. Sin ayudas 👀',
+  ],
+  concepto: [
+    '¿Sabrías definirlo sin mirar? 👇',
+    'Si dudas aquí, te cuesta el tema.',
+    'Concepto que cae y nadie repasa 👇',
+    'Tápalo y respóndelo de memoria.',
+  ],
+  tres_claves: [
+    'Tres cosas que caen SIEMPRE 📌',
+    'Si te sabes estas tres, vas bien.',
+    'El tema resumido en 3 puntos 👇',
+    'Lo mínimo que tienes que llevar.',
   ],
   sabias: [
     'Esto cae más de lo que crees 👇',
@@ -83,6 +99,16 @@ export const CONTEXTO = {
     'Temario, test, psicotécnicos y un preparador con IA en el mismo sitio.',
     'Lo que llevas bien y lo que no, medido. Sin autoengaños.',
   ],
+  concepto: [
+    'Reconocerlo es fácil; definirlo con precisión es lo que puntúa.',
+    'En el test no te piden la idea: te piden la palabra exacta.',
+    'Si lo puedes explicar en voz alta, lo llevas. Si no, repásalo.',
+  ],
+  tres_claves: [
+    'No es todo el tema. Es lo que no te puedes permitir fallar.',
+    'Tres ideas hoy valen más que releer treinta páginas mañana.',
+    'Repásalas en voz alta antes de dormir y mañana siguen ahí.',
+  ],
 };
 
 // Pregunta abierta final: los comentarios son la señal más rápida de alcance.
@@ -94,6 +120,8 @@ export const PIE_ENGAGEMENT = {
   esquema: '💬 ¿Qué tema quieres que resuma el próximo?',
   reto: '🎯 Haz el simulacro y comenta tu nota /10. Honestidad de opositor.',
   reel: '💬 ¿Qué parte del temario llevas peor? Te leo.',
+  concepto: '💬 Defínelo en comentarios ANTES de deslizar. A ver quién lo clava.',
+  tres_claves: '💬 ¿Añadirías una cuarta? Dila en comentarios.',
 };
 
 // CTA de guardado: es la acción que más pesa para que el post siga circulando.
@@ -105,6 +133,8 @@ export const GUARDADO = {
   esquema: '🔖 Guárdalo y mándaselo a tu compañero de academia.',
   reto: '🔖 Guárdalo y compara tu nota dentro de un mes.',
   reel: '🔖 Guárdalo si vas en serio con la convocatoria.',
+  concepto: '🔖 Guárdalo: estos son los que se caen la semana antes.',
+  tres_claves: '🔖 Guárdalo para el repaso de la noche anterior.',
 };
 
 export const CTAS = [
