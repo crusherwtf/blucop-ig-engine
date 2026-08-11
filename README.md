@@ -12,16 +12,19 @@ en vídeo) y 3 días de estáticos que rotan sobre el pozo `POOL_ESTATICO` de `g
 (`sabias`, `psico`, `esquema`, `concepto`, `tres_claves`). Motivo del cambio: las métricas
 del 9-ago (un reel alcanza ~9× más que un carrusel en esta cuenta).
 
-**Tarde (~21:00, DÍAS ALTERNOS, desde el 2026-08-11).** Tipo `motivacion`: reel de 6 s
-con una frase de mentalidad de opositor (banco `FRASES_MOTIVACION` en `copys.mjs`, frases
-propias, sin citas ajenas ni datos inventados) en grande sobre uno de los **6 fondos de
-marca** de `fondoMotivacion` en `plantillas.mjs` (aurora, haz de luz, motas, ondas,
-anillos, trazado — solo CSS/SVG determinista, mismo render en Mac y Linux), animado con
-Ken Burns (zoompan; variantes pares acercan, impares alejan). Nada de b-roll del anuncio:
-el usuario lo descartó el mismo 11-ago; del anuncio cinematográfico solo queda la MÚSICA
-(ventana instrumental desde 4.6 s). Es la pata emocional del calendario (todo lo demás es
-técnico). La cadencia "un día sí, un día no" la decide `lib/candado.mjs tarde` (días
-absolutos pares), no el cron: así Mac y nube nunca discrepan sobre si hoy toca.
+**Tarde (~21:00, DÍAS ALTERNOS, desde el 2026-08-11).** Tipo `motivacion`: IMAGEN 4:5
+(1080x1350) con una frase de mentalidad de opositor (banco `FRASES_MOTIVACION` en
+`copys.mjs`, frases propias, sin citas ajenas ni datos inventados) en grande sobre un
+fondo del pozo `marca/fondos-ia/` — 12 escenas generadas con ChatGPT (cuenta del usuario,
+vía navegador; sesión del 11-ago) en azul marino + azul eléctrico: cintas de cristal,
+flexo de estudio, corredor, rayos entre nubes, cumbre, mar con luna, lluvia con bokeh,
+escalinata, faro, carretera al amanecer, partículas y pista de atletismo. La TIPOGRAFÍA
+siempre la pone el motor (`slideMotivacion` en plantillas.mjs), nunca la IA: cero riesgo
+de erratas. Si el pozo faltara, cae a 6 diseños CSS de marca y el post sale igual. Es la
+pata emocional del calendario (todo lo demás es técnico). La cadencia "un día sí, un día
+no" la decide `lib/candado.mjs tarde` (días absolutos pares), no el cron: así Mac y nube
+nunca discrepan sobre si hoy toca. Al ser imagen, la red de seguridad del feed (Zapier)
+también la cubre (con los reels no podía).
 
 Todos los captions: gancho (rotativo con semilla diaria) + CTA de comentario + CTA
 app/fundadores + ~7 hashtags del nicho. Banco en `copys.mjs`.

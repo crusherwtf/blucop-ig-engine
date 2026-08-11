@@ -315,26 +315,31 @@ export function overlayReelRespuesta(p) {
     </div>`, { alto: 1920, transparente: true });
 }
 
-// ── Reel de motivación (post de tarde) ─────────────────────────────────────
-// Overlay transparente sobre b-roll: viñeta radial para legibilidad (el vídeo de fondo
-// tiene zonas claras, p. ej. el atardecer) y la frase en grande, sin caja, estilo cita.
-export function overlayMotivacion(frase) {
+// ── Post de motivación (imagen de tarde) ───────────────────────────────────
+// Imagen 4:5 (1080x1350): fondo generado con IA a sangre completa (o uno de los 6 diseños
+// de marca si la IA no está disponible) + viñeta para legibilidad + la frase en grande.
+// La tipografía SIEMPRE la pone el motor, nunca la IA: así no se publican erratas.
+export function slideMotivacion(frase, { fondoB64 = null, variante = 0 } = {}) {
   const t = String(frase).trim();
-  const tam = t.length > 92 ? 58 : (t.length > 62 ? 66 : 76);
+  const tam = t.length > 92 ? 54 : (t.length > 62 ? 62 : 72);
+  const fondo = fondoB64
+    ? `<div style="position:absolute; inset:0; background:url(${fondoB64}) center/cover;"></div>`
+    : FONDOS_CSS[((variante % FONDOS_CSS.length) + FONDOS_CSS.length) % FONDOS_CSS.length]();
   return shell(`
-    <div style="position:absolute; inset:0; background:radial-gradient(ellipse 130% 80% at 50% 52%, rgba(4,9,22,.62) 0%, rgba(4,9,22,.30) 55%, rgba(4,9,22,.08) 100%);"></div>
-    <div style="position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:46px; padding:0 26px;">
+    ${fondo}${grano()}${vineta()}
+    <div style="position:absolute; inset:0; background:radial-gradient(ellipse 105% 62% at 50% 50%, rgba(4,9,22,.55) 0%, rgba(4,9,22,.22) 55%, transparent 100%);"></div>
+    <div style="position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:42px; padding:0 22px;">
       <div style="padding:13px 30px; border-radius:999px; background:rgba(7,13,31,.68); border:2px solid rgba(96,165,250,.5);
-        font-size:25px; font-weight:800; letter-spacing:3px; color:#93C5FD;">MENTALIDAD DE OPOSITOR</div>
-      <div style="font-size:${tam}px; font-weight:800; line-height:1.28; letter-spacing:-.5px;
+        font-size:24px; font-weight:800; letter-spacing:3px; color:#93C5FD;">MENTALIDAD DE OPOSITOR</div>
+      <div style="font-size:${tam}px; font-weight:800; line-height:1.26; letter-spacing:-.5px;
         text-shadow:0 4px 30px rgba(0,0,0,.9), 0 1px 6px rgba(0,0,0,.8);">${escaparHtml(t)}</div>
       <div style="width:130px; height:5px; border-radius:99px; background:linear-gradient(90deg,#1D4ED8,#60A5FA); box-shadow:0 2px 18px rgba(59,130,246,.7);"></div>
     </div>
-    <div style="position:absolute; left:0; right:0; bottom:96px; display:flex; align-items:center; justify-content:center; gap:16px;
-      font-size:28px; font-weight:800; color:#CFE0FF; text-shadow:0 2px 12px rgba(0,0,0,.9);">
-      <img src="${LOGO}" style="width:52px; height:52px; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(59,130,246,.6));">
+    <div style="position:absolute; left:0; right:0; bottom:56px; display:flex; align-items:center; justify-content:center; gap:15px;
+      font-size:27px; font-weight:800; color:#CFE0FF; text-shadow:0 2px 12px rgba(0,0,0,.9);">
+      <img src="${LOGO}" style="width:50px; height:50px; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(59,130,246,.6));">
       <span>@blucop_app · blucop.es</span></div>`,
-    { alto: 1920, transparente: true });
+    { alto: 1350 });
 }
 
 // Fondos de marca del reel de motivación: 6 diseños abstractos (decisión del usuario del

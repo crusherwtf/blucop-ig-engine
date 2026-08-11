@@ -6,7 +6,7 @@
 //                                     psico, esquema, reto, reel, reel_anuncio, motivacion)
 //   node generar.mjs auto 2026-07-30 → genera para una fecha concreta
 import { chromium } from 'playwright';
-import { writeFileSync, readFileSync, copyFileSync, existsSync } from 'node:fs';
+import { writeFileSync, readFileSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import {
   RAIZ, sql, rngConSemilla, elegir, leerEstado, guardarEstado,
@@ -36,12 +36,14 @@ const ANUNCIOS = [
 ];
 const VIDEO_DEMO = 'blucop-app-demo.mp4';
 
-// Fondos del reel de motivación (post de tarde): SOLO diseños de marca (los 6 lienzos
-// abstractos de `fondoMotivacion` en plantillas.mjs), animados con Ken Burns. Decisión del
-// usuario del 2026-08-11: nada de b-roll del anuncio. La música sí sale del anuncio
-// cinematográfico (ventana instrumental 4.6s→, sin rótulos no hay problema de audio).
-const MOTIVACION_DUR = 6.0;
-const MUSICA_MOTIVACION = { video: 'blucop-anuncio-cine.mp4', inicio: 4.6 };
+// Fondos del post de motivación (IMAGEN desde el 2026-08-11, decisión del usuario: nada
+// de vídeo): pozo local de imágenes generadas con ChatGPT (la cuenta del usuario, vía
+// navegador Edge — no hay API) en `marca/fondos-ia/`. Se rota por `motiv_idx`; si el pozo
+// está vacío se cae a los 6 diseños CSS de plantillas.mjs y el post sale igual. Para
+// ampliar el pozo: pedir imágenes 2:3 "dark moody premium, navy + azul eléctrico, centro
+// despejado para el texto, sin texto ni letras" y guardarlas en esa carpeta (van al repo:
+// el runner de GitHub Actions las necesita en el checkout).
+const DIR_FONDOS_IA = path.join(RAIZ, 'marca', 'fondos-ia');
 
 const fecha = process.argv[3] ?? hoyMadrid();
 const diaSemana = new Date(fecha + 'T12:00:00').getDay();
@@ -370,28 +372,22 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   estado.usadas_frases.push(idxFrase);
   const frase = FRASES_MOTIVACION[idxFrase];
 
-  const variante = estado.motiv_idx % T.NUM_FONDOS_MOTIVACION;
+  const fondosIA = existsSync(DIR_FONDOS_IA)
+    ? readdirSync(DIR_FONDOS_IA).filter(f => /\.(jpe?g|png)$/i.test(f)).sort() : [];
+  const idxFondo = estado.motiv_idx;
   estado.motiv_idx++;
-  const [ov, img] = await renderizar(
-    [T.overlayMotivacion(frase), T.fondoMotivacion(variante)],
-    ['overlay.png', 'fondo.jpg'], { alto: 1920, formato: 'png' });
-  // El fondo también salió como PNG (renderizar usa un formato por tanda): da igual,
-  // ffmpeg lo lee por contenido, no por extensión.
-
-  // Lienzo de marca + Ken Burns (zoompan sobre la imagen escalada al 150% para evitar el
-  // tembleque del zoom subpíxel). Variantes pares se acercan, impares se alejan, para que
-  // dos posts seguidos no respiren igual. La música, del anuncio cinematográfico.
-  const cine = await asegurarMedia(MUSICA_MOTIVACION.video);
-  if (!cine) throw new Error(`Falta ${MUSICA_MOTIVACION.video} para la música del reel de motivación`);
-  const salida = path.join(dir, 'reel.mp4');
-  const frames = Math.round(MOTIVACION_DUR * 30);
-  const fadeOut = (MOTIVACION_DUR - 0.6).toFixed(1);
-  const zoom = variante % 2 === 0 ? `1+0.00050*on` : `1.10-0.00050*on`;
-  ffmpeg(`-i "${img}" -ss ${MUSICA_MOTIVACION.inicio} -t ${MOTIVACION_DUR} -i "${cine}" -i "${ov}" \
-    -filter_complex "[0:v]scale=1620:2880,zoompan=z='${zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=30[v0];[v0][2:v]overlay=0:0[v]" \
-    -map "[v]" -map 1:a -t ${MOTIVACION_DUR} -c:v libx264 -pix_fmt yuv420p -preset medium -crf 20 \
-    -c:a aac -af "afade=t=in:d=0.5,afade=t=out:st=${fadeOut}:d=0.6" "${salida}"`);
-  guardarMeta({ formato: 'reel', video: 'reel.mp4', frase, fondo: variante,
+  let opciones, etiquetaFondo;
+  if (fondosIA.length) {
+    const f = fondosIA[idxFondo % fondosIA.length];
+    const mime = /\.png$/i.test(f) ? 'image/png' : 'image/jpeg';
+    opciones = { fondoB64: `data:${mime};base64,` + readFileSync(path.join(DIR_FONDOS_IA, f)).toString('base64') };
+    etiquetaFondo = `ia:${f}`;
+  } else {
+    opciones = { variante: idxFondo % T.NUM_FONDOS_MOTIVACION };
+    etiquetaFondo = `css:${opciones.variante}`;
+  }
+  await renderizar([T.slideMotivacion(frase, opciones)], ['1-motivacion.jpg']);
+  guardarMeta({ formato: 'imagen', slides: ['1-motivacion.jpg'], frase, fondo: etiquetaFondo,
     caption: montarCaption(elegir(GANCHOS.motivacion, rng)) + '\n\n' + bloqueFinal });
 
 } else if (tipo === 'reel_anuncio') {
