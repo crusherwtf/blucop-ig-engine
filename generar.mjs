@@ -36,16 +36,12 @@ const ANUNCIOS = [
 ];
 const VIDEO_DEMO = 'blucop-app-demo.mp4';
 
-// Fondos del reel de motivación (post de tarde). Los dos primeros son ventanas del anuncio
-// cinematográfico ELEGIDAS PARA NO PISAR sus rótulos incrustados ("nadie ve las horas…"
-// se desvanece hasta ~4.5s, "cada madrugada…" entra en ~9.3s y dura hasta ~13.4s, "habrá
-// valido la pena" entra en ~19.5s): si se mueven las ventanas, extraer fotogramas antes
-// para comprobar dónde cae el texto. El tercero es el lienzo de marca, animado con zoompan.
-const FONDOS_MOTIVACION = [
-  { video: 'blucop-anuncio-cine.mp4', inicio: 4.6, dur: 4.6 },  // estudio nocturno (libros, móvil)
-  { video: 'blucop-anuncio-cine.mp4', inicio: 13.6, dur: 5.4 }, // bus + corredor al atardecer
-  { dur: 6.0 },                                                 // fondo de marca (Ken Burns)
-];
+// Fondos del reel de motivación (post de tarde): SOLO diseños de marca (los 6 lienzos
+// abstractos de `fondoMotivacion` en plantillas.mjs), animados con Ken Burns. Decisión del
+// usuario del 2026-08-11: nada de b-roll del anuncio. La música sí sale del anuncio
+// cinematográfico (ventana instrumental 4.6s→, sin rótulos no hay problema de audio).
+const MOTIVACION_DUR = 6.0;
+const MUSICA_MOTIVACION = { video: 'blucop-anuncio-cine.mp4', inicio: 4.6 };
 
 const fecha = process.argv[3] ?? hoyMadrid();
 const diaSemana = new Date(fecha + 'T12:00:00').getDay();
@@ -374,34 +370,28 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   estado.usadas_frases.push(idxFrase);
   const frase = FRASES_MOTIVACION[idxFrase];
 
-  const [ov] = await renderizar([T.overlayMotivacion(frase)], ['overlay.png'],
-    { alto: 1920, formato: 'png' });
-  const fondo = FONDOS_MOTIVACION[estado.motiv_idx % FONDOS_MOTIVACION.length];
+  const variante = estado.motiv_idx % T.NUM_FONDOS_MOTIVACION;
   estado.motiv_idx++;
-  const salida = path.join(dir, 'reel.mp4');
-  const fadeOut = (fondo.dur - 0.6).toFixed(1);
+  const [ov, img] = await renderizar(
+    [T.overlayMotivacion(frase), T.fondoMotivacion(variante)],
+    ['overlay.png', 'fondo.jpg'], { alto: 1920, formato: 'png' });
+  // El fondo también salió como PNG (renderizar usa un formato por tanda): da igual,
+  // ffmpeg lo lee por contenido, no por extensión.
 
-  if (fondo.video) {
-    const video = await asegurarMedia(fondo.video);
-    if (!video) throw new Error(`Falta el vídeo base: ${fondo.video} (ni en el Escritorio ni en ig-posts/media/)`);
-    // Se conserva el audio del propio tramo (la música del anuncio), con fundido.
-    ffmpeg(`-ss ${fondo.inicio} -t ${fondo.dur} -i "${video}" -i "${ov}" \
-      -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.06:saturation=0.92[v0];[v0][1:v]overlay=0:0[v]" \
-      -map "[v]" -map 0:a -r 30 -c:v libx264 -pix_fmt yuv420p -preset medium -crf 20 \
-      -c:a aac -af "afade=t=in:d=0.5,afade=t=out:st=${fadeOut}:d=0.6" -shortest "${salida}"`);
-  } else {
-    // Lienzo de marca + Ken Burns (zoompan sobre la imagen escalada al 150% para evitar
-    // el tembleque del zoom subpíxel) y la música del anuncio como pista de audio.
-    const [img] = await renderizar([T.fondoMotivacion()], ['fondo.jpg'], { alto: 1920 });
-    const cine = await asegurarMedia('blucop-anuncio-cine.mp4');
-    if (!cine) throw new Error('Falta blucop-anuncio-cine.mp4 para la música del fondo de marca');
-    const frames = Math.round(fondo.dur * 30);
-    ffmpeg(`-i "${img}" -ss 4.8 -t ${fondo.dur} -i "${cine}" -i "${ov}" \
-      -filter_complex "[0:v]scale=1620:2880,zoompan=z='1+0.00045*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=30[v0];[v0][2:v]overlay=0:0[v]" \
-      -map "[v]" -map 1:a -t ${fondo.dur} -c:v libx264 -pix_fmt yuv420p -preset medium -crf 20 \
-      -c:a aac -af "afade=t=in:d=0.5,afade=t=out:st=${fadeOut}:d=0.6" "${salida}"`);
-  }
-  guardarMeta({ formato: 'reel', video: 'reel.mp4', frase,
+  // Lienzo de marca + Ken Burns (zoompan sobre la imagen escalada al 150% para evitar el
+  // tembleque del zoom subpíxel). Variantes pares se acercan, impares se alejan, para que
+  // dos posts seguidos no respiren igual. La música, del anuncio cinematográfico.
+  const cine = await asegurarMedia(MUSICA_MOTIVACION.video);
+  if (!cine) throw new Error(`Falta ${MUSICA_MOTIVACION.video} para la música del reel de motivación`);
+  const salida = path.join(dir, 'reel.mp4');
+  const frames = Math.round(MOTIVACION_DUR * 30);
+  const fadeOut = (MOTIVACION_DUR - 0.6).toFixed(1);
+  const zoom = variante % 2 === 0 ? `1+0.00050*on` : `1.10-0.00050*on`;
+  ffmpeg(`-i "${img}" -ss ${MUSICA_MOTIVACION.inicio} -t ${MOTIVACION_DUR} -i "${cine}" -i "${ov}" \
+    -filter_complex "[0:v]scale=1620:2880,zoompan=z='${zoom}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=30[v0];[v0][2:v]overlay=0:0[v]" \
+    -map "[v]" -map 1:a -t ${MOTIVACION_DUR} -c:v libx264 -pix_fmt yuv420p -preset medium -crf 20 \
+    -c:a aac -af "afade=t=in:d=0.5,afade=t=out:st=${fadeOut}:d=0.6" "${salida}"`);
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', frase, fondo: variante,
     caption: montarCaption(elegir(GANCHOS.motivacion, rng)) + '\n\n' + bloqueFinal });
 
 } else if (tipo === 'reel_anuncio') {

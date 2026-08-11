@@ -337,16 +337,117 @@ export function overlayMotivacion(frase) {
     { alto: 1920, transparente: true });
 }
 
-// Fondo de marca para el reel de motivación cuando no toca b-roll: el lienzo navy de la
-// casa con brillos y el logo gigante en marca de agua. Se anima después con zoompan.
-export function fondoMotivacion() {
-  return shell(`
-    <img src="${LOGO}" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-52%); width:760px; opacity:.09; filter:blur(2px);">
-    <div style="position:absolute; left:-200px; top:32%; width:660px; height:660px; border-radius:50%;
-      background:radial-gradient(circle, rgba(59,130,246,.35), transparent 70%);"></div>
-    <div style="position:absolute; right:-170px; bottom:-90px; width:580px; height:580px; border-radius:50%;
-      background:radial-gradient(circle, rgba(37,99,235,.30), transparent 70%);"></div>`,
-  { alto: 1920 });
+// Fondos de marca del reel de motivación: 6 diseños abstractos (decisión del usuario del
+// 2026-08-11: nada de b-roll del anuncio, solo estética propia). Reglas de diseño: paleta
+// navy + azul BluCop, el CENTRO queda en calma (ahí va la frase del overlay), el interés
+// visual vive en bordes y esquinas, y todo es CSS/SVG determinista (mismo render en Mac
+// y en el runner de Linux). El movimiento lo pone zoompan después.
+const GRANO_SVG = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(#n)' opacity='0.55'/></svg>`);
+const grano = (op = .07) => `<div style="position:absolute; inset:0; opacity:${op};
+  background:url("data:image/svg+xml,${GRANO_SVG}");"></div>`;
+const vineta = () => `<div style="position:absolute; inset:0;
+  background:radial-gradient(ellipse 115% 80% at 50% 48%, transparent 55%, rgba(2,5,14,.55) 100%);"></div>`;
+
+const FONDOS_CSS = [
+  // 0 · Aurora: cortinas de luz azul-cian cayendo en diagonal, con borde definido.
+  () => `
+    <div style="position:absolute; left:-24%; top:-30%; width:88%; height:120%; transform:rotate(24deg); transform-origin:top;
+      background:linear-gradient(90deg, transparent, rgba(56,189,248,.42) 30%, rgba(96,165,250,.50) 50%, rgba(37,99,235,.28) 72%, transparent); filter:blur(34px);"></div>
+    <div style="position:absolute; left:24%; top:-34%; width:60%; height:115%; transform:rotate(24deg); transform-origin:top;
+      background:linear-gradient(90deg, transparent, rgba(147,197,253,.36) 45%, rgba(59,130,246,.22) 70%, transparent); filter:blur(26px);"></div>
+    <div style="position:absolute; right:-30%; top:-26%; width:64%; height:110%; transform:rotate(24deg); transform-origin:top;
+      background:linear-gradient(90deg, transparent, rgba(34,211,238,.26) 45%, transparent); filter:blur(30px);"></div>
+    <div style="position:absolute; left:0; right:0; bottom:-14%; height:38%;
+      background:radial-gradient(ellipse 80% 100% at 50% 100%, rgba(37,99,235,.40), transparent 75%);"></div>`,
+  // 1 · Haz de luz: foco cenital nítido entrando desde arriba, como el flexo de madrugada,
+  // con charco de luz abajo. El cono son dos triángulos CSS superpuestos (clip-path).
+  () => `
+    <div style="position:absolute; left:50%; top:-4%; width:8%; height:6%; transform:translateX(-50%); border-radius:50%;
+      background:radial-gradient(ellipse, rgba(226,240,255,.95), rgba(147,197,253,.4) 60%, transparent); filter:blur(6px);"></div>
+    <div style="position:absolute; left:14%; top:-2%; width:72%; height:78%;
+      clip-path:polygon(46% 0%, 54% 0%, 100% 100%, 0% 100%);
+      background:linear-gradient(180deg, rgba(191,219,254,.55), rgba(96,165,250,.18) 55%, transparent 92%); filter:blur(14px);"></div>
+    <div style="position:absolute; left:28%; top:-2%; width:44%; height:80%;
+      clip-path:polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
+      background:linear-gradient(180deg, rgba(226,240,255,.50), rgba(147,197,253,.16) 60%, transparent 94%); filter:blur(10px);"></div>
+    <div style="position:absolute; left:10%; bottom:14%; width:80%; height:9%; border-radius:50%;
+      background:radial-gradient(ellipse, rgba(96,165,250,.42), rgba(59,130,246,.14) 60%, transparent 80%); filter:blur(16px);"></div>`,
+  // 2 · Motas: polvo en suspensión sobre un resplandor profundo (posiciones deterministas).
+  () => {
+    let motas = '';
+    for (let i = 0; i < 46; i++) {
+      const x = (i * 137.5) % 100, y = (i * 73.3 + 11) % 100;
+      const r = 2 + ((i * 7) % 9), op = (18 + ((i * 13) % 32)) / 100;
+      const enc = y < 62 && y > 30 && x > 18 && x < 82 ? .35 : 1; // el centro, más despejado
+      motas += `<div style="position:absolute; left:${x}%; top:${y}%; width:${r}px; height:${r}px;
+        border-radius:50%; background:rgba(147,197,253,${(op * enc).toFixed(2)});
+        box-shadow:0 0 ${r * 3}px rgba(96,165,250,${(op * enc * .8).toFixed(2)});"></div>`;
+    }
+    return `
+    <div style="position:absolute; left:-20%; top:55%; width:140%; height:70%;
+      background:radial-gradient(ellipse 55% 45% at 50% 45%, rgba(37,99,235,.30), transparent 70%); filter:blur(30px);"></div>
+    ${motas}`;
+  },
+  // 3 · Ondas: montañas de luz difuminadas en el tercio inferior bajo un cielo con
+  // estrellas escasas; los rellenos van con gradiente (los planos quedaban de cartel).
+  () => {
+    let estrellas = '';
+    for (let i = 0; i < 14; i++) {
+      const x = (i * 149.7 + 23) % 100, y = (i * 37.9 + 5) % 42;
+      estrellas += `<div style="position:absolute; left:${x}%; top:${y}%; width:3px; height:3px; border-radius:50%;
+        background:rgba(191,219,254,.7); box-shadow:0 0 8px rgba(147,197,253,.8);"></div>`;
+    }
+    return `${estrellas}
+    <div style="position:absolute; left:0; right:0; top:52%; height:4px;
+      background:linear-gradient(90deg, transparent 5%, rgba(147,197,253,.8) 50%, transparent 95%); filter:blur(3px);"></div>
+    <div style="position:absolute; left:0; right:0; top:38%; height:15%;
+      background:radial-gradient(ellipse 55% 100% at 50% 100%, rgba(96,165,250,.35), transparent 75%); filter:blur(10px);"></div>
+    <svg style="position:absolute; left:0; bottom:0; width:100%; height:47%;" viewBox="0 0 1080 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="rgba(96,165,250,.55)"/><stop offset="1" stop-color="rgba(30,64,175,.05)"/>
+        </linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="rgba(59,130,246,.45)"/><stop offset="1" stop-color="rgba(23,37,84,.10)"/>
+        </linearGradient>
+        <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="rgba(15,26,58,.95)"/><stop offset="1" stop-color="rgba(5,9,26,.98)"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,220 C260,140 420,340 700,260 C880,210 990,280 1080,240 L1080,900 L0,900 Z" fill="url(#g1)" style="filter:blur(6px)"/>
+      <path d="M0,420 C300,340 520,540 780,440 C920,390 1010,450 1080,425 L1080,900 L0,900 Z" fill="url(#g2)" style="filter:blur(4px)"/>
+      <path d="M0,640 C280,570 560,730 820,640 C950,600 1030,650 1080,635 L1080,900 L0,900 Z" fill="url(#g3)"/>
+    </svg>`;
+  },
+  // 4 · Anillos: dos aros enormes descentrados, geometría mínima con brillo detrás.
+  () => `
+    <div style="position:absolute; right:-42%; top:-16%; width:1000px; height:1000px; border-radius:50%;
+      background:radial-gradient(circle, rgba(59,130,246,.22), transparent 62%);"></div>
+    <div style="position:absolute; right:-38%; top:-12%; width:900px; height:900px; border-radius:50%;
+      border:3px solid rgba(147,197,253,.35); box-shadow:0 0 90px rgba(59,130,246,.35), inset 0 0 90px rgba(59,130,246,.18);"></div>
+    <div style="position:absolute; left:-30%; bottom:-20%; width:760px; height:760px; border-radius:50%;
+      border:2px solid rgba(96,165,250,.22); box-shadow:0 0 70px rgba(37,99,235,.28);"></div>
+    <div style="position:absolute; left:-26%; bottom:-16%; width:660px; height:660px; border-radius:50%;
+      background:radial-gradient(circle, rgba(30,64,175,.26), transparent 65%);"></div>`,
+  // 5 · Trazado: líneas diagonales finas tipo placa cepillada con luz de canto arriba.
+  () => `
+    <div style="position:absolute; inset:0; opacity:.5;
+      background:repeating-linear-gradient(115deg, transparent 0px, transparent 26px, rgba(96,165,250,.07) 27px, transparent 28px);"></div>
+    <div style="position:absolute; inset:0; opacity:.4;
+      background:repeating-linear-gradient(115deg, transparent 0px, transparent 90px, rgba(147,197,253,.10) 92px, transparent 95px);"></div>
+    <div style="position:absolute; left:0; right:0; top:0; height:30%;
+      background:linear-gradient(180deg, rgba(59,130,246,.22), transparent 80%);"></div>
+    <div style="position:absolute; left:-10%; top:8%; width:120%; height:8%; transform:rotate(-25deg);
+      background:linear-gradient(90deg, transparent, rgba(191,219,254,.20), transparent); filter:blur(30px);"></div>
+    <div style="position:absolute; left:0; right:0; bottom:-12%; height:34%;
+      background:radial-gradient(ellipse 75% 100% at 50% 100%, rgba(30,64,175,.30), transparent 78%);"></div>`,
+];
+
+export const NUM_FONDOS_MOTIVACION = FONDOS_CSS.length;
+
+export function fondoMotivacion(variante = 0) {
+  const v = FONDOS_CSS[((variante % FONDOS_CSS.length) + FONDOS_CSS.length) % FONDOS_CSS.length];
+  return shell(`${v()}${grano()}${vineta()}`, { alto: 1920 });
 }
 
 export function recortar(s, n) {
