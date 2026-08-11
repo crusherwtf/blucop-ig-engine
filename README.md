@@ -1,20 +1,25 @@
 # BluCop IG Engine — publicaciones de Instagram automáticas
 
-Sistema que genera y publica cada día una publicación distinta en @blucop_app usando el
-contenido REAL de BluCop (60.070 preguntas, conceptos clave, esquemas) con la marca de la app.
+Sistema que genera y publica publicaciones en @blucop_app usando el contenido REAL de
+BluCop (60.070 preguntas, conceptos clave, esquemas) con la marca de la app.
 Montado el 2026-07-28 en sustitución del "sistema" anterior (publicación manual esporádica).
 
-## Calendario semanal (1 post/día, ~12:00)
+## Calendario
 
-| Día | Tipo | Formato |
-|-----|------|---------|
-| Lunes | `pregunta` — pregunta REAL de examen oficial (con año) | Carrusel 2 slides (pregunta → respuesta + porqué) |
-| Martes | `sabias` — dato de conceptos clave del temario | Imagen |
-| Miércoles | `reel` ⇄ `reel_anuncio` (alterna) | Reel 9:16 (pregunta sobre vídeo de la app / anuncios montados) |
-| Jueves | `psico` — serie numérica generada | Carrusel 2 (reto → solución con regla) |
-| Viernes | `pregunta_dificil` — pregunta trampa (dificultad `dificil`) | Carrusel 2 |
-| Sábado | `esquema` — esencial de un tema (tabla `esquemas`) | Imagen |
-| Domingo | `reto` — simulacro + contador real de plazas Fundador | Imagen |
+**Mediodía (~12:00, todos los días).** Desde el 2026-08-03: 4 reels por semana (lunes,
+miércoles, viernes y domingo; 1 de cada 4 es un anuncio ya montado, el resto pregunta real
+en vídeo) y 3 días de estáticos que rotan sobre el pozo `POOL_ESTATICO` de `generar.mjs`
+(`sabias`, `psico`, `esquema`, `concepto`, `tres_claves`). Motivo del cambio: las métricas
+del 9-ago (un reel alcanza ~9× más que un carrusel en esta cuenta).
+
+**Tarde (~21:00, DÍAS ALTERNOS, desde el 2026-08-11).** Tipo `motivacion`: reel de ~5-6 s
+con una frase de mentalidad de opositor (banco `FRASES_MOTIVACION` en `copys.mjs`, frases
+propias, sin citas ajenas ni datos inventados) en grande sobre uno de tres fondos que rotan:
+dos ventanas SIN rótulos del anuncio cinematográfico (estudio nocturno / corredor al
+atardecer, ver `FONDOS_MOTIVACION`) o el lienzo de marca animado con Ken Burns. Es la pata
+emocional del calendario (todo lo demás es técnico). La cadencia "un día sí, un día no" la
+decide `lib/candado.mjs tarde` (días absolutos pares), no el cron: así Mac y nube nunca
+discrepan sobre si hoy toca.
 
 Todos los captions: gancho (rotativo con semilla diaria) + CTA de comentario + CTA
 app/fundadores + ~7 hashtags del nicho. Banco en `copys.mjs`.
@@ -36,6 +41,8 @@ app/fundadores + ~7 hashtags del nicho. Banco en `copys.mjs`.
 
 - **blucop-ig-motor** — diario 11:50: ejecuta `motor.sh`; si no hay token, avisa con el
   post listo para subir a mano; si hay error, un reintento con tipo alternativo.
+- **blucop-ig-motor-tarde** — diario 20:45: ejecuta `motor.sh tarde` (reel de motivación).
+  Corre a diario pero el candado decide los días alternos: "no toca" es salida normal.
 - **blucop-ig-semanal** — domingo 21:00: refresca token, métricas (Graph + seguidores),
   `metricas.md`, y ajusta ganchos flojos en `copys.mjs`.
 - (Sigue existiendo **blucop-campana-diaria** — plazas fundador + buzón soporte.)
@@ -53,18 +60,23 @@ soporta carrusel, reels y métricas). Si no hay token, cae automáticamente a la
 
 ```bash
 cd ~/Projects/blucop-growth/ig-engine && ./motor.sh            # post del día
+./motor.sh tarde                                               # reel de motivación (si toca)
 node generar.mjs esquema 2026-08-09                            # un tipo/fecha concreto
+node generar.mjs motivacion 2026-08-11                         # motivación forzada (siempre genera)
 node publicar.mjs cola/2026-08-09-esquema                      # publicar una carpeta
 ```
 
-## Dónde corre esto (2026-07-30)
+## Dónde corre esto (2026-07-30; franja de tarde desde 2026-08-11)
 
-Dos ejecuciones al día, con el mismo candado compartido en Supabase (`ig_engine_kv`):
+Cada franja tiene dos oportunidades, con el mismo candado compartido en Supabase
+(`ig_engine_kv`); el candado distingue franjas por el sufijo `-motivacion` de la carpeta:
 
-1. **Mac · 11:50** — tarea programada `blucop-ig-motor`. Solo si el ordenador está encendido.
-2. **GitHub Actions · 12:20** (10:20 UTC) — repo privado `crusherwtf/blucop-ig-engine`.
-   Si el Mac ya publicó, esta ejecución se para sola en el candado. Si el Mac estaba
-   apagado, publica ella. **Es la que garantiza que no falte ningún día.**
+1. **Mac · 11:50** (mediodía) y **20:45** (tarde) — tareas `blucop-ig-motor` y
+   `blucop-ig-motor-tarde`. Solo si el ordenador está encendido.
+2. **GitHub Actions · 12:20 y 21:15** (10:20/19:15 UTC) — repo privado
+   `crusherwtf/blucop-ig-engine` (flujos `publicar.yml` y `publicar-tarde.yml`).
+   Si el Mac ya publicó, la ejecución de la nube se para sola en el candado. Si el Mac
+   estaba apagado, publica ella. **Es la que garantiza que no falte ningún día.**
 
 El token de Meta y el estado (contenido usado, registro) viven en la tabla `ig_engine_kv`
 de Supabase, no en disco: por eso da igual desde qué máquina se ejecute.

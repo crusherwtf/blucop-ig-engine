@@ -215,6 +215,7 @@ export function slideReto(plazas) {
 // El guardado es la señal que más pesa en Instagram: esta slide lo pide de forma
 // explícita y da la razón para hacerlo. Va la última para que se llegue al final.
 const CIERRES = {
+  instruccion: { titulo: 'La normativa cambia. Tú, al día', razon: 'El nuevo apartado Instrucciones de BluCop te da cada instrucción de la Secretaría de Estado de Seguridad explicada, resumida y subrayable.' },
   pregunta:  { titulo: 'Falla aquí, no en el examen', razon: 'Cada pregunta que fallas hoy es un punto que ganas en junio.' },
   psico:     { titulo: 'Los psicos se entrenan', razon: 'No se aprueban por listo: se aprueban por horas de serie hecha.' },
   sabias:    { titulo: 'Esto cae. Y lo olvidarás', razon: 'Guárdalo ahora y repásalo en frío dentro de una semana.' },
@@ -223,6 +224,40 @@ const CIERRES = {
   concepto:  { titulo: 'Saberlo no es definirlo', razon: 'En el test te piden la palabra exacta, no la idea aproximada.' },
   tres_claves: { titulo: 'Lo mínimo, bien llevado', razon: 'Tres ideas firmes valen más que treinta páginas releídas.' },
 };
+
+// ── Instrucción SES (actualidad, carrusel de 3) ────────────────────────────
+// Portada de "última hora" + slide de claves numeradas. Para publicaciones
+// especiales cuando sale una instrucción nueva de la Secretaría de Estado
+// de Seguridad (la genera generar-instruccion.mjs, fuera del calendario).
+
+export function slideInstruccionPortada(ins) {
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia ambar" style="margin-top:0;">RESUMEN NORMATIVO · POLICÍA NACIONAL</div>
+      <div class="titulo" style="font-size:68px;"><span class="azul">Instrucción ${escaparHtml(ins.numero)}</span> de la Secretaría de Estado de Seguridad</div>
+      <div style="margin-top:34px; font-size:36px; line-height:1.45; color:#C7D8F8; font-weight:600;">${escaparHtml(ins.subtitulo)}</div>
+      <div style="align-self:flex-start; margin-top:44px; padding:16px 28px; border-radius:18px;
+        background:rgba(30,58,138,.35); border:2px solid rgba(96,165,250,.35); font-size:28px; font-weight:700; color:#AFC6F5;">
+        📅 ${escaparHtml(ins.fechaTexto)}</div>
+    </div>
+    ${pie('@blucop_app · <strong>Normativa resumida para tu examen</strong>', 'Las claves')}`);
+}
+
+export function slideInstruccionClaves(ins) {
+  // Con 5 entradas el texto tiene que encoger o se sale del lienzo.
+  const muchas = ins.claves.length >= 5;
+  const fuente = muchas ? 27 : 30;
+  const filas = ins.claves.map(([fuerte, resto], i) => `
+    <div style="display:flex; gap:22px; padding:${muchas ? '20px 26px' : '26px 30px'}; border-radius:22px; align-items:flex-start;
+      background:rgba(30,58,138,.32); border:2px solid rgba(96,165,250,.28);">
+      <span style="flex:none; width:48px; height:48px; border-radius:15px; display:flex; align-items:center; justify-content:center;
+        background:linear-gradient(135deg,#1D4ED8,#3B82F6); font-size:26px; font-weight:800;">${i + 1}</span>
+      <span style="font-size:${fuente}px; line-height:1.4; font-weight:600;"><strong style="color:#fff; font-weight:800;">${escaparHtml(fuerte)}.</strong> ${escaparHtml(resto)}</span></div>`).join('');
+  return shell(`${cabecera()}
+    <div class="insignia">INSTRUCCIÓN ${escaparHtml(ins.numero)} · LO QUE CAE</div>
+    <div style="display:flex; flex-direction:column; gap:${muchas ? 16 : 22}px; margin-top:${muchas ? 34 : 44}px; flex:1; justify-content:center;">${filas}</div>
+    ${pie('@blucop_app · <strong>Oposición Policía Nacional</strong>', 'Antes de irte')}`);
+}
 
 export function slideCierre(tipo, { plazas = null, dato = null } = {}) {
   const c = CIERRES[tipo] ?? CIERRES.pregunta;
@@ -278,6 +313,40 @@ export function overlayReelRespuesta(p) {
       <div style="text-align:center; font-size:36px; font-weight:800; background:rgba(7,13,31,.85); padding:30px 36px; border-radius:24px;">
         📲 <span style="color:#60A5FA">60.070 preguntas más</span> en <span style="color:#7CB1FF">blucop.es</span></div>
     </div>`, { alto: 1920, transparente: true });
+}
+
+// ── Reel de motivación (post de tarde) ─────────────────────────────────────
+// Overlay transparente sobre b-roll: viñeta radial para legibilidad (el vídeo de fondo
+// tiene zonas claras, p. ej. el atardecer) y la frase en grande, sin caja, estilo cita.
+export function overlayMotivacion(frase) {
+  const t = String(frase).trim();
+  const tam = t.length > 92 ? 58 : (t.length > 62 ? 66 : 76);
+  return shell(`
+    <div style="position:absolute; inset:0; background:radial-gradient(ellipse 130% 80% at 50% 52%, rgba(4,9,22,.62) 0%, rgba(4,9,22,.30) 55%, rgba(4,9,22,.08) 100%);"></div>
+    <div style="position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:46px; padding:0 26px;">
+      <div style="padding:13px 30px; border-radius:999px; background:rgba(7,13,31,.68); border:2px solid rgba(96,165,250,.5);
+        font-size:25px; font-weight:800; letter-spacing:3px; color:#93C5FD;">MENTALIDAD DE OPOSITOR</div>
+      <div style="font-size:${tam}px; font-weight:800; line-height:1.28; letter-spacing:-.5px;
+        text-shadow:0 4px 30px rgba(0,0,0,.9), 0 1px 6px rgba(0,0,0,.8);">${escaparHtml(t)}</div>
+      <div style="width:130px; height:5px; border-radius:99px; background:linear-gradient(90deg,#1D4ED8,#60A5FA); box-shadow:0 2px 18px rgba(59,130,246,.7);"></div>
+    </div>
+    <div style="position:absolute; left:0; right:0; bottom:96px; display:flex; align-items:center; justify-content:center; gap:16px;
+      font-size:28px; font-weight:800; color:#CFE0FF; text-shadow:0 2px 12px rgba(0,0,0,.9);">
+      <img src="${LOGO}" style="width:52px; height:52px; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(59,130,246,.6));">
+      <span>@blucop_app · blucop.es</span></div>`,
+    { alto: 1920, transparente: true });
+}
+
+// Fondo de marca para el reel de motivación cuando no toca b-roll: el lienzo navy de la
+// casa con brillos y el logo gigante en marca de agua. Se anima después con zoompan.
+export function fondoMotivacion() {
+  return shell(`
+    <img src="${LOGO}" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-52%); width:760px; opacity:.09; filter:blur(2px);">
+    <div style="position:absolute; left:-200px; top:32%; width:660px; height:660px; border-radius:50%;
+      background:radial-gradient(circle, rgba(59,130,246,.35), transparent 70%);"></div>
+    <div style="position:absolute; right:-170px; bottom:-90px; width:580px; height:580px; border-radius:50%;
+      background:radial-gradient(circle, rgba(37,99,235,.30), transparent 70%);"></div>`,
+  { alto: 1920 });
 }
 
 export function recortar(s, n) {

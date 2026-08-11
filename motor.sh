@@ -11,11 +11,21 @@ source ~/.zshenv 2>/dev/null || true
 
 echo "── BluCop IG · $(date '+%Y-%m-%d %H:%M') ──"
 
-# Candado compartido: si ya hay publicación de hoy (la haya hecho quien la haya hecho), fuera.
-# En modo ensayo no aplica: ahí no se publica, así que no hay nada que duplicar.
+# Franja: sin argumentos (o con un tipo) es el post de mediodía de siempre. Con `tarde`
+# como primer argumento es el reel de motivación de la tarde (días alternos): la cadencia
+# y el anti-duplicado por franja los decide el candado.
+FRANJA=""
+if [ "${1:-}" = "tarde" ]; then
+  FRANJA="tarde"
+  shift
+  set -- motivacion "$@"
+fi
+
+# Candado compartido: si la franja de hoy ya está cubierta (la haya hecho quien la haya
+# hecho), fuera. En modo ensayo no aplica: ahí no se publica, no hay nada que duplicar.
 if [ -z "$IG_DRY_RUN" ]; then
   set +e
-  node lib/candado.mjs
+  node lib/candado.mjs $FRANJA
   YA=$?
   set -e
   [ "$YA" -eq 0 ] && exit 0

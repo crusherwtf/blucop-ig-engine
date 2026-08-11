@@ -62,6 +62,13 @@ export const GANCHOS = {
     'Así estudia la nueva generación 👇',
     'Deja de estudiar a ciegas.',
   ],
+  motivacion: [
+    'Para el día que pese la oposición 💙',
+    'Léelo antes de abrir el tema 👇',
+    'Si estás opositando, esto es para ti.',
+    'Hoy también se estudia. Y lo sabes.',
+    'Guárdalo para un día duro 🖤',
+  ],
 };
 
 // Segunda línea: da la razón para quedarse (contexto/valor), nunca repite el gancho.
@@ -109,6 +116,11 @@ export const CONTEXTO = {
     'Tres ideas hoy valen más que releer treinta páginas mañana.',
     'Repásalas en voz alta antes de dormir y mañana siguen ahí.',
   ],
+  motivacion: [
+    'La cabeza también es temario. Entrénala como lo demás.',
+    'A todos les pesó alguna vez. Aprobaron los que siguieron.',
+    'Un minuto de cabeza fría vale una tarde entera de estudio.',
+  ],
 };
 
 // Pregunta abierta final: los comentarios son la señal más rápida de alcance.
@@ -122,6 +134,7 @@ export const PIE_ENGAGEMENT = {
   reel: '💬 ¿Qué parte del temario llevas peor? Te leo.',
   concepto: '💬 Defínelo en comentarios ANTES de deslizar. A ver quién lo clava.',
   tres_claves: '💬 ¿Añadirías una cuarta? Dila en comentarios.',
+  motivacion: '💬 Etiqueta a quien está opositando contigo. Le hará falta leerlo.',
 };
 
 // CTA de guardado: es la acción que más pesa para que el post siga circulando.
@@ -135,6 +148,7 @@ export const GUARDADO = {
   reel: '🔖 Guárdalo si vas en serio con la convocatoria.',
   concepto: '🔖 Guárdalo: estos son los que se caen la semana antes.',
   tres_claves: '🔖 Guárdalo para el repaso de la noche anterior.',
+  motivacion: '🔖 Guárdalo para el día que quieras dejarlo.',
 };
 
 export const CTAS = [
@@ -162,3 +176,66 @@ export function hashtagsDelDia(rng, n = 7) {
   while (out.length < n && pool.length) out.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
   return out.join(' ');
 }
+
+// ── Frases del reel de motivación (post de tarde, días alternos) ───────────
+// Reglas del banco: frases PROPIAS (nada de citas de terceros), español de España, segunda
+// persona, sin porcentajes ni datos inventados (misma regla que los ganchos) y cortas
+// (< ~105 caracteres) para que quepan en tipografía grande sobre el vídeo.
+export const FRASES_MOTIVACION = [
+  'Nadie aplaude las madrugadas. Las aplaude el tribunal.',
+  'El día del examen no se improvisa: se llega.',
+  'Hoy no te apetece. Estudia hoy precisamente por eso.',
+  'La plaza no es de quien más sabe: es de quien no se fue.',
+  'Un tema al día no es motivación. Es oficio.',
+  'Tu excusa de hoy es la ventaja de otro.',
+  'El uniforme empieza en tu escritorio.',
+  'Suspender no te saca de la oposición. Rendirte, sí.',
+  'Cada test que fallas hoy es uno que aciertas en el examen.',
+  'No estudias para un examen. Estudias para una vida.',
+  'La constancia es silenciosa. El resultado, no.',
+  'El corte no se baja llorando: se sube estudiando.',
+  'Hay gente que sueña con la placa. Tú madrugas por ella.',
+  'Nadie recuerda las series que no vio. La plaza se recuerda toda la vida.',
+  'Tu familia no lo entiende. Tu yo de uniforme se lo explicará.',
+  'Repetir convocatoria no es fracasar: es seguir en la pelea.',
+  'El temario no se hace más corto. Tú te haces más fuerte.',
+  'Estudia como si quedara una plaza. La tuya.',
+  'Aprueban los que siguen aquí en marzo.',
+  'Un mal día de estudio le gana a un buen día de excusas.',
+  'El tribunal no pregunta cómo te sentías. Pregunta el temario.',
+  'Silencio, flexo y 90 minutos. Ahí se ganan las plazas.',
+  'Que el lunes te encuentre con el tema empezado.',
+  'No hay atajos hacia la placa. Hay hábitos.',
+  'Hoy toca. Aunque llueva, aunque pese, aunque nadie mire.',
+  'La oposición se aprueba los días que no te apetece.',
+  'Tu ritmo puede ser lento. Rendirte no es un ritmo.',
+  'Piensa en el patio de la academia de Ávila. Ahora abre el tema.',
+  'Cada repaso es un voto a tu favor el día del examen.',
+  'No compites contra miles. Compites contra tu versión de ayer.',
+  'La motivación te arranca. La disciplina te lleva a Ávila.',
+  'Se te olvidará este día. No se te olvidará el día de la jura.',
+  'Deja de contar los temas que te faltan. Cuenta los repasos que llevas.',
+  'Estudiar cansado también cuenta. Y a veces cuenta doble.',
+  'El opositor que aprueba no es especial. Es constante.',
+  'Tu momento no llega: se fabrica en tu mesa.',
+  'Falla en el simulacro todo lo que necesites. Ahí es gratis.',
+  'Un test más y cierras. Ese «uno más» es la diferencia.',
+  'Nadie ve las horas que le echas. El día de la jura las verán todos.',
+  'El día que dudes, relee por qué empezaste.',
+  'Ni un día a cero. Aunque sea un test de diez preguntas.',
+  'La plaza no se desea: se trabaja.',
+  'Siéntate. Empieza. El resto viene solo.',
+  'Tu peor simulacro vale más que tu mejor excusa.',
+  'Se estudia con la cabeza. Se aprueba con el calendario.',
+  'Cuando quieras dejarlo, recuerda: alguien con tus mismas dudas aprobó.',
+  'El azul te va a quedar mejor que ninguna excusa.',
+  'Psicos, temario, inglés. Uno a uno. Todos los días.',
+  'Cada convocatoria tiene una lista de aptos. Trabaja para estar en ella.',
+  'Descansar es parte del plan. Abandonar no.',
+  'Si hoy solo puedes con un repaso, haz ese repaso.',
+  'La oposición premia una sola cosa: volver cada día.',
+  'El examen se gana en agosto.',
+  'Todos los aprobados tuvieron un día como el tuyo. Siguieron.',
+  'El flexo encendido a las seis dice más que mil frases.',
+  'Ese scroll no puntúa. El artículo 104, sí.',
+];

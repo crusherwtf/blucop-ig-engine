@@ -3,7 +3,7 @@
 //
 //   node generar.mjs                → tipo automático para hoy
 //   node generar.mjs pregunta       → fuerza un tipo (pregunta, pregunta_dificil, sabias,
-//                                     psico, esquema, reto, reel, reel_anuncio)
+//                                     psico, esquema, reto, reel, reel_anuncio, motivacion)
 //   node generar.mjs auto 2026-07-30 → genera para una fecha concreta
 import { chromium } from 'playwright';
 import { writeFileSync, readFileSync, copyFileSync, existsSync } from 'node:fs';
@@ -13,7 +13,7 @@ import {
   hoyMadrid, asegurarDir, ffmpeg, asegurarMedia,
 } from './lib/util.mjs';
 import * as T from './plantillas.mjs';
-import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO } from './copys.mjs';
+import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO, FRASES_MOTIVACION } from './copys.mjs';
 
 // Lunes→domingo. Desde el 2026-08-03: 4 reels y 3 estáticos por semana.
 // Antes era 1 reel de 7, y con 129 publicaciones la cuenta seguía en 15 seguidores: los
@@ -35,6 +35,17 @@ const ANUNCIOS = [
   'blucop-anuncio-cine.mp4', 'blucop-anuncio-ugc.mp4',
 ];
 const VIDEO_DEMO = 'blucop-app-demo.mp4';
+
+// Fondos del reel de motivación (post de tarde). Los dos primeros son ventanas del anuncio
+// cinematográfico ELEGIDAS PARA NO PISAR sus rótulos incrustados ("nadie ve las horas…"
+// se desvanece hasta ~4.5s, "cada madrugada…" entra en ~9.3s y dura hasta ~13.4s, "habrá
+// valido la pena" entra en ~19.5s): si se mueven las ventanas, extraer fotogramas antes
+// para comprobar dónde cae el texto. El tercero es el lienzo de marca, animado con zoompan.
+const FONDOS_MOTIVACION = [
+  { video: 'blucop-anuncio-cine.mp4', inicio: 4.6, dur: 4.6 },  // estudio nocturno (libros, móvil)
+  { video: 'blucop-anuncio-cine.mp4', inicio: 13.6, dur: 5.4 }, // bus + corredor al atardecer
+  { dur: 6.0 },                                                 // fondo de marca (Ken Burns)
+];
 
 const fecha = process.argv[3] ?? hoyMadrid();
 const diaSemana = new Date(fecha + 'T12:00:00').getDay();
@@ -351,6 +362,47 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
     -map "[v2]" -map 3:a -t 10 -r 30 -c:v libx264 -pix_fmt yuv420p -preset medium -crf 20 -c:a aac -shortest "${salida}"`);
   guardarMeta({ formato: 'reel', video: 'reel.mp4',
     caption: montarCaption(elegir(GANCHOS.pregunta, rng)) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'motivacion') {
+  // Reel de tarde (días alternos): una frase de mentalidad en grande sobre b-roll del
+  // anuncio cinematográfico o sobre el lienzo de marca. Es la pata emocional del
+  // calendario (todo lo demás es técnico) y va en reel porque es la única superficie
+  // con distribución a no-seguidores (métricas del 9-ago: alcance 45 vs 5).
+  const libres = FRASES_MOTIVACION.map((_, i) => i).filter(i => !estado.usadas_frases.includes(i));
+  if (!libres.length) { estado.usadas_frases = []; libres.push(...FRASES_MOTIVACION.map((_, i) => i)); }
+  const idxFrase = elegir(libres, rng);
+  estado.usadas_frases.push(idxFrase);
+  const frase = FRASES_MOTIVACION[idxFrase];
+
+  const [ov] = await renderizar([T.overlayMotivacion(frase)], ['overlay.png'],
+    { alto: 1920, formato: 'png' });
+  const fondo = FONDOS_MOTIVACION[estado.motiv_idx % FONDOS_MOTIVACION.length];
+  estado.motiv_idx++;
+  const salida = path.join(dir, 'reel.mp4');
+  const fadeOut = (fondo.dur - 0.6).toFixed(1);
+
+  if (fondo.video) {
+    const video = await asegurarMedia(fondo.video);
+    if (!video) throw new Error(`Falta el vídeo base: ${fondo.video} (ni en el Escritorio ni en ig-posts/media/)`);
+    // Se conserva el audio del propio tramo (la música del anuncio), con fundido.
+    ffmpeg(`-ss ${fondo.inicio} -t ${fondo.dur} -i "${video}" -i "${ov}" \
+      -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.06:saturation=0.92[v0];[v0][1:v]overlay=0:0[v]" \
+      -map "[v]" -map 0:a -r 30 -c:v libx264 -pix_fmt yuv420p -preset medium -crf 20 \
+      -c:a aac -af "afade=t=in:d=0.5,afade=t=out:st=${fadeOut}:d=0.6" -shortest "${salida}"`);
+  } else {
+    // Lienzo de marca + Ken Burns (zoompan sobre la imagen escalada al 150% para evitar
+    // el tembleque del zoom subpíxel) y la música del anuncio como pista de audio.
+    const [img] = await renderizar([T.fondoMotivacion()], ['fondo.jpg'], { alto: 1920 });
+    const cine = await asegurarMedia('blucop-anuncio-cine.mp4');
+    if (!cine) throw new Error('Falta blucop-anuncio-cine.mp4 para la música del fondo de marca');
+    const frames = Math.round(fondo.dur * 30);
+    ffmpeg(`-i "${img}" -ss 4.8 -t ${fondo.dur} -i "${cine}" -i "${ov}" \
+      -filter_complex "[0:v]scale=1620:2880,zoompan=z='1+0.00045*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=${frames}:s=1080x1920:fps=30[v0];[v0][2:v]overlay=0:0[v]" \
+      -map "[v]" -map 1:a -t ${fondo.dur} -c:v libx264 -pix_fmt yuv420p -preset medium -crf 20 \
+      -c:a aac -af "afade=t=in:d=0.5,afade=t=out:st=${fadeOut}:d=0.6" "${salida}"`);
+  }
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', frase,
+    caption: montarCaption(elegir(GANCHOS.motivacion, rng)) + '\n\n' + bloqueFinal });
 
 } else if (tipo === 'reel_anuncio') {
   const candidatos = (await Promise.all(ANUNCIOS.map(asegurarMedia))).filter(Boolean);
