@@ -14,6 +14,7 @@ import {
 } from './lib/util.mjs';
 import * as T from './plantillas.mjs';
 import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO, FRASES_MOTIVACION } from './copys.mjs';
+import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuentaAtras } from './campania.mjs';
 
 // Lunes→domingo. Desde el 2026-08-03: 4 reels y 3 estáticos por semana.
 // Antes era 1 reel de 7, y con 129 publicaciones la cuenta seguía en 15 seguidores: los
@@ -47,7 +48,19 @@ const DIR_FONDOS_IA = path.join(RAIZ, 'marca', 'fondos-ia');
 
 const fecha = process.argv[3] ?? hoyMadrid();
 const diaSemana = new Date(fecha + 'T12:00:00').getDay();
+const campania = enCampania(fecha);
 let tipo = process.argv[2] && process.argv[2] !== 'auto' ? process.argv[2] : TIPO_POR_DIA[diaSemana];
+
+// La franja de tarde llega como pseudo-tipo `tarde` (motor.sh no sabe de campañas):
+// en campaña es la cuenta atrás DIARIA al 26-S; el resto del año, motivación alterna.
+if (tipo === 'tarde') tipo = campania ? 'cuenta_atras' : 'motivacion';
+
+// Campaña 26-S: mientras dura, el calendario semanal de mediodía se sustituye por el de
+// campania.mjs (ganchos cada ~5 días, preguntas oficiales el resto). Al día siguiente del
+// examen esta rama deja de entrar y todo vuelve solo al calendario de siempre.
+else if (!process.argv[2] || process.argv[2] === 'auto') {
+  if (campania) tipo = tipoMediodiaCampania(fecha);
+}
 
 // Día estático: se elige por el número de día absoluto, no por el de la semana, para que la
 // rotación avance de verdad (si fuese por día de la semana, el martes sería siempre el mismo).
@@ -61,7 +74,8 @@ const estado = await leerEstado();
 // Uno de cada cuatro reels es un anuncio ya montado; los otros tres son pregunta en vídeo.
 // La proporción importa: solo hay 4 anuncios (ANUNCIOS), así que al 50% se repetirían cada
 // dos semanas. Las preguntas en vídeo salen de un pozo de decenas de miles y no se agotan.
-if (tipo === 'reel') {
+// En campaña no hay anuncios enlatados: el gancho del 26-S ya hace de anuncio.
+if (tipo === 'reel' && !campania) {
   tipo = estado.reel_idx % 4 === 3 ? 'reel_anuncio' : 'reel';
   estado.reel_idx++;
 }
@@ -76,7 +90,7 @@ async function traerPregunta({ dificil = false } = {}) {
     ? `and p.dificultad = 'dificil'`
     : `and p.es_examen_oficial`;
   const filas = await sql(`
-    select p.id, p.enunciado, p.explicacion, p.es_examen_oficial, p.anio_examen,
+    select p.id, p.enunciado, p.explicacion, p.es_examen_oficial, p.anio_examen, p.tema_numero,
            json_agg(json_build_object('texto', r.texto, 'correcta', r.es_correcta) order by r.letra) as opciones
     from preguntas p join respuestas r on r.pregunta_id = p.id
     where p.activo and coalesce(p.entra_en_oposicion, true)
@@ -270,11 +284,13 @@ async function plazasFundador() {
 //   4. CTA de guardado        → guardados (la señal que más alarga la vida del post)
 function montarCaption(gancho, extra = '') {
   const clave = tipo.startsWith('reel') ? 'reel' : tipo;
+  // En campaña, TODOS los captions llevan la línea de cuenta atrás al 26-S.
+  const cuentaAtras = campania ? lineaCuentaAtras(fecha) : '';
   // Ojo: los bloques se separan con línea en blanco, así que se montan aparte y
   // se filtran DESPUÉS (un filter(Boolean) sobre las líneas se comería los saltos).
   return [
     gancho,
-    [extra, elegir(CONTEXTO[clave] ?? [], rng)].filter(Boolean).join('\n'),
+    [cuentaAtras, extra, elegir(CONTEXTO[clave] ?? [], rng)].filter(Boolean).join('\n'),
     [PIE_ENGAGEMENT[clave], GUARDADO[clave]].filter(Boolean).join('\n'),
   ].filter(Boolean).join('\n\n');
 }
@@ -350,7 +366,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   if (!videoDemo) throw new Error(`Falta el vídeo demo: ${VIDEO_DEMO} (ni en el Escritorio ni en ig-posts/media/)`);
   const p = await traerPregunta({});
   const [ovP, ovR] = await renderizar(
-    [T.overlayReelPregunta(p), T.overlayReelRespuesta(p)],
+    [T.overlayReelPregunta(p, { dias: campania ? diasParaExamen(fecha) : null }), T.overlayReelRespuesta(p)],
     ['overlay-pregunta.png', 'overlay-respuesta.png'],
     { alto: 1920, formato: 'png' });
   const salida = path.join(dir, 'reel.mp4');
@@ -397,6 +413,75 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   copyFileSync(video, path.join(dir, 'reel.mp4'));
   guardarMeta({ formato: 'reel', video: 'reel.mp4', origen: path.basename(video),
     caption: montarCaption(elegir(GANCHOS.reel, rng)) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'repaso_oficial') {
+  // Campaña 26-S: pregunta LITERAL de un examen oficial, con año y tema a la vista.
+  const p = await traerPregunta({});
+  const anio = p.anio_examen ?? 'anterior';
+  await renderizar(
+    [T.slidePregunta(p, { insigniaOverride: `EXAMEN OFICIAL ${anio} · LITERAL` }), T.slideRespuesta(p),
+     T.slideCierre('repaso_oficial', { plazas, dato: 'los 5 exámenes oficiales en PDF: blucop.es/examenes' })],
+    ['1-pregunta.jpg', '2-respuesta.jpg', CIERRE]);
+  const letras = ['A', 'B', 'C', 'D'];
+  const correcta = p.opciones.findIndex(o => o.correcta);
+  const extra = `📅 Examen oficial ${anio}${p.tema_numero ? ` · Tema ${p.tema_numero}` : ''}. Así lo preguntó el tribunal.`;
+  guardarMeta({
+    formato: 'carrusel', slides: conCierre(['1-pregunta.jpg', '2-respuesta.jpg']),
+    respuesta_correcta: correcta >= 0 ? letras[correcta] : null, anio_examen: p.anio_examen,
+    caption: montarCaption(elegir(GANCHOS.repaso_oficial, rng), extra) + '\n\n' + bloqueFinal,
+  });
+
+} else if (tipo === 'cuenta_atras') {
+  // Campaña 26-S (tarde, DIARIA): número gigante de días restantes + el dato útil del día.
+  // El fondo sale del mismo pozo IA que motivación, rotando por motiv_idx.
+  const dias = diasParaExamen(fecha);
+  const dato = datoDelDia(fecha);
+  const fondosIA = existsSync(DIR_FONDOS_IA)
+    ? readdirSync(DIR_FONDOS_IA).filter(f => /\.(jpe?g|png)$/i.test(f)).sort() : [];
+  const idxFondo = estado.motiv_idx;
+  estado.motiv_idx++;
+  let opciones, etiquetaFondo;
+  if (fondosIA.length) {
+    const f = fondosIA[idxFondo % fondosIA.length];
+    const mime = /\.png$/i.test(f) ? 'image/png' : 'image/jpeg';
+    opciones = { fondoB64: `data:${mime};base64,` + readFileSync(path.join(DIR_FONDOS_IA, f)).toString('base64') };
+    etiquetaFondo = `ia:${f}`;
+  } else {
+    opciones = { variante: idxFondo % T.NUM_FONDOS_MOTIVACION };
+    etiquetaFondo = `css:${opciones.variante}`;
+  }
+  await renderizar([T.slideCuentaAtras(dias, dato, opciones)], ['1-cuenta-atras.jpg']);
+  guardarMeta({ formato: 'imagen', slides: ['1-cuenta-atras.jpg'], dias, dato: dato.t, fondo: etiquetaFondo,
+    caption: montarCaption(elegir(GANCHOS.cuenta_atras, rng)) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'gancho_examen') {
+  // Campaña 26-S: el anuncio de conversión — "el examen resuelto el mismo día" + los PDF.
+  const dias = diasParaExamen(fecha);
+  await renderizar(
+    [T.slideGanchoPortada(dias), T.slideGanchoPdfs(),
+     T.slideCierre('gancho_examen', { plazas, dato: 'exámenes oficiales en PDF gratis: blucop.es/examenes' })],
+    ['1-gancho.jpg', '2-pdfs.jpg', CIERRE]);
+  guardarMeta({ formato: 'carrusel', slides: conCierre(['1-gancho.jpg', '2-pdfs.jpg']), dias,
+    caption: montarCaption(elegir(GANCHOS.gancho_examen, rng)) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'lo_que_mas_cae') {
+  // Campaña 26-S: ranking REAL de temas por preguntas en los 5 exámenes oficiales.
+  // Datos vivos del banco (nada inventado): se cuentan al generar.
+  const ranking = await sql(`
+    select p.tema_numero as tema, count(*)::int as n, coalesce(max(e.titulo), '') as titulo
+    from preguntas p left join esquemas e on e.numero = p.tema_numero
+    where p.es_examen_oficial and p.oposicion_codigo = 'escala_basica' and p.tema_numero is not null
+    group by p.tema_numero order by n desc, p.tema_numero limit 5;`);
+  const totalFilas = await sql(`
+    select count(*)::int as total from preguntas
+    where es_examen_oficial and oposicion_codigo = 'escala_basica';`);
+  if (ranking.length < 3) throw new Error('Sin datos suficientes para el ranking de temas');
+  await renderizar(
+    [T.slideLoQueMasCae({ ranking, total: totalFilas[0]?.total ?? 500 }),
+     T.slideCierre('lo_que_mas_cae', { plazas, dato: 'los 5 exámenes oficiales en PDF: blucop.es/examenes' })],
+    ['1-ranking.jpg', CIERRE]);
+  guardarMeta({ formato: 'carrusel', slides: conCierre(['1-ranking.jpg']), ranking,
+    caption: montarCaption(elegir(GANCHOS.lo_que_mas_cae, rng)) + '\n\n' + bloqueFinal });
 
 } else {
   throw new Error(`Tipo desconocido: ${tipo}`);

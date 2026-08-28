@@ -69,6 +69,31 @@ export const GANCHOS = {
     'Hoy también se estudia. Y lo sabes.',
     'Guárdalo para un día duro 🖤',
   ],
+  // ── Campaña cuenta atrás al 26-S ──
+  cuenta_atras: [
+    'Un día menos. Un dato más 👇',
+    'La cuenta atrás no espera ⏳',
+    'Hoy toca este dato. Apúntalo 📝',
+    'Cada día, un dato que suma 👇',
+  ],
+  repaso_oficial: [
+    'Así pregunta el tribunal 👇',
+    'Cayó en el examen oficial. Literal.',
+    'Pregunta oficial. ¿La tienes?',
+    'Esto ya lo preguntaron. Volverá.',
+  ],
+  lo_que_mas_cae: [
+    'Lo que MÁS cae en el examen 📊',
+    'Datos, no corazonadas 📊',
+    '5 exámenes oficiales analizados 👇',
+    'Prioriza: esto es lo que más cae.',
+  ],
+  gancho_examen: [
+    'El 26-S, el examen resuelto AQUÍ.',
+    'Atento a lo que viene el 26-S 👇',
+    'El día del examen pasa algo aquí 👇',
+    'Guárdate esta cuenta para el 26-S.',
+  ],
 };
 
 // Segunda línea: da la razón para quedarse (contexto/valor), nunca repite el gancho.
@@ -121,10 +146,34 @@ export const CONTEXTO = {
     'A todos les pesó alguna vez. Aprobaron los que siguieron.',
     'Un minuto de cabeza fría vale una tarde entera de estudio.',
   ],
+  cuenta_atras: [
+    'Cada día hasta el examen, un dato útil de la convocatoria. Guárdalos todos.',
+    'La recta final no se improvisa: se planifica día a día. Este dato es el de hoy.',
+    'Un dato al día hasta el 26-S. El día del examen los llevarás todos.',
+  ],
+  repaso_oficial: [
+    'Es una pregunta literal de un examen oficial. Así redacta el tribunal, así te la vas a encontrar.',
+    'Los exámenes oficiales son la mejor pista de lo que viene: el tribunal se repite más de lo que crees.',
+    'Si dominas cómo preguntan, ya llevas medio punto. El temario es la otra mitad.',
+  ],
+  lo_que_mas_cae: [
+    'Hemos contado las preguntas de los últimos 5 exámenes oficiales, tema a tema. Esto no es intuición: son datos.',
+    'A tres semanas del examen no se estudia todo por igual: se prioriza lo que más cae.',
+    'Si el tribunal se parece a sus últimos 5 exámenes, esta lista es tu orden de repaso.',
+  ],
+  gancho_examen: [
+    'El mismo día del examen publicaremos el examen oficial RESUELTO y desarrollado, gratis, en blucop.es/examenes.',
+    'Mientras llega el 26-S: los exámenes oficiales 2021-2025 ya están en PDF gratis (con y sin soluciones) en blucop.es/examenes.',
+    'Saliendo del examen querrás saber tu nota. Aquí tendrás la corrección desarrollada, pregunta a pregunta.',
+  ],
 };
 
 // Pregunta abierta final: los comentarios son la señal más rápida de alcance.
 export const PIE_ENGAGEMENT = {
+  cuenta_atras: '💬 ¿Cómo llevas la recta final? Cuéntalo en comentarios.',
+  repaso_oficial: '👇 Comenta tu letra ANTES de deslizar. Como en el examen: sin trampas.',
+  lo_que_mas_cae: '💬 ¿Cuál de estos temas llevas peor? Dilo en comentarios.',
+  gancho_examen: '💬 Etiqueta a quien se presenta el 26-S. Le interesa saberlo.',
   pregunta: '👇 Comenta tu respuesta ANTES de deslizar. Sin trampas.',
   pregunta_dificil: '👇 Comenta tu letra antes de ver la solución. A ver quién no cae.',
   sabias: '💬 ¿Lo sabías o te pilla nuevo? Dilo en comentarios.',
@@ -139,6 +188,10 @@ export const PIE_ENGAGEMENT = {
 
 // CTA de guardado: es la acción que más pesa para que el post siga circulando.
 export const GUARDADO = {
+  cuenta_atras: '🔖 Guarda la serie completa: un dato al día hasta el examen.',
+  repaso_oficial: '🔖 Guárdala: las oficiales son las que se repiten.',
+  lo_que_mas_cae: '🔖 Guárdalo: es tu orden de repaso para la recta final.',
+  gancho_examen: '🔖 Guárdalo y vuelve el 26-S: aquí estará el examen resuelto.',
   pregunta: '🔖 Guárdalo para repasarlo el domingo.',
   pregunta_dificil: '🔖 Guárdalo: esta caerá otra vez.',
   sabias: '🔖 Guárdalo y repásalo en una semana.',

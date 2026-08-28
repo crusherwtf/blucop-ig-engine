@@ -60,10 +60,10 @@ const pie = (izq, desliza = null) => `<div class="pie"><span>${izq}</span>
 const LETRAS = ['A', 'B', 'C', 'D'];
 
 // ── Pregunta de examen (carrusel de 2) ─────────────────────────────────────
-export function slidePregunta(p, { dificil = false } = {}) {
-  const insignia = p.es_examen_oficial
+export function slidePregunta(p, { dificil = false, insigniaOverride = null } = {}) {
+  const insignia = insigniaOverride ?? (p.es_examen_oficial
     ? `PREGUNTA REAL DE EXAMEN${p.anio_examen ? ' · ' + p.anio_examen : ''}`
-    : (dificil ? 'NIVEL DIFÍCIL' : 'TEST DEL DÍA');
+    : (dificil ? 'NIVEL DIFÍCIL' : 'TEST DEL DÍA'));
   const ops = p.opciones.map((o, i) => `
     <div style="display:flex; gap:24px; align-items:center; padding:26px 32px; border-radius:22px;
       background:rgba(30,58,138,.35); border:2px solid rgba(96,165,250,.3); font-size:34px; font-weight:600; line-height:1.3;">
@@ -223,6 +223,10 @@ const CIERRES = {
   reto:      { titulo: 'Tu nota real, sin excusas', razon: 'Saber por dónde vas es la mitad del trabajo.' },
   concepto:  { titulo: 'Saberlo no es definirlo', razon: 'En el test te piden la palabra exacta, no la idea aproximada.' },
   tres_claves: { titulo: 'Lo mínimo, bien llevado', razon: 'Tres ideas firmes valen más que treinta páginas releídas.' },
+  cuenta_atras: { titulo: 'Cada día cuenta. Este también', razon: 'Un dato al día hasta el 26-S: guárdalos y llegarás con los deberes hechos.' },
+  repaso_oficial: { titulo: 'El tribunal se repite', razon: 'Quien entrena con exámenes oficiales reconoce las preguntas antes de leer las opciones.' },
+  lo_que_mas_cae: { titulo: 'Prioriza como un aprobado', razon: 'En la recta final no gana quien más estudia: gana quien mejor reparte las horas.' },
+  gancho_examen: { titulo: 'El 26-S se corrige aquí', razon: 'El examen oficial resuelto y desarrollado, gratis, el mismo día. Y los de 2021-2025 ya te esperan en PDF.' },
 };
 
 // ── Instrucción SES (actualidad, carrusel de 3) ────────────────────────────
@@ -286,16 +290,21 @@ export function slideCierre(tipo, { plazas = null, dato = null } = {}) {
 }
 
 // ── Overlays del reel (1080x1920, fondo transparente sobre vídeo) ──────────
-export function overlayReelPregunta(p) {
+export function overlayReelPregunta(p, { dias = null } = {}) {
   const ops = p.opciones.map((o, i) => `
     <div style="display:flex; gap:20px; align-items:center; padding:22px 30px; border-radius:20px;
       background:rgba(7,13,31,.82); border:2px solid rgba(96,165,250,.45); font-size:34px; font-weight:700;">
       <span style="min-width:50px;height:50px;border-radius:14px;background:#1D4ED8;display:flex;align-items:center;justify-content:center;font-weight:800;">${LETRAS[i]}</span>
       <span>${escaparHtml(o.texto)}</span></div>`).join('');
+  // Chip de campaña: los días que quedan para el 26-S, encima de la pregunta.
+  const chip = dias == null ? '' : `
+      <div style="align-self:flex-start; padding:10px 22px; border-radius:999px; background:rgba(180,83,9,.9);
+        border:2px solid rgba(251,191,36,.8); font-size:24px; font-weight:800; letter-spacing:1.5px; color:#FEF3C7;">
+        ⏳ ${dias === 0 ? 'HOY ES EL EXAMEN' : dias === 1 ? 'MAÑANA ES EL EXAMEN' : `QUEDAN ${dias} DÍAS · 26-S`}</div>`;
   return shell(`
     <div style="height:100%; display:flex; flex-direction:column; justify-content:center; gap:30px; padding:0 8px;">
       <div style="align-self:flex-start; padding:12px 26px; border-radius:999px; background:linear-gradient(90deg,#1D4ED8,#3B82F6);
-        font-size:26px; font-weight:800; letter-spacing:2px;">PREGUNTA REAL DE EXAMEN</div>
+        font-size:26px; font-weight:800; letter-spacing:2px;">PREGUNTA REAL DE EXAMEN</div>${chip}
       <div style="font-size:52px; font-weight:800; line-height:1.2; text-shadow:0 4px 24px rgba(0,0,0,.8);
         background:rgba(7,13,31,.72); padding:32px 36px; border-radius:26px;">${escaparHtml(p.enunciado)}</div>
       ${ops}
@@ -453,6 +462,105 @@ export const NUM_FONDOS_MOTIVACION = FONDOS_CSS.length;
 export function fondoMotivacion(variante = 0) {
   const v = FONDOS_CSS[((variante % FONDOS_CSS.length) + FONDOS_CSS.length) % FONDOS_CSS.length];
   return shell(`${v()}${grano()}${vineta()}`, { alto: 1920 });
+}
+
+// ── Campaña 26-S · cuenta atrás de la tarde (imagen 4:5) ───────────────────
+// Número gigante + dato útil del día. Reutiliza el pozo de fondos IA de motivación
+// (mismo parámetro fondoB64); sin pozo, cae a los diseños CSS igual que motivación.
+export function slideCuentaAtras(dias, dato, { fondoB64 = null, variante = 0 } = {}) {
+  const fondo = fondoB64
+    ? `<div style="position:absolute; inset:0; background:url(${fondoB64}) center/cover;"></div>`
+    : FONDOS_CSS[((variante % FONDOS_CSS.length) + FONDOS_CSS.length) % FONDOS_CSS.length]();
+  // Ojo: la tarde del día 0 el examen YA ha pasado (el post sale a las 21:15).
+  const cifra = dias === 0
+    ? `<div style="font-size:110px; font-weight:800; line-height:1.05; letter-spacing:-2px;">SE ACABÓ 💙</div>`
+    : dias === 1
+      ? `<div style="font-size:110px; font-weight:800; line-height:1.05; letter-spacing:-2px;">MAÑANA<br>ES EL DÍA</div>`
+      : `<div style="display:flex; align-items:baseline; gap:26px; justify-content:center;">
+          <span style="font-size:340px; font-weight:800; line-height:.9; letter-spacing:-10px;
+            text-shadow:0 10px 60px rgba(0,0,0,.9); background:linear-gradient(180deg,#BFDBFE,#3B82F6);
+            -webkit-background-clip:text; background-clip:text; color:transparent;
+            filter:drop-shadow(0 6px 30px rgba(59,130,246,.55));">${dias}</span>
+          <span style="font-size:58px; font-weight:800; color:#DBEAFE; text-shadow:0 4px 24px rgba(0,0,0,.9);">DÍAS</span>
+        </div>`;
+  return shell(`
+    ${fondo}${grano()}${vineta()}
+    <div style="position:absolute; inset:0; background:radial-gradient(ellipse 105% 68% at 50% 46%, rgba(4,9,22,.6) 0%, rgba(4,9,22,.28) 55%, transparent 100%);"></div>
+    <div style="position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:34px; padding:0 26px;">
+      <div style="padding:13px 30px; border-radius:999px; background:rgba(7,13,31,.7); border:2px solid rgba(251,191,36,.6);
+        font-size:24px; font-weight:800; letter-spacing:3px; color:#FDE68A;">CUENTA ATRÁS · EXAMEN 26-S</div>
+      ${cifra}
+      ${dias > 1 ? `<div style="font-size:30px; font-weight:700; color:#C7D8F8; text-shadow:0 2px 14px rgba(0,0,0,.9);">para el examen de Escala Básica</div>` : ''}
+      <div style="margin-top:14px; max-width:920px; padding:34px 40px; border-radius:26px; background:rgba(7,13,31,.78);
+        border:2px solid rgba(96,165,250,.4); text-align:left;">
+        <div style="font-size:23px; font-weight:800; letter-spacing:2.5px; color:#93C5FD; margin-bottom:12px;">📌 EL DATO DE HOY</div>
+        <div style="font-size:36px; font-weight:800; line-height:1.25;">${escaparHtml(dato.t)}</div>
+        <div style="font-size:28px; font-weight:600; line-height:1.45; color:#DBEAFE; margin-top:14px;">${escaparHtml(dato.d)}</div>
+      </div>
+    </div>
+    <div style="position:absolute; left:0; right:0; bottom:52px; display:flex; align-items:center; justify-content:center; gap:15px;
+      font-size:26px; font-weight:800; color:#CFE0FF; text-shadow:0 2px 12px rgba(0,0,0,.9);">
+      <img src="${LOGO}" style="width:48px; height:48px; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(59,130,246,.6));">
+      <span>@blucop_app · exámenes oficiales en blucop.es/examenes</span></div>`,
+    { alto: 1350 });
+}
+
+// ── Campaña 26-S · gancho "el examen resuelto el mismo día" (carrusel) ─────
+export function slideGanchoPortada(dias) {
+  const chip = dias === 0 ? 'HOY ES EL DÍA · MUCHA SUERTE' : dias === 1 ? 'MAÑANA ES EL DÍA' : `QUEDAN ${dias} DÍAS PARA EL 26-S`;
+  const titulo = dias === 0
+    ? `Hoy te examinas.<br>Esta tarde, <span class="azul">el examen resuelto aquí</span>.`
+    : `El 26-S publicamos el <span class="azul">examen oficial resuelto</span> el mismo día`;
+  const sub = dias === 0
+    ? 'Nada más salir: todas las preguntas con su respuesta y el desarrollo de por qué, gratis, en blucop.es/examenes.'
+    : 'Cada pregunta con su respuesta correcta y el desarrollo de por qué, gratis, en blucop.es/examenes. Sin esperar a la plantilla.';
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia ambar" style="margin-top:0;">⏳ ${chip}</div>
+      <div class="titulo" style="font-size:66px;">${titulo}</div>
+      <div style="margin-top:34px; font-size:35px; line-height:1.45; color:#C7D8F8; font-weight:600;">${sub}</div>
+    </div>
+    ${pie('@blucop_app · <strong>Oposición Policía Nacional</strong>', 'Y hay más')}`);
+}
+
+export function slideGanchoPdfs() {
+  const filas = [
+    ['📄', 'Exámenes oficiales 2021-2025', 'los 5 completos, 100 preguntas cada uno'],
+    ['🖨️', 'Versión SIN resolver', 'maquetada como el examen real, para imprimir y hacerla en papel'],
+    ['✅', 'Versión RESUELTA', 'respuesta marcada + explicación + dónde lo dice la ley'],
+    ['🆓', 'Gratis, sin registro', 'en blucop.es/examenes'],
+  ].map(([ico, fuerte, resto]) => `
+    <div style="display:flex; align-items:center; gap:24px; padding:26px 30px; border-radius:22px;
+      background:rgba(30,58,138,.32); border:2px solid rgba(96,165,250,.28); font-size:31px; font-weight:600; line-height:1.35;">
+      <span style="font-size:44px;">${ico}</span><span><strong style="color:#fff; font-weight:800;">${fuerte}</strong> · ${resto}</span></div>`).join('');
+  return shell(`${cabecera()}
+    <div class="insignia">MIENTRAS LLEGA EL 26-S</div>
+    <div class="titulo" style="font-size:58px;">Entrena con los <span class="azul">exámenes de verdad</span></div>
+    <div style="display:flex; flex-direction:column; gap:20px; margin-top:44px;">${filas}</div>
+    ${pie('blucop.es/examenes · <strong>PDF gratis</strong>', 'Antes de irte')}`);
+}
+
+// ── Campaña 26-S · ranking "lo que más cae" (datos reales de 5 exámenes) ───
+export function slideLoQueMasCae({ ranking, total }) {
+  const max = Math.max(...ranking.map(r => r.n));
+  const filas = ranking.map((r, i) => `
+    <div style="display:flex; align-items:center; gap:22px;">
+      <div style="min-width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,${i === 0 ? '#B45309,#F59E0B' : '#1D4ED8,#3B82F6'});
+        display:flex; align-items:center; justify-content:center; font-weight:800; font-size:26px;">${i + 1}</div>
+      <div style="flex:1;">
+        <div style="font-size:30px; font-weight:800; line-height:1.2;">Tema ${r.tema}${r.titulo ? ` · ${escaparHtml(recortar(r.titulo, 42))}` : ''}</div>
+        <div style="margin-top:10px; height:18px; border-radius:99px; background:rgba(15,23,42,.6); overflow:hidden;">
+          <div style="width:${Math.round(r.n / max * 100)}%; height:100%; border-radius:99px;
+            background:linear-gradient(90deg,#1D4ED8,#60A5FA); box-shadow:0 0 18px rgba(59,130,246,.6);"></div></div>
+      </div>
+      <div style="font-size:32px; font-weight:800; color:#93C5FD; min-width:118px; text-align:right;">${r.n} preg.</div>
+    </div>`).join('');
+  return shell(`${cabecera()}
+    <div class="insignia">LO QUE MÁS CAE 📊</div>
+    <div class="titulo" style="font-size:52px;">Los ${ranking.length} temas con más preguntas en los <span class="azul">últimos 5 exámenes oficiales</span></div>
+    <div style="display:flex; flex-direction:column; gap:26px; margin-top:44px;">${filas}</div>
+    <div style="margin-top:34px; font-size:26px; color:#8FAEE8; font-weight:600;">Sobre ${total} preguntas oficiales de Escala Básica (2021-2025). Fuente: banco BluCop.</div>
+    ${pie('🔖 Guárdalo: es tu orden de repaso', 'Antes de irte')}`);
 }
 
 export function recortar(s, n) {

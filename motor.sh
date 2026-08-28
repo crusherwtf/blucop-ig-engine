@@ -12,13 +12,12 @@ source ~/.zshenv 2>/dev/null || true
 echo "── BluCop IG · $(date '+%Y-%m-%d %H:%M') ──"
 
 # Franja: sin argumentos (o con un tipo) es el post de mediodía de siempre. Con `tarde`
-# como primer argumento es el reel de motivación de la tarde (días alternos): la cadencia
-# y el anti-duplicado por franja los decide el candado.
+# como primer argumento es el post de la tarde: motivación en días alternos normalmente,
+# o la cuenta atrás DIARIA al 26-S mientras dura la campaña (lo decide generar.mjs con el
+# pseudo-tipo `tarde`; la cadencia y el anti-duplicado por franja los decide el candado).
 FRANJA=""
 if [ "${1:-}" = "tarde" ]; then
   FRANJA="tarde"
-  shift
-  set -- motivacion "$@"
 fi
 
 # Candado compartido: si la franja de hoy ya está cubierta (la haya hecho quien la haya
