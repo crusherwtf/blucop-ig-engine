@@ -505,6 +505,25 @@ export function slideCuentaAtras(dias, dato, { fondoB64 = null, variante = 0 } =
     { alto: 1350 });
 }
 
+// ── Especial: anuncio del apartado de exámenes en PDF (2026-08-28) ─────────
+// Portada del lanzamiento de blucop.es/examenes. La usa el especial
+// generar-anuncio-examenes.mjs (fuera del calendario, como las instrucciones).
+export function slideAnuncioExamenes(dias) {
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia verde" style="margin-top:0;">YA DISPONIBLE · GRATIS</div>
+      <div class="titulo" style="font-size:64px;">Los <span class="azul">exámenes oficiales</span> de Policía Nacional, en PDF</div>
+      <div style="margin-top:32px; font-size:35px; line-height:1.45; color:#C7D8F8; font-weight:600;">
+        Las 5 últimas convocatorias de Escala Básica (2021-2025), completas: para hacerlas en papel
+        y resueltas con cada pregunta explicada.</div>
+      <div style="align-self:flex-start; margin-top:40px; padding:18px 32px; border-radius:20px;
+        background:linear-gradient(90deg,#1D4ED8,#3B82F6); font-size:34px; font-weight:800;
+        box-shadow:0 8px 32px rgba(59,130,246,.45);">blucop.es/examenes</div>
+      ${dias != null ? `<div style="margin-top:30px; font-size:28px; font-weight:700; color:#FDE68A;">⏳ Quedan ${dias} días para el examen del 26-S</div>` : ''}
+    </div>
+    ${pie('@blucop_app · <strong>Oposición Policía Nacional</strong>', 'Qué incluye')}`);
+}
+
 // ── Campaña 26-S · gancho "el examen resuelto el mismo día" (carrusel) ─────
 export function slideGanchoPortada(dias) {
   const chip = dias === 0 ? 'HOY ES EL DÍA · MUCHA SUERTE' : dias === 1 ? 'MAÑANA ES EL DÍA' : `QUEDAN ${dias} DÍAS PARA EL 26-S`;
@@ -526,7 +545,7 @@ export function slideGanchoPortada(dias) {
 export function slideGanchoPdfs() {
   const filas = [
     ['📄', 'Exámenes oficiales 2021-2025', 'los 5 completos, 100 preguntas cada uno'],
-    ['🖨️', 'Versión SIN resolver', 'maquetada como el examen real, para imprimir y hacerla en papel'],
+    ['🖨️', 'Para hacer en papel', 'con casillas para practicar o limpio, como el cuadernillo oficial'],
     ['✅', 'Versión RESUELTA', 'respuesta marcada + explicación + dónde lo dice la ley'],
     ['🆓', 'Gratis, sin registro', 'en blucop.es/examenes'],
   ].map(([ico, fuerte, resto]) => `
