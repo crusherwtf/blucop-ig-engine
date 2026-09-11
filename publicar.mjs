@@ -119,6 +119,13 @@ if (meta.formato === 'carrusel') {
   const url = await subir(meta.slides[0], clave);
   creacion = await graph(`${igUser}/media`, { image_url: url, caption: meta.caption });
   await esperarContenedor(creacion.id, { minutos: 2, etiqueta: 'imagen' });
+} else if (meta.formato === 'historia') {
+  // Story (1080x1920, 24 h). La API NO admite caption en las stories: el texto tiene que
+  // ir dentro de la imagen (lo pone la plantilla). Tampoco admite enlaces ni encuestas,
+  // así que la URL va escrita en grande en el propio diseño.
+  const url = await subir(meta.slides[0], clave);
+  creacion = await graph(`${igUser}/media`, { media_type: 'STORIES', image_url: url });
+  await esperarContenedor(creacion.id, { minutos: 2, etiqueta: 'historia' });
 } else if (meta.formato === 'reel') {
   const url = await subir(meta.video, clave);
   creacion = await graph(`${igUser}/media`, { media_type: 'REELS', video_url: url, caption: meta.caption });

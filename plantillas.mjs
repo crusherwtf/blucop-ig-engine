@@ -586,3 +586,98 @@ export function recortar(s, n) {
   s = String(s ?? '').trim();
   return s.length <= n ? s : s.slice(0, n - 1).trimEnd() + '…';
 }
+
+// ── Campaña 26-S · HISTORIA semanal (1080x1920) ────────────────────────────
+// Recordatorio de que el examen oficial se publica RESUELTO el mismo día. Va en stories
+// (24 h de vida), una vez por semana, así que es la pieza más agresiva de la campaña:
+// número gigante, un solo mensaje y la URL en grande.
+//
+// Zonas seguras de Instagram: la interfaz se come ~180 px arriba (foto de perfil) y
+// ~320 px abajo (barra de respuesta). Todo el contenido vive entre medias a propósito.
+//
+// Con el examen ya pasado (dias <= 0) cambia sola a "ya está publicado": así la historia
+// semanal sigue teniendo sentido el resto del año sin tocar nada.
+export function slideHistoriaExamen(dias, { fondoB64 = null, variante = 0 } = {}) {
+  const pasado = dias <= 0;
+  const fondo = fondoB64
+    ? `<div style="position:absolute; inset:0; background:url(${fondoB64}) center/cover;"></div>`
+    : FONDOS_CSS[((variante % FONDOS_CSS.length) + FONDOS_CSS.length) % FONDOS_CSS.length]();
+
+  const chip = pasado
+    ? { texto: '✅ YA DISPONIBLE · GRATIS', borde: 'rgba(52,211,153,.75)', color: '#A7F3D0' }
+    : { texto: `⏳ EXAMEN ESCALA BÁSICA · 26-S`, borde: 'rgba(251,191,36,.7)', color: '#FDE68A' };
+
+  // El bloque grande: cuenta atrás antes del examen, sello de publicado después.
+  const cifra = pasado
+    ? `<div style="font-size:120px; font-weight:800; line-height:.98; letter-spacing:-4px;
+         background:linear-gradient(180deg,#D1FAE5,#10B981); -webkit-background-clip:text; background-clip:text;
+         color:transparent; filter:drop-shadow(0 8px 34px rgba(16,185,129,.5));">PUBLICADO</div>`
+    : dias === 1
+      ? `<div style="font-size:132px; font-weight:800; line-height:.98; letter-spacing:-4px;
+           background:linear-gradient(180deg,#FEF3C7,#F59E0B); -webkit-background-clip:text; background-clip:text;
+           color:transparent; filter:drop-shadow(0 8px 34px rgba(245,158,11,.55));">MAÑANA</div>`
+      : `<div style="display:flex; align-items:baseline; justify-content:center; gap:24px;">
+          <span style="font-size:360px; font-weight:800; line-height:.84; letter-spacing:-16px;
+            background:linear-gradient(180deg,#EFF6FF 6%,#93C5FD 46%,#2563EB 100%);
+            -webkit-background-clip:text; background-clip:text; color:transparent;
+            filter:drop-shadow(0 10px 44px rgba(59,130,246,.6));">${dias}</span>
+          <span style="margin-left:22px; font-size:64px; font-weight:800; color:#DBEAFE; letter-spacing:1px;
+            text-shadow:0 4px 22px rgba(0,0,0,.9);">DÍAS</span>
+        </div>`;
+
+  const titular = pasado
+    ? `El examen oficial,<br><span style="color:#6EE7B7;">resuelto pregunta a pregunta</span>`
+    : `Ese día publicamos el<br><span style="color:#7CB1FF;">examen oficial RESUELTO</span>`;
+
+  const sub = pasado
+    ? 'Las 100 preguntas con su respuesta y el desarrollo de por qué. Gratis, sin registro.'
+    : 'El mismo 26-S, nada más salir del examen. Las 100 preguntas con su respuesta y el porqué de cada una.';
+
+  const puntos = [
+    ['📄', '100 preguntas'],
+    ['✅', 'Con el porqué'],
+    ['🎁', 'Gratis'],
+  ].map(([ico, txt]) => `
+    <div style="display:flex; align-items:center; gap:14px; padding:20px 28px; border-radius:20px;
+      background:rgba(7,13,31,.72); border:2px solid rgba(96,165,250,.32); font-size:30px; font-weight:700;
+      color:#E6EEFF; white-space:nowrap;">
+      <span style="font-size:36px;">${ico}</span><span>${txt}</span></div>`).join('');
+
+  return shell(`
+    ${fondo}${grano(.09)}${vineta()}
+    <div style="position:absolute; inset:0; background:radial-gradient(ellipse 110% 60% at 50% 42%, rgba(4,9,22,.68) 0%, rgba(4,9,22,.34) 58%, transparent 100%);"></div>
+    <div style="position:absolute; left:0; right:0; top:0; height:300px; background:linear-gradient(180deg, rgba(4,9,22,.85), transparent);"></div>
+    <div style="position:absolute; left:0; right:0; bottom:0; height:420px; background:linear-gradient(0deg, rgba(4,9,22,.92), transparent);"></div>
+
+    <div style="position:relative; height:100%; padding:190px 64px 300px; display:flex; flex-direction:column;
+      align-items:center; text-align:center;">
+
+      <div style="display:flex; align-items:center; gap:16px;">
+        <img src="${LOGO}" style="width:62px; height:62px; object-fit:contain; filter:drop-shadow(0 4px 18px rgba(59,130,246,.7));">
+        <span style="font-size:34px; font-weight:800; letter-spacing:-.5px; text-shadow:0 2px 14px rgba(0,0,0,.9);">BluCop</span>
+      </div>
+
+      <div style="margin-top:34px; padding:15px 34px; border-radius:999px; background:rgba(7,13,31,.78);
+        border:2px solid ${chip.borde}; font-size:26px; font-weight:800; letter-spacing:3px; color:${chip.color};">
+        ${chip.texto}</div>
+
+      <div style="margin-top:auto;">${cifra}</div>
+
+      <div style="margin-top:48px; font-size:60px; font-weight:800; line-height:1.14; letter-spacing:-1.5px;
+        text-shadow:0 4px 26px rgba(0,0,0,.95);">${titular}</div>
+
+      <div style="margin-top:24px; max-width:880px; font-size:31px; font-weight:600; line-height:1.4; color:#CFE0FF;
+        text-shadow:0 2px 16px rgba(0,0,0,.95);">${sub}</div>
+
+      <div style="display:flex; gap:16px; margin-top:38px;">${puntos}</div>
+
+      <div style="margin-top:auto; padding:26px 52px; border-radius:26px;
+        background:linear-gradient(90deg,#1D4ED8,#3B82F6); font-size:46px; font-weight:800; letter-spacing:-.5px;
+        box-shadow:0 14px 54px rgba(59,130,246,.6); border:2px solid rgba(191,219,254,.5);">
+        blucop.es/examenes</div>
+
+      <div style="margin-top:26px; font-size:28px; font-weight:700; color:#9FBCF0; letter-spacing:1px;
+        text-shadow:0 2px 14px rgba(0,0,0,.9);">@blucop_app · link en la bio</div>
+    </div>`,
+    { alto: 1920 });
+}

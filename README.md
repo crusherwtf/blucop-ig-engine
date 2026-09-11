@@ -26,6 +26,14 @@ no" la decide `lib/candado.mjs tarde` (días absolutos pares), no el cron: así 
 nunca discrepan sobre si hoy toca. Al ser imagen, la red de seguridad del feed (Zapier)
 también la cubre (con los reels no podía).
 
+**Historia semanal (viernes ~18:30, desde el 2026-09-11).** Tipo `historia_examen`: una
+STORY 1080x1920 recordando que el día del examen publicamos el examen oficial RESUELTO en
+blucop.es/examenes. Va en su propia pista (ni ocupa el post de mediodía ni el de la tarde) y
+dura 24 h, así que la cadencia semanal no satura el feed. Es lo único que publica stories:
+la API NO admite caption, enlaces ni encuestas en stories, así que el mensaje y la URL van
+escritos dentro de la imagen. Pasado el 26-S la plantilla cambia sola de cuenta atrás a
+"ya publicado": no hay nada que desactivar.
+
 Todos los captions: gancho (rotativo con semilla diaria) + CTA de comentario + CTA
 app/fundadores + ~7 hashtags del nicho. Banco en `copys.mjs`.
 
@@ -35,10 +43,12 @@ app/fundadores + ~7 hashtags del nicho. Banco en `copys.mjs`.
   1080x1350 JPG) o monta el reel (ffmpeg, overlays PNG 1080x1920 sobre el vídeo demo del
   Escritorio), y deja todo en `cola/YYYY-MM-DD-tipo/` (`meta.json` + `caption.txt`).
 - `publicar.mjs` — sube los ficheros al bucket público `ig-posts` (Supabase Storage) y
-  publica vía **Instagram Graph API** (imagen, carrusel o reel). Sin token → exit 2
+  publica vía **Instagram Graph API** (imagen, carrusel, reel o historia). Sin token → exit 2
   (el post queda "preparado"). Token: `~/.blucop-ig-token.json` > `META_IG_TOKEN` en `~/.zshenv`.
 - `refrescar-token.mjs` — renueva el token de 60 días (lo lanza la tarea semanal).
 - `motor.sh` — generar + publicar, con candado anti-doble-publicación (`registro.md`).
+- `historia.sh` — la historia semanal del 26-S (sin respaldo por Zapier: el feed RSS no
+  publica stories).
 - `estado.json` — ids ya usados (no se repite contenido) y alternancia de reels.
 - `plantillas.mjs` — todo el diseño (HTML → captura). Marca: navy + azul eléctrico, sans grueso.
 
@@ -66,6 +76,7 @@ soporta carrusel, reels y métricas). Si no hay token, cae automáticamente a la
 ```bash
 cd ~/Projects/blucop-growth/ig-engine && ./motor.sh            # post del día
 ./motor.sh tarde                                               # reel de motivación (si toca)
+./historia.sh                                                  # historia semanal del 26-S
 node generar.mjs esquema 2026-08-09                            # un tipo/fecha concreto
 node generar.mjs motivacion 2026-08-11                         # motivación forzada (siempre genera)
 node publicar.mjs cola/2026-08-09-esquema                      # publicar una carpeta
@@ -80,6 +91,7 @@ Cada franja tiene dos oportunidades, con el mismo candado compartido en Supabase
    `blucop-ig-motor-tarde`. Solo si el ordenador está encendido.
 2. **GitHub Actions · 12:20 y 21:15** (10:20/19:15 UTC) — repo privado
    `crusherwtf/blucop-ig-engine` (flujos `publicar.yml` y `publicar-tarde.yml`).
+   La historia semanal va solo por aquí: `historia-semanal.yml`, viernes 16:30 UTC.
    Si el Mac ya publicó, la ejecución de la nube se para sola en el candado. Si el Mac
    estaba apagado, publica ella. **Es la que garantiza que no falte ningún día.**
 

@@ -3,7 +3,8 @@
 //
 //   node generar.mjs                → tipo automático para hoy
 //   node generar.mjs pregunta       → fuerza un tipo (pregunta, pregunta_dificil, sabias,
-//                                     psico, esquema, reto, reel, reel_anuncio, motivacion)
+//                                     psico, esquema, reto, reel, reel_anuncio, motivacion,
+//                                     historia_examen)
 //   node generar.mjs auto 2026-07-30 → genera para una fecha concreta
 import { chromium } from 'playwright';
 import { writeFileSync, readFileSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
@@ -267,6 +268,23 @@ async function renderizar(paginasHtml, nombres, { ancho = 1080, alto = 1350, for
   return rutas;
 }
 
+// Fondo del post: pozo de imágenes IA (`marca/fondos-ia/`) rotando por índice; si el pozo
+// no existe (o va vacío), cae a los diseños CSS de plantillas.mjs y la pieza sale igual.
+function fondoRotado(idx) {
+  const fondosIA = existsSync(DIR_FONDOS_IA)
+    ? readdirSync(DIR_FONDOS_IA).filter(f => /\.(jpe?g|png)$/i.test(f)).sort() : [];
+  if (!fondosIA.length) {
+    const variante = idx % T.NUM_FONDOS_MOTIVACION;
+    return { opciones: { variante }, etiquetaFondo: `css:${variante}` };
+  }
+  const f = fondosIA[idx % fondosIA.length];
+  const mime = /\.png$/i.test(f) ? 'image/png' : 'image/jpeg';
+  return {
+    opciones: { fondoB64: `data:${mime};base64,` + readFileSync(path.join(DIR_FONDOS_IA, f)).toString('base64') },
+    etiquetaFondo: `ia:${f}`,
+  };
+}
+
 function guardarMeta(meta) {
   writeFileSync(path.join(dir, 'meta.json'), JSON.stringify({ fecha, tipo, ...meta }, null, 2));
   writeFileSync(path.join(dir, 'caption.txt'), meta.caption);
@@ -388,20 +406,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   estado.usadas_frases.push(idxFrase);
   const frase = FRASES_MOTIVACION[idxFrase];
 
-  const fondosIA = existsSync(DIR_FONDOS_IA)
-    ? readdirSync(DIR_FONDOS_IA).filter(f => /\.(jpe?g|png)$/i.test(f)).sort() : [];
-  const idxFondo = estado.motiv_idx;
-  estado.motiv_idx++;
-  let opciones, etiquetaFondo;
-  if (fondosIA.length) {
-    const f = fondosIA[idxFondo % fondosIA.length];
-    const mime = /\.png$/i.test(f) ? 'image/png' : 'image/jpeg';
-    opciones = { fondoB64: `data:${mime};base64,` + readFileSync(path.join(DIR_FONDOS_IA, f)).toString('base64') };
-    etiquetaFondo = `ia:${f}`;
-  } else {
-    opciones = { variante: idxFondo % T.NUM_FONDOS_MOTIVACION };
-    etiquetaFondo = `css:${opciones.variante}`;
-  }
+  const { opciones, etiquetaFondo } = fondoRotado(estado.motiv_idx++);
   await renderizar([T.slideMotivacion(frase, opciones)], ['1-motivacion.jpg']);
   guardarMeta({ formato: 'imagen', slides: ['1-motivacion.jpg'], frase, fondo: etiquetaFondo,
     caption: montarCaption(elegir(GANCHOS.motivacion, rng)) + '\n\n' + bloqueFinal });
@@ -436,20 +441,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   // El fondo sale del mismo pozo IA que motivación, rotando por motiv_idx.
   const dias = diasParaExamen(fecha);
   const dato = datoDelDia(fecha);
-  const fondosIA = existsSync(DIR_FONDOS_IA)
-    ? readdirSync(DIR_FONDOS_IA).filter(f => /\.(jpe?g|png)$/i.test(f)).sort() : [];
-  const idxFondo = estado.motiv_idx;
-  estado.motiv_idx++;
-  let opciones, etiquetaFondo;
-  if (fondosIA.length) {
-    const f = fondosIA[idxFondo % fondosIA.length];
-    const mime = /\.png$/i.test(f) ? 'image/png' : 'image/jpeg';
-    opciones = { fondoB64: `data:${mime};base64,` + readFileSync(path.join(DIR_FONDOS_IA, f)).toString('base64') };
-    etiquetaFondo = `ia:${f}`;
-  } else {
-    opciones = { variante: idxFondo % T.NUM_FONDOS_MOTIVACION };
-    etiquetaFondo = `css:${opciones.variante}`;
-  }
+  const { opciones, etiquetaFondo } = fondoRotado(estado.motiv_idx++);
   await renderizar([T.slideCuentaAtras(dias, dato, opciones)], ['1-cuenta-atras.jpg']);
   guardarMeta({ formato: 'imagen', slides: ['1-cuenta-atras.jpg'], dias, dato: dato.t, fondo: etiquetaFondo,
     caption: montarCaption(elegir(GANCHOS.cuenta_atras, rng)) + '\n\n' + bloqueFinal });
@@ -482,6 +474,20 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
     ['1-ranking.jpg', CIERRE]);
   guardarMeta({ formato: 'carrusel', slides: conCierre(['1-ranking.jpg']), ranking,
     caption: montarCaption(elegir(GANCHOS.lo_que_mas_cae, rng)) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'historia_examen') {
+  // HISTORIA semanal (1080x1920, stories): "el 26-S publicamos el examen oficial resuelto".
+  // No va en el calendario diario: la lanza su propio flujo semanal (historia-semanal.yml).
+  // Las stories no llevan caption en la API; el texto de meta.json es solo para el registro
+  // (y para que el respaldo del feed publique algo con sentido si algún día hiciera falta).
+  const dias = diasParaExamen(fecha);
+  const { opciones, etiquetaFondo } = fondoRotado(estado.hist_idx ?? 0);
+  estado.hist_idx = (estado.hist_idx ?? 0) + 1;
+  await renderizar([T.slideHistoriaExamen(dias, opciones)], ['1-historia.jpg'], { alto: 1920 });
+  const texto = dias > 0
+    ? `El 26-S publicamos el examen oficial de Escala Básica RESUELTO, el mismo día. Gratis en blucop.es/examenes.`
+    : `El examen oficial de Escala Básica, resuelto pregunta a pregunta. Gratis en blucop.es/examenes.`;
+  guardarMeta({ formato: 'historia', slides: ['1-historia.jpg'], dias, fondo: etiquetaFondo, caption: texto });
 
 } else {
   throw new Error(`Tipo desconocido: ${tipo}`);

@@ -1,0 +1,63 @@
+name: Historia semanal (el examen resuelto el 26-S)
+
+# Viernes a las 16:30 UTC = 18:30 en Madrid (17:30 en invierno: GitHub solo entiende UTC).
+# Una historia por semana recordando que el día del examen publicamos el examen oficial
+# resuelto. Las stories duran 24 h, así que la cadencia semanal no satura: cada una vive
+# su tarde y desaparece. Pasado el 26-S la propia plantilla cambia sola a "ya publicado",
+# así que este flujo sigue teniendo sentido sin tocar nada.
+on:
+  schedule:
+    - cron: '30 16 * * 5'
+  workflow_dispatch:
+    inputs:
+      ensayo:
+        description: 'Ensayo: genera y renderiza pero NO publica'
+        type: boolean
+        default: true
+
+concurrency:
+  group: instagram-blucop
+  cancel-in-progress: false
+
+jobs:
+  historia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Tipografías (Inter es lo que iguala el render de Linux al del Mac)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-color-emoji
+          mkdir -p ~/.fonts
+          curl -sL https://github.com/rsms/inter/releases/download/v4.0/Inter-4.0.zip -o /tmp/inter.zip
+          unzip -qo /tmp/inter.zip -d /tmp/inter
+          find /tmp/inter -name '*.ttf' -exec cp {} ~/.fonts/ \;
+          fc-cache -f
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      - name: Publicar la historia (o ensayarla)
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          IG_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.ensayo) && '1' || '' }}
+        run: |
+          chmod +x historia.sh
+          ./historia.sh
+
+      - name: Guardar la historia generada (para poder mirarla)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: historia-${{ github.run_number }}
+          path: cola/
+          retention-days: 14
+          if-no-files-found: ignore
