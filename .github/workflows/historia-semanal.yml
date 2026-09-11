@@ -1,13 +1,18 @@
-name: Historia semanal (el examen resuelto el 26-S)
+name: Historias del 26-S (lunes, miércoles y viernes)
 
-# Viernes a las 16:30 UTC = 18:30 en Madrid (17:30 en invierno: GitHub solo entiende UTC).
-# Una historia por semana recordando que el día del examen publicamos el examen oficial
-# resuelto. Las stories duran 24 h, así que la cadencia semanal no satura: cada una vive
-# su tarde y desaparece. Pasado el 26-S la propia plantilla cambia sola a "ya publicado",
-# así que este flujo sigue teniendo sentido sin tocar nada.
+# Lunes, miércoles y viernes a las 16:30 UTC = 18:30 en Madrid (17:30 en invierno: GitHub
+# solo entiende UTC). Tres historias por semana recordando que el día del examen publicamos
+# el examen oficial resuelto. Las stories duran 24 h y no entran en el feed, así que tres a
+# la semana no saturan: cada una vive su tarde y desaparece.
+#
+# PASADO EL 26-S vuelve sola a UNA por semana (los viernes): el cron sigue disparando los
+# tres días, pero `lib/candado.mjs historia` solo deja pasar el viernes cuando la campaña ha
+# terminado. Igual que con los días alternos de la tarde, la cadencia vive en el candado y no
+# en el cron, para que el día que el Mac también lance historias ninguna máquina discrepe.
+# Y la propia plantilla cambia sola de cuenta atrás a "ya publicado": no hay nada que tocar.
 on:
   schedule:
-    - cron: '30 16 * * 5'
+    - cron: '30 16 * * 1,3,5'
   workflow_dispatch:
     inputs:
       ensayo:
