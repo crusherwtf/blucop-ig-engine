@@ -226,6 +226,7 @@ const CIERRES = {
   cuenta_atras: { titulo: 'Cada día cuenta. Este también', razon: 'Un dato al día hasta el 26-S: guárdalos y llegarás con los deberes hechos.' },
   repaso_oficial: { titulo: 'El tribunal se repite', razon: 'Quien entrena con exámenes oficiales reconoce las preguntas antes de leer las opciones.' },
   lo_que_mas_cae: { titulo: 'Prioriza como un aprobado', razon: 'En la recta final no gana quien más estudia: gana quien mejor reparte las horas.' },
+  examen_publicado: { titulo: 'Hoy has hecho lo difícil', razon: 'Sea cual sea la nota, ya sabes cómo es el examen de verdad. Corrígete, descansa y mañana decides el siguiente paso.' },
   gancho_examen: { titulo: 'El 26-S se corrige aquí', razon: 'El examen oficial resuelto y desarrollado, gratis, el mismo día. Y los de 2021-2025 ya te esperan en PDF.' },
 };
 
@@ -680,4 +681,57 @@ export function slideHistoriaExamen(dias, { fondoB64 = null, variante = 0 } = {}
         text-shadow:0 2px 14px rgba(0,0,0,.9);">@blucop_app · link en la bio</div>
     </div>`,
     { alto: 1920 });
+}
+
+// ── Aviso puntual (incidencia resuelta, cambios de servicio…) · imagen única ─
+export function slideAviso({ insignia, titulo, texto, puntos = [], pieTexto }) {
+  const filas = puntos.map(([ico, fuerte, resto]) => `
+    <div style="display:flex; align-items:center; gap:24px; padding:24px 30px; border-radius:22px;
+      background:rgba(30,58,138,.32); border:2px solid rgba(96,165,250,.28); font-size:31px; font-weight:600; line-height:1.4;">
+      <span style="font-size:42px;">${ico}</span><span><strong style="color:#fff; font-weight:800;">${escaparHtml(fuerte)}</strong> ${escaparHtml(resto)}</span></div>`).join('');
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia verde" style="margin-top:0;">${escaparHtml(insignia)}</div>
+      <div class="titulo" style="font-size:66px;">${titulo}</div>
+      <div style="margin-top:28px; font-size:34px; line-height:1.45; color:#C7D8F8; font-weight:600;">${escaparHtml(texto)}</div>
+      <div style="display:flex; flex-direction:column; gap:20px; margin-top:48px;">${filas}</div>
+    </div>
+    ${pie(pieTexto)}`);
+}
+
+// ── Día del examen 26-S-2026 · "ya está publicado" (carrusel especial) ─────
+// Lo usa generar-examen-publicado.mjs nada más subir el examen de 2026
+// resuelto a blucop.es/examenes. Portada + qué incluye + cierre estándar.
+export function slideExamenPublicado() {
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia verde" style="margin-top:0;">✅ YA DISPONIBLE · GRATIS</div>
+      <div class="titulo" style="font-size:66px;">El examen de hoy, <span class="azul">resuelto pregunta a pregunta</span></div>
+      <div style="margin-top:32px; font-size:35px; line-height:1.45; color:#C7D8F8; font-weight:600;">
+        Escala Básica 2026: las 100 preguntas con su respuesta correcta y el porqué de cada una,
+        la plantilla de corrección y un corrector para saber tu nota ahora mismo.</div>
+      <div style="align-self:flex-start; margin-top:40px; padding:18px 32px; border-radius:20px;
+        background:linear-gradient(90deg,#1D4ED8,#3B82F6); font-size:34px; font-weight:800;
+        box-shadow:0 8px 32px rgba(59,130,246,.45);">blucop.es/examenes</div>
+      <div style="margin-top:30px; font-size:28px; font-weight:700; color:#FDE68A;">Publicado el mismo día del examen, como prometimos.</div>
+    </div>
+    ${pie('@blucop_app · <strong>Oposición Policía Nacional</strong>', 'Qué incluye')}`);
+}
+
+export function slideExamenPublicadoIncluye() {
+  const filas = [
+    ['✅', 'Resuelto y desarrollado', 'cada pregunta con su respuesta y dónde lo dice la ley'],
+    ['🧮', 'Corrector online', 'marca tus respuestas y sabrás tu nota sobre 10 al momento'],
+    ['📋', 'Plantilla de corrección', 'una hoja, como la oficial'],
+    ['📄', 'PDF para hacerlo', 'limpio o con casillas, para quien no se presentó'],
+    ['🎁', 'Gratis, sin registro', 'en blucop.es/examenes'],
+  ].map(([ico, fuerte, resto]) => `
+    <div style="display:flex; align-items:center; gap:24px; padding:24px 30px; border-radius:22px;
+      background:rgba(30,58,138,.32); border:2px solid rgba(96,165,250,.28); font-size:30px; font-weight:600; line-height:1.35;">
+      <span style="font-size:42px;">${ico}</span><span><strong style="color:#fff; font-weight:800;">${fuerte}</strong> · ${resto}</span></div>`).join('');
+  return shell(`${cabecera()}
+    <div class="insignia">EXAMEN ESCALA BÁSICA 2026</div>
+    <div class="titulo" style="font-size:58px;">¿Cómo te ha ido? <span class="azul">Compruébalo ya</span></div>
+    <div style="display:flex; flex-direction:column; gap:18px; margin-top:40px;">${filas}</div>
+    ${pie('blucop.es/examenes · <strong>examen 2026 resuelto</strong>', 'Antes de irte')}`);
 }
