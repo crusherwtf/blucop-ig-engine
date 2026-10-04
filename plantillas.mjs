@@ -197,7 +197,7 @@ export function slideTresClaves(t) {
     ${pie('🔖 Guárdalo · <strong>temario completo</strong> en blucop.es')}`);
 }
 
-// ── Reto Fundadores (domingo) ──────────────────────────────────────────────
+// ── Reto del domingo (antes con plazas de Fundador) ──────────────────────────────────────────────
 export function slideReto(plazas) {
   return shell(`${cabecera()}
     <div class="insignia ambar">RETO DEL DOMINGO 🎯</div>
@@ -207,7 +207,7 @@ export function slideReto(plazas) {
     <div style="margin-top:56px; display:flex; align-items:center; gap:30px; padding:34px 40px; border-radius:28px;
       background:linear-gradient(90deg,rgba(180,83,9,.35),rgba(245,158,11,.18)); border:2px solid rgba(245,158,11,.5);">
       <img src="${MASCOTA}" style="width:110px; height:110px; object-fit:contain;">
-      <div style="font-size:32px; font-weight:700; line-height:1.4;">Quedan <span style="font-size:46px; color:#FBBF24; font-weight:800;">${plazas}</span> plazas de Fundador:<br>Premium <strong style="color:#FBBF24">gratis durante un mes</strong></div></div>
+      <div style="font-size:32px; font-weight:700; line-height:1.4;">Prueba <span style="font-size:46px; color:#FBBF24; font-weight:800;">1 mes</span> de Premium<br><strong style="color:#FBBF24">gratis</strong> en blucop.es</div></div>
     ${pie('Tu nota en comentarios 👇 Honestidad de opositor')}`);
 }
 
@@ -266,11 +266,13 @@ export function slideInstruccionClaves(ins) {
 
 export function slideCierre(tipo, { plazas = null, dato = null } = {}) {
   const c = CIERRES[tipo] ?? CIERRES.pregunta;
-  const fundadores = plazas > 0 ? `
+  // Antes: plazas de Fundador (promo terminada el 2026-10-04). Ahora siempre la
+  // prueba de un mes; `plazas` ya no se usa.
+  const prueba = `
     <div style="margin-top:44px; display:flex; align-items:center; gap:28px; padding:30px 36px; border-radius:26px;
       background:linear-gradient(90deg,rgba(180,83,9,.32),rgba(245,158,11,.16)); border:2px solid rgba(245,158,11,.45);">
       <img src="${MASCOTA}" style="width:96px; height:96px; object-fit:contain;">
-      <div style="font-size:30px; font-weight:700; line-height:1.4;">Quedan <span style="font-size:42px; color:#FBBF24; font-weight:800;">${plazas}</span> plazas de Fundador:<br>Premium <strong style="color:#FBBF24">gratis un mes</strong></div></div>` : '';
+      <div style="font-size:30px; font-weight:700; line-height:1.4;">Prueba <span style="font-size:42px; color:#FBBF24; font-weight:800;">1 mes</span> de Premium<br><strong style="color:#FBBF24">gratis</strong> en blucop.es</div></div>`;
   const acciones = [
     ['🔖', 'Guárdalo', 'para repasarlo esta semana'],
     ['📤', 'Mándaselo', 'a tu compañero de academia'],
@@ -285,7 +287,7 @@ export function slideCierre(tipo, { plazas = null, dato = null } = {}) {
       <div class="titulo" style="font-size:64px;">${escaparHtml(c.titulo)}</div>
       <div style="margin-top:28px; font-size:34px; line-height:1.45; color:#C7D8F8; font-weight:600;">${escaparHtml(c.razon)}</div>
       <div style="display:flex; flex-direction:column; gap:20px; margin-top:48px;">${acciones}</div>
-      ${fundadores}
+      ${prueba}
     </div>
     ${pie('@blucop_app · <strong>Oposición Policía Nacional</strong>')}`);
 }

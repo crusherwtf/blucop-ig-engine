@@ -211,9 +211,11 @@ export const CTAS = [
 ];
 
 // La campaña de Fundadores es el gancho de conversión: se añade mientras queden plazas.
-export function ctaFundadores(plazasRestantes) {
-  if (plazasRestantes == null || plazasRestantes <= 0) return '';
-  return `🎁 Los 100 primeros registrados tienen un mes de Premium GRATIS. Quedan ${plazasRestantes} plazas de Fundador.`;
+// Desde 2026-10-04 la promo de Fundadores terminó: la sustituye la prueba de
+// un mes de Premium gratis (con tarjeta, cancelable). El parámetro se ignora; se
+// conserva la firma para no tocar a todos los generadores.
+export function ctaFundadores(_plazasRestantes) {
+  return '🎁 Prueba Premium 1 mes GRATIS en blucop.es. Cancela cuando quieras, sin pagar nada.';
 }
 
 // Instagram 2026: pocos hashtags y específicos > 30 genéricos.
