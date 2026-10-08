@@ -48,6 +48,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
 
+      # Voz de los reels (edge-tts, gratuita). Si fallara, el motor publica el reel sin voz.
+      - name: Voz (edge-tts)
+        run: pip install --quiet edge-tts || true
+
       - name: Publicar (o ensayar)
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}

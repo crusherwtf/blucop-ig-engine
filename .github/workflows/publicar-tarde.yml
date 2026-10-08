@@ -1,6 +1,8 @@
-name: Reel de motivación (tarde, días alternos)
+name: Reel psicotécnico (tarde, días alternos)
 
 # 19:15 UTC = 21:15 en Madrid (20:15 en invierno: GitHub solo entiende UTC).
+# Desde el 2026-10-08 el post de tarde es un psicotécnico contrarreloj en reel (antes, la
+# frase de motivación, la pieza peor medida del calendario).
 # Va MEDIA HORA DESPUÉS de la tarea del Mac (20:45), igual que el flujo de mediodía: si el
 # Mac ya publicó, el candado compartido para esta ejecución; si estaba apagado, publica la
 # nube. El "un día sí, un día no" NO va en el cron: lo decide `lib/candado.mjs tarde` (días
@@ -44,6 +46,10 @@ jobs:
 
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+
+      # Voz de los reels (edge-tts, gratuita). Si fallara, el motor publica el reel sin voz.
+      - name: Voz (edge-tts)
+        run: pip install --quiet edge-tts || true
 
       - name: Publicar (o ensayar)
         env:

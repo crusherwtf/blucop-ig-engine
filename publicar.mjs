@@ -128,7 +128,12 @@ if (meta.formato === 'carrusel') {
   await esperarContenedor(creacion.id, { minutos: 2, etiqueta: 'historia' });
 } else if (meta.formato === 'reel') {
   const url = await subir(meta.video, clave);
-  creacion = await graph(`${igUser}/media`, { media_type: 'REELS', video_url: url, caption: meta.caption });
+  // share_to_feed: el reel también aparece en la cuadrícula del perfil. thumb_offset: la
+  // portada es el fotograma que diga meta.portada_ms (la pregunta ya en pantalla), no el
+  // fotograma 0, que en los reels animados está casi vacío.
+  const params = { media_type: 'REELS', video_url: url, caption: meta.caption, share_to_feed: 'true' };
+  if (Number.isFinite(meta.portada_ms)) params.thumb_offset = String(meta.portada_ms);
+  creacion = await graph(`${igUser}/media`, params);
   await esperarContenedor(creacion.id, { etiqueta: 'reel' });
 } else {
   throw new Error(`Formato desconocido: ${meta.formato}`);

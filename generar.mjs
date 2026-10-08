@@ -2,9 +2,11 @@
 // real de Supabase, renderiza las imágenes (Playwright) y deja todo en cola/.
 //
 //   node generar.mjs                → tipo automático para hoy
-//   node generar.mjs pregunta       → fuerza un tipo (pregunta, pregunta_dificil, sabias,
-//                                     psico, esquema, reto, reel, reel_anuncio, motivacion,
-//                                     historia_examen)
+//   node generar.mjs pregunta       → fuerza un tipo. Calendario actual: reel, reel_trampa,
+//                                     reel_psico, test_5, datos, repaso_tema, reel_anuncio.
+//                                     Antiguos (fuera del calendario): pregunta, pregunta_dificil,
+//                                     sabias, psico, esquema, reto, concepto, tres_claves,
+//                                     motivacion, historia_examen, repaso_oficial…
 //   node generar.mjs auto 2026-07-30 → genera para una fecha concreta
 import { chromium } from 'playwright';
 import { writeFileSync, readFileSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
@@ -14,25 +16,45 @@ import {
   hoyMadrid, asegurarDir, ffmpeg, asegurarMedia,
 } from './lib/util.mjs';
 import * as T from './plantillas.mjs';
+import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_TRAMPA } from './plantillas-reel.mjs';
+import { sintetizarVoz, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
 import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO, FRASES_MOTIVACION } from './copys.mjs';
 import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuentaAtras } from './campania.mjs';
 
-// Lunes→domingo. Desde el 2026-08-03: 4 reels y 3 estáticos por semana.
-// Antes era 1 reel de 7, y con 129 publicaciones la cuenta seguía en 15 seguidores: los
-// carruseles de texto se enseñan sobre todo a quien ya te sigue, mientras que los reels son
-// casi la única superficie de descubrimiento que le queda a Instagram. No se pierde contenido
-// (el reel ES una pregunta real, la misma que salía en 'pregunta'), cambia el envoltorio.
-const TIPO_POR_DIA = { 1: 'reel', 2: 'estatico', 3: 'reel', 4: 'estatico', 5: 'reel', 6: 'estatico', 0: 'reel' };
+// Lunes→domingo. CALENDARIO DESDE EL 2026-10-08 (análisis del nicho del 8-oct).
+// Lo que había (reel mudo de 10 s con texto fijo + carruseles de 2 slides + frase de
+// motivación) llevaba diez semanas en 20-50 de alcance, 0 guardados y 0 envíos. Lo que
+// funciona en las cuentas del nicho con 8-10K seguidores (8-30K visualizaciones por reel):
+// reels con voz y ritmo (sonido original, no mudo), contenido de examen con cronómetro,
+// DATOS reales de la oposición (qué cae, cuánto, rankings) y carruseles largos que la
+// gente guarda para repasar. El algoritmo de 2026 pondera tiempo de visionado, envíos por
+// DM y guardados; los hashtags ya casi no reparten.
+//
+//   L  reel        pregunta oficial ANIMADA: cronómetro, voz, música, respuesta y por qué
+//   M  test_5      carrusel "¿Aprobarías hoy?": 5 oficiales + soluciones (8 slides)
+//   X  reel_trampa pregunta oficial con la palabra trampa (NO/EXCEPTO) marcada
+//   J  datos       carrusel de DATOS: lo que más cae / lo que menos / un tema en cifras
+//   V  reel        pregunta oficial animada
+//   S  repaso_tema carrusel "Tema X en 6 claves" (8 slides, una clave por slide)
+//   D  reel        pregunta oficial animada (1 de cada 5 reels es un anuncio montado)
+//   Tarde (días alternos): reel_psico, psicotécnico contrarreloj (antes: frase de motivación,
+//   la pieza peor medida tres semanas seguidas).
+const TIPO_POR_DIA = { 1: 'reel', 2: 'test_5', 3: 'reel_trampa', 4: 'datos', 5: 'reel', 6: 'repaso_tema', 0: 'reel' };
 
-// Los tres días estáticos rotan sobre este pozo, en vez de estar clavados a un día fijo.
-// Así se pueden probar tipos nuevos sin quitarle sitio a los reels: con 5 tipos y 3 huecos
-// por semana, el ciclo completo tarda 5 semanas y cada tipo cae en días distintos.
-// `concepto` y `tres_claves` entraron el 2026-08-03 y salen de la tabla `flashcards`.
-const POOL_ESTATICO = ['sabias', 'psico', 'esquema', 'concepto', 'tres_claves'];
+// Los tipos antiguos (sabias, psico, esquema, concepto, tres_claves, motivacion, reto…)
+// siguen existiendo y se pueden forzar a mano (`node generar.mjs sabias`), pero ya no
+// entran en el calendario automático.
+const POOL_ESTATICO = ['test_5', 'datos', 'repaso_tema'];
+
+// Carruseles de datos: rotan sobre estos tres modos (estado.datos_idx).
+const MODOS_DATOS = ['mas', 'tema', 'menos'];
 
 // Los vídeos base viven en el Escritorio del Mac y, como respaldo, en el bucket
 // `ig-posts/media/` (para que el motor también funcione desde GitHub Actions).
+// Desde el 2026-10-08 entran también los dos reels de la app aprobados por el usuario en
+// septiembre/octubre (editorial v4 y tipográfico v5): son los que mejor han funcionado.
 const ANUNCIOS = [
+  'blucop-reel-editorial.mp4', 'blucop-tipo.mp4',
   'blucop-anuncio-reels-ig.mp4', 'blucop-anuncio-saas.mp4',
   'blucop-anuncio-cine.mp4', 'blucop-anuncio-ugc.mp4',
 ];
@@ -54,7 +76,7 @@ let tipo = process.argv[2] && process.argv[2] !== 'auto' ? process.argv[2] : TIP
 
 // La franja de tarde llega como pseudo-tipo `tarde` (motor.sh no sabe de campañas):
 // en campaña es la cuenta atrás DIARIA al 26-S; el resto del año, motivación alterna.
-if (tipo === 'tarde') tipo = campania ? 'cuenta_atras' : 'motivacion';
+if (tipo === 'tarde') tipo = campania ? 'cuenta_atras' : 'reel_psico';
 
 // Campaña 26-S: mientras dura, el calendario semanal de mediodía se sustituye por el de
 // campania.mjs (ganchos cada ~5 días, preguntas oficiales el resto). Al día siguiente del
@@ -77,33 +99,127 @@ const estado = await leerEstado();
 // dos semanas. Las preguntas en vídeo salen de un pozo de decenas de miles y no se agotan.
 // En campaña no hay anuncios enlatados: el gancho del 26-S ya hace de anuncio.
 if (tipo === 'reel' && !campania) {
-  tipo = estado.reel_idx % 4 === 3 ? 'reel_anuncio' : 'reel';
+  tipo = estado.reel_idx % 5 === 4 ? 'reel_anuncio' : 'reel';
   estado.reel_idx++;
 }
 
 const dir = asegurarDir(path.join(RAIZ, 'cola', `${fecha}-${tipo}`));
 
 // ── Contenido ──────────────────────────────────────────────────────────────
-async function traerPregunta({ dificil = false } = {}) {
-  const usadas = estado.usadas_preguntas.length
-    ? `and p.id not in (${estado.usadas_preguntas.map(id => `'${id}'`).join(',')})` : '';
+// Expresión de Postgres equivalente a RE_TRAMPA (palabras que hacen fallar una pregunta).
+const SQL_TRAMPA = `p.enunciado ~ '\\m(NO|EXCEPTO|excepto|salvo|incorrecta|falsa|NUNCA|nunca|SIEMPRE|siempre)\\M'`;
+
+async function traerPregunta({ dificil = false, maxEnunciado = 200, maxOpcion = 90, trampa = false, n = 1, excluir = [] } = {}) {
+  const fuera = [...estado.usadas_preguntas, ...excluir];
+  const usadas = fuera.length ? `and p.id not in (${fuera.map(id => `'${id}'`).join(',')})` : '';
   const filtro = dificil
     ? `and p.dificultad = 'dificil'`
-    : `and p.es_examen_oficial`;
+    : `and p.es_examen_oficial and p.oposicion_codigo = 'escala_basica'`;
   const filas = await sql(`
     select p.id, p.enunciado, p.explicacion, p.es_examen_oficial, p.anio_examen, p.tema_numero,
            json_agg(json_build_object('texto', r.texto, 'correcta', r.es_correcta) order by r.letra) as opciones
     from preguntas p join respuestas r on r.pregunta_id = p.id
     where p.activo and coalesce(p.entra_en_oposicion, true)
       and coalesce(p.calidad_score_v2, 5) >= 4
-      and length(p.enunciado) between 50 and 200 ${filtro} ${usadas}
+      and length(p.enunciado) between 40 and ${maxEnunciado} ${filtro} ${usadas}
+      ${trampa ? `and ${SQL_TRAMPA}` : ''}
     group by p.id
-    having bool_and(length(r.texto) < 90) and count(*) in (3, 4)
+    having bool_and(length(r.texto) < ${maxOpcion}) and count(*) in (3, 4) and bool_or(r.es_correcta)
+    order by random() limit ${n};`);
+  if (filas.length < n) throw new Error(`Sin preguntas candidatas (${filas.length}/${n})`);
+  filas.forEach(p => estado.usadas_preguntas.push(p.id));
+  return n === 1 ? filas[0] : filas;
+}
+
+// Psicotécnico de TEXTO (sin imagen ni tabla) del banco de ómnibus: series, analogías,
+// sinónimos, lógica… Las opciones vienen como lista de textos y la solución como letra.
+const BLOQUES_PSICO = ['serie_numerica', 'serie_letras', 'analogia', 'sinonimo', 'antonimo', 'logica_ordenacion', 'aritmetica', 'silogismo', 'parentesco'];
+async function traerPsicoTexto() {
+  const usadas = (estado.usadas_psicos ?? []).length
+    ? `and id not in (${estado.usadas_psicos.map(id => `'${id}'`).join(',')})` : '';
+  const filas = await sql(`
+    select id, bloque, enunciado, opciones, solucion, explicacion from psicotecnicos_preguntas
+    where imagen_url is null and not coalesce(use_table, false)
+      and bloque in (${BLOQUES_PSICO.map(b => `'${b}'`).join(',')})
+      and length(enunciado) between 20 and 170 and length(coalesce(explicacion, '')) > 30
+      and jsonb_typeof(opciones) = 'array' and jsonb_array_length(opciones) = 4 ${usadas}
     order by random() limit 1;`);
-  const p = filas[0];
-  if (!p) throw new Error('Sin preguntas candidatas');
-  estado.usadas_preguntas.push(p.id);
-  return p;
+  const f = filas[0];
+  if (!f) throw new Error('Sin psicotécnicos de texto candidatos');
+  const ops = f.opciones.map(o => String(o));
+  if (ops.some(o => o.length > 42)) { estado.usadas_psicos = [...(estado.usadas_psicos ?? []), f.id]; return traerPsicoTexto(); }
+  const idx = 'abcd'.indexOf(String(f.solucion).toLowerCase());
+  // Las series vienen como "¿Qué número continúa?\n\n11, 14, 19, ___": la serie se pinta en cajas.
+  const [enun, ...resto] = f.enunciado.split(/\n+/).map(x => x.trim()).filter(Boolean);
+  const serieTxt = resto.join(' ');
+  const serie = /_{2,}|\?/.test(serieTxt) && serieTxt.includes(',') ? serieTxt.split(',').map(x => x.trim()).filter(Boolean) : null;
+  estado.usadas_psicos = [...(estado.usadas_psicos ?? []), f.id];
+  return {
+    id: f.id, bloque: f.bloque, explicacion: f.explicacion,
+    enunciado: serie ? enun : f.enunciado.replace(/\s*\n+\s*/g, ' '),
+    serie,
+    opciones: ops.map((t, i) => ({ texto: t, correcta: i === idx })),
+  };
+}
+
+// "Tema X en 6 claves": seis flashcards del mismo tema que no se solapen entre sí.
+async function traerRepasoTema(n = 6) {
+  const usados = (estado.usados_temas_repaso ?? []);
+  const filas = await sql(`
+    select f.id, f.concepto_titulo, f.respuesta_texto, f.norma_referencia, f.tema_numero, e.titulo as tema_titulo
+    from flashcards f left join esquemas e on e.numero = f.tema_numero
+    where f.activo and coalesce(f.validada, true)
+      and length(f.concepto_titulo) between 10 and 60 and length(f.respuesta_texto) between 40 and 200
+      and f.tema_numero = (
+        select tema_numero from flashcards
+        where activo and coalesce(validada, true) and tema_numero is not null
+          and length(concepto_titulo) between 10 and 60 and length(respuesta_texto) between 40 and 200
+          ${usados.length ? `and tema_numero not in (${usados.join(',')})` : ''}
+        group by tema_numero having count(*) >= ${n + 4}
+        order by random() limit 1)
+    order by random() limit 24;`);
+  if (filas.length < n) throw new Error('Sin tema con suficientes claves');
+  const palabras = s => new Set(String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z]{5,}/g) ?? []);
+  const solapan = (a, b) => { const [x, y] = [palabras(a), palabras(b)]; if (!x.size || !y.size) return false;
+    return [...x].filter(p => y.has(p)).length / Math.min(x.size, y.size) > 0.5; };
+  const elegidas = [];
+  for (const f of filas) { if (elegidas.some(e => solapan(e.respuesta_texto, f.respuesta_texto) || solapan(e.concepto_titulo, f.concepto_titulo))) continue; elegidas.push(f); if (elegidas.length === n) break; }
+  for (const f of filas) { if (elegidas.length === n) break; if (!elegidas.includes(f)) elegidas.push(f); }
+  elegidas.forEach(f => estado.usadas_conceptos.push(f.id));
+  const tema = elegidas[0].tema_numero;
+  estado.usados_temas_repaso = [...usados, tema].slice(-30);
+  return { tema, titulo: elegidas[0].tema_titulo ?? `Tema ${tema}`,
+    claves: elegidas.map(f => ({ titulo: f.concepto_titulo.trim(), respuesta: f.respuesta_texto.trim(), norma: (f.norma_referencia ?? '').trim() })) };
+}
+
+// Datos REALES del banco de exámenes oficiales (nada inventado: se cuentan al generar).
+async function traerDatos(modo) {
+  const base = `from preguntas p where p.es_examen_oficial and p.oposicion_codigo = 'escala_basica' and p.activo and p.tema_numero is not null`;
+  const anios = (await sql(`select distinct p.anio_examen as anio ${base} and p.anio_examen is not null order by 1;`)).map(r => r.anio);
+  const total = (await sql(`select count(*)::int as total ${base};`))[0].total;
+  const ranking = await sql(`
+    select p.tema_numero as tema, count(*)::int as n, coalesce(max(e.titulo), '') as titulo
+    ${base.replace('from preguntas p', 'from preguntas p left join esquemas e on e.numero = p.tema_numero')}
+    group by p.tema_numero order by n desc, p.tema_numero;`);
+  if (modo === 'mas') return { modo, anios, total, ranking: ranking.slice(0, 8) };
+  if (modo === 'menos') return { modo, anios, total, ranking: ranking.slice(-8).reverse() };
+  // Un tema en cifras: uno de los 20 con más preguntas que no se haya usado hace poco.
+  const usados = estado.usados_temas_datos ?? [];
+  const candidatos = ranking.slice(0, 20).filter(r => !usados.includes(r.tema));
+  const elegido = elegir(candidatos.length ? candidatos : ranking.slice(0, 20), rng);
+  estado.usados_temas_datos = [...usados, elegido.tema].slice(-12);
+  const porAnio = anios.map(a => ({ anio: a, n: 0 }));
+  for (const f of await sql(`select p.anio_examen as anio, count(*)::int as n ${base} and p.tema_numero = ${elegido.tema} group by 1;`)) {
+    const b = porAnio.find(x => x.anio === f.anio); if (b) b.n = f.n;
+  }
+  const totalBanco = (await sql(`select count(*)::int as n from preguntas where activo and oposicion_codigo = 'escala_basica' and tema_numero = ${elegido.tema};`))[0].n;
+  const claves = (await sql(`
+    select concepto_titulo, respuesta_texto from flashcards
+    where activo and coalesce(validada, true) and tema_numero = ${elegido.tema}
+      and length(concepto_titulo) between 10 and 58 and length(respuesta_texto) between 40 and 190
+    order by random() limit 3;`)).map(f => ({ titulo: f.concepto_titulo.trim(), respuesta: f.respuesta_texto.trim() }));
+  return { modo, anios, total, tema: elegido.tema, titulo: elegido.titulo, totalTema: elegido.n,
+    posicion: ranking.findIndex(r => r.tema === elegido.tema) + 1, nTemas: ranking.length, porAnio, totalBanco, claves };
 }
 
 async function traerSabias() {
@@ -301,7 +417,7 @@ async function plazasFundador() {
 //   3. pregunta abierta       → comentarios
 //   4. CTA de guardado        → guardados (la señal que más alarga la vida del post)
 function montarCaption(gancho, extra = '') {
-  const clave = tipo.startsWith('reel') ? 'reel' : tipo;
+  const clave = GANCHOS[tipo] ? tipo : (tipo.startsWith('reel') ? 'reel' : tipo);
   // En campaña, TODOS los captions llevan la línea de cuenta atrás al 26-S.
   const cuentaAtras = campania ? lineaCuentaAtras(fecha) : '';
   // Ojo: los bloques se separan con línea en blanco, así que se montan aparte y
@@ -378,22 +494,101 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   guardarMeta({ formato: 'carrusel', slides: conCierre(['1-reto.jpg']),
     caption: montarCaption(elegir(GANCHOS.reto, rng)) + '\n\n' + bloqueFinal });
 
-} else if (tipo === 'reel') {
-  // Pregunta real sobre vídeo de la app: overlay 0-7s pregunta, 7-10s respuesta + CTA.
-  const videoDemo = await asegurarMedia(VIDEO_DEMO);
-  if (!videoDemo) throw new Error(`Falta el vídeo demo: ${VIDEO_DEMO} (ni en el Escritorio ni en ig-posts/media/)`);
-  const p = await traerPregunta({});
-  const [ovP, ovR] = await renderizar(
-    [T.overlayReelPregunta(p, { dias: campania ? diasParaExamen(fecha) : null }), T.overlayReelRespuesta(p)],
-    ['overlay-pregunta.png', 'overlay-respuesta.png'],
-    { alto: 1920, formato: 'png' });
-  const salida = path.join(dir, 'reel.mp4');
-  ffmpeg(`-stream_loop -1 -i "${videoDemo}" -i "${ovP}" -i "${ovR}" -f lavfi -i anullsrc=r=44100:cl=stereo \
-    -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,eq=brightness=-0.12:saturation=0.85,gblur=sigma=6,drawbox=c=black@0.38:t=fill[v0];\
-[v0][1:v]overlay=0:0:enable='between(t,0,7)'[v1];[v1][2:v]overlay=0:0:enable='between(t,7,10)'[v2]" \
-    -map "[v2]" -map 3:a -t 10 -r 30 -c:v libx264 -pix_fmt yuv420p -preset medium -crf 20 -c:a aac -shortest "${salida}"`);
-  guardarMeta({ formato: 'reel', video: 'reel.mp4',
-    caption: montarCaption(elegir(GANCHOS.pregunta, rng)) + '\n\n' + bloqueFinal });
+} else if (tipo === 'reel' || tipo === 'reel_trampa' || tipo === 'reel_psico') {
+  // Reel ANIMADO (desde 2026-10-08): la pregunta entra con barrido, las opciones una a una,
+  // la voz la lee, el cronómetro cuenta atrás con tics, la respuesta se marca en verde y
+  // se explica el porqué; cierre con "comenta tu letra / mándaselo". Sonido original
+  // (voz + música + efectos): un reel mudo no retiene a nadie en el scroll.
+  const esPsico = tipo === 'reel_psico';
+  const p = esPsico ? await traerPsicoTexto()
+    : await traerPregunta({ maxEnunciado: 175, maxOpcion: 80, trampa: tipo === 'reel_trampa' });
+  if (tipo === 'reel_trampa' && !RE_TRAMPA.test(p.enunciado)) throw new Error('La pregunta trampa no contiene palabra trampa');
+  const cronometro = esPsico ? 12 : 6;
+
+  // Voz: edge-tts (gratis). Si no está disponible, el reel sale sin voz y más corto.
+  const voz = sintetizarVoz(textoVozPregunta(p, { conOpciones: esPsico ? false : null }), path.join(dir, 'voz.mp3'));
+  const vozExpl = sintetizarVoz(textoVozExplicacion(p), path.join(dir, 'voz-expl.mp3'));
+  const vozDur = voz ? duracionAudio(voz) : 0;
+  const explDur = vozExpl ? duracionAudio(vozExpl) : 0;
+  const tl = lineaDeTiempo({ vozDur, explDur, cronometro, nOpciones: p.opciones.length });
+
+  const html = reelPregunta(p, tl, { modo: esPsico ? 'psico' : (tipo === 'reel_trampa' ? 'trampa' : 'oficial'),
+    serie: p.serie ?? null, tema: campania ? null : p.tema_numero ?? null });
+  const frames = await capturarFotogramas(html, { duracion: tl.duracion, fps: 24, dir });
+
+  const pistas = [
+    { fichero: audio('whoosh.mp3'), t: Math.max(0, tl.tPregunta - 0.1), volumen: 0.5 },
+    ...tl.tOpciones.map(t => ({ fichero: audio('pop.mp3'), t, volumen: 0.9 })),
+    ...Array.from({ length: cronometro }, (_, k) => ({ fichero: audio('tap.mp3'), t: tl.tCrono + k, volumen: k >= cronometro - 3 ? 1 : 0.45 })),
+    { fichero: audio('correct_answer.mp3'), t: tl.tRespuesta, volumen: 0.8 },
+    { fichero: audio('boom.mp3'), t: tl.tFin + 0.2, volumen: 0.45 },
+  ];
+  if (voz) pistas.push({ fichero: voz, t: tl.tVoz, volumen: 1 });
+  if (vozExpl) pistas.push({ fichero: vozExpl, t: tl.tVozExpl, volumen: 1 });
+  // Dos pistas de música propias (Eleven Music, septiembre) alternando; el golpe de
+  // "Tap into Tomorrow" está a los 16,36 s del fichero → entra a los ~2 s del reel.
+  const musica = estado.reel_idx % 2 === 0
+    ? { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.15 }
+    : { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.15 };
+  montarReel({ dirFrames: frames, fps: 24, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica, pistas,
+    vozRango: voz ? [tl.tVoz, tl.tVoz + vozDur] : null });
+
+  const letras = ['A', 'B', 'C', 'D'];
+  const correcta = p.opciones.findIndex(o => o.correcta);
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: Math.round(tl.duracion * 10) / 10,
+    // Portada del reel en la cuadrícula: el fotograma con la pregunta y las opciones ya en pantalla.
+    portada_ms: Math.round((tl.tCrono - 0.6) * 1000),
+    respuesta_correcta: letras[correcta] ?? null, con_voz: !!voz, anio_examen: p.anio_examen ?? null, bloque: p.bloque ?? null,
+    caption: montarCaption(elegir(GANCHOS[tipo], rng), p.anio_examen && !esPsico ? `📅 Examen oficial ${p.anio_examen}${p.tema_numero ? ` · Tema ${p.tema_numero}` : ''}.` : '') + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'test_5') {
+  // Carrusel de 8: portada + 5 preguntas oficiales (una por slide) + soluciones + cierre.
+  const preguntas = await traerPregunta({ maxEnunciado: 150, maxOpcion: 70, n: 5 });
+  const anios = [...new Set(preguntas.map(p => p.anio_examen).filter(Boolean))];
+  const nombres = ['1-portada.jpg', ...preguntas.map((_, i) => `${i + 2}-pregunta.jpg`), '7-soluciones.jpg', CIERRE];
+  await renderizar(
+    [T.slidePortadaTest({ anios, n: 5 }), ...preguntas.map((p, i) => T.slidePreguntaNumerada(p, i, 5)),
+     T.slideSoluciones(preguntas), T.slideCierre('test_5', { plazas, dato: '60.070 preguntas y simulacros con nota real' })],
+    nombres);
+  const letras = ['A', 'B', 'C', 'D'];
+  guardarMeta({ formato: 'carrusel', slides: nombres, anios,
+    respuestas: preguntas.map(p => letras[p.opciones.findIndex(o => o.correcta)]),
+    caption: montarCaption(elegir(GANCHOS.test_5, rng)) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'repaso_tema') {
+  // Carrusel de 8: portada + 6 claves (una por slide, grande) + cierre.
+  const t = await traerRepasoTema(6);
+  const nombres = ['1-portada.jpg', ...t.claves.map((_, i) => `${i + 2}-clave.jpg`), CIERRE];
+  await renderizar(
+    [T.slidePortadaRepaso({ tema: t.tema, titulo: t.titulo, n: t.claves.length }),
+     ...t.claves.map((c, i) => T.slideClave(c, i, t.claves.length, t.tema)),
+     T.slideCierre('repaso_tema', { plazas, dato: 'el temario completo, tema a tema' })],
+    nombres);
+  guardarMeta({ formato: 'carrusel', slides: nombres, tema: t.tema,
+    caption: montarCaption(elegir(GANCHOS.repaso_tema, rng), `📚 Tema ${t.tema} · ${t.titulo}`) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'datos') {
+  // Carrusel de datos reales: rota entre lo que más cae, un tema en cifras y lo que menos cae.
+  const modo = MODOS_DATOS[(estado.datos_idx ?? 0) % MODOS_DATOS.length];
+  estado.datos_idx = (estado.datos_idx ?? 0) + 1;
+  const d = await traerDatos(modo);
+  let slides, nombres, extra;
+  if (modo === 'tema') {
+    slides = [T.slideDatosPortada({ modo, anios: d.anios, total: d.total }),
+      T.slideTemaEnCifras({ tema: d.tema, titulo: d.titulo, total: d.totalTema, porAnio: d.porAnio, posicion: d.posicion, nTemas: d.nTemas, totalBanco: d.totalBanco })];
+    nombres = ['1-portada.jpg', '2-cifras.jpg'];
+    if (d.claves.length === 3) { slides.push(T.slideTresClaves({ tema: d.tema, titulo: 'Lo que no puedes fallar', claves: d.claves })); nombres.push('3-claves.jpg'); }
+    extra = `📊 Tema ${d.tema} · ${d.titulo}: ${d.totalTema} preguntas en ${d.porAnio.length} exámenes oficiales (${d.posicion}º de ${d.nTemas}).`;
+  } else {
+    slides = [T.slideDatosPortada({ modo, anios: d.anios, total: d.total }), T.slideRankingTemas({ ranking: d.ranking, total: d.total, modo, anios: d.anios })];
+    nombres = ['1-portada.jpg', '2-ranking.jpg'];
+    extra = `📊 ${d.total} preguntas oficiales (${Math.min(...d.anios)}-${Math.max(...d.anios)}) contadas tema a tema.`;
+  }
+  slides.push(T.slideCierre('datos', { plazas, dato: 'los exámenes oficiales en PDF: blucop.es/examenes' }));
+  nombres.push(CIERRE);
+  await renderizar(slides, nombres);
+  guardarMeta({ formato: 'carrusel', slides: nombres, modo, ranking: d.ranking ?? null, tema: d.tema ?? null,
+    caption: montarCaption(elegir(GANCHOS.datos, rng), extra) + '\n\n' + bloqueFinal });
 
 } else if (tipo === 'motivacion') {
   // Reel de tarde (días alternos): una frase de mentalidad en grande sobre b-roll del
@@ -417,7 +612,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   const video = candidatos[estado.reel_idx % candidatos.length];
   copyFileSync(video, path.join(dir, 'reel.mp4'));
   guardarMeta({ formato: 'reel', video: 'reel.mp4', origen: path.basename(video),
-    caption: montarCaption(elegir(GANCHOS.reel, rng)) + '\n\n' + bloqueFinal });
+    caption: montarCaption(elegir(GANCHOS.reel_anuncio, rng)) + '\n\n' + bloqueFinal });
 
 } else if (tipo === 'repaso_oficial') {
   // Campaña 26-S: pregunta LITERAL de un examen oficial, con año y tema a la vista.
@@ -493,5 +688,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   throw new Error(`Tipo desconocido: ${tipo}`);
 }
 
-await guardarEstado(estado);
+// Con IG_NO_GUARDAR_ESTADO=1 se puede generar a mano para mirar el resultado sin "gastar"
+// contenido ni mover los índices de rotación (la fuente de verdad del estado es Supabase).
+if (!process.env.IG_NO_GUARDAR_ESTADO) await guardarEstado(estado);
 console.log(dir);

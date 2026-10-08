@@ -228,6 +228,10 @@ const CIERRES = {
   lo_que_mas_cae: { titulo: 'Prioriza como un aprobado', razon: 'En la recta final no gana quien más estudia: gana quien mejor reparte las horas.' },
   examen_publicado: { titulo: 'Hoy has hecho lo difícil', razon: 'Sea cual sea la nota, ya sabes cómo es el examen de verdad. Corrígete, descansa y mañana decides el siguiente paso.' },
   gancho_examen: { titulo: 'El 26-S se corrige aquí', razon: 'El examen oficial resuelto y desarrollado, gratis, el mismo día. Y los de 2021-2025 ya te esperan en PDF.' },
+  // Calendario desde el 2026-10-08 (carruseles largos, pensados para el guardado).
+  test_5:      { titulo: 'Así se nota si vas bien', razon: 'Cinco oficiales a la semana, corregidas, dicen más de tu nivel que una tarde entera de releer.' },
+  repaso_tema: { titulo: 'Un tema, seis claves', razon: 'Guárdalo y repásalo en voz alta la noche antes: lo que puedes explicar, lo llevas.' },
+  datos:       { titulo: 'Estudia con datos', razon: 'Seis exámenes oficiales contados pregunta a pregunta. No es intuición: es tu orden de repaso.' },
 };
 
 // ── Instrucción SES (actualidad, carrusel de 3) ────────────────────────────
@@ -590,6 +594,17 @@ export function recortar(s, n) {
   return s.length <= n ? s : s.slice(0, n - 1).trimEnd() + '…';
 }
 
+// Como recortar, pero corta en el final de una frase si lo hay pasada la mitad del tope:
+// "…No la confundas c…" queda peor que parar en el punto anterior.
+export function recortarFrase(s, n) {
+  s = String(s ?? '').trim();
+  if (s.length <= n) return s;
+  const trozo = s.slice(0, n);
+  const fin = Math.max(trozo.lastIndexOf('. '), trozo.lastIndexOf('; '), trozo.lastIndexOf(': '));
+  if (fin >= n * 0.5) return trozo.slice(0, fin + 1).trim();
+  return recortar(s, n);
+}
+
 // ── Campaña 26-S · HISTORIA semanal (1080x1920) ────────────────────────────
 // Recordatorio de que el examen oficial se publica RESUELTO el mismo día. Va en stories
 // (24 h de vida), una vez por semana, así que es la pieza más agresiva de la campaña:
@@ -736,4 +751,160 @@ export function slideExamenPublicadoIncluye() {
     <div class="titulo" style="font-size:58px;">¿Cómo te ha ido? <span class="azul">Compruébalo ya</span></div>
     <div style="display:flex; flex-direction:column; gap:18px; margin-top:40px;">${filas}</div>
     ${pie('blucop.es/examenes · <strong>examen 2026 resuelto</strong>', 'Antes de irte')}`);
+}
+
+
+// ══════════════════════════════════════════════════════════════════════════
+// Calendario desde el 2026-10-08: carruseles LARGOS (6-8 slides). Las métricas de
+// agosto-octubre decían lo mismo cada semana: carruseles de 2 slides con 5-15 de alcance y
+// ni un guardado. Los carruseles que funcionan en el nicho (y lo que Instagram premia en
+// 2026) son los que se guardan para repasar: una promesa en la portada, valor repartido
+// en 5-6 slides y un cierre con petición de guardado/envío.
+// ══════════════════════════════════════════════════════════════════════════
+
+// ── "¿Aprobarías?" · 5 preguntas oficiales ────────────────────────────────
+export function slidePortadaTest({ anios = [], n = 5 } = {}) {
+  const rango = anios.length ? `${Math.min(...anios)}-${Math.max(...anios)}` : 'oficiales';
+  const bolas = Array.from({ length: n }, (_, i) => `
+    <div style="width:92px; height:92px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:800;
+      background:${i === 0 ? 'linear-gradient(135deg,#1D4ED8,#3B82F6)' : 'rgba(30,58,138,.45)'}; border:2px solid rgba(96,165,250,.45);">${i + 1}</div>`).join('');
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia" style="margin-top:0;">TEST EXPRÉS · EXÁMENES ${escaparHtml(rango)}</div>
+      <div class="titulo" style="font-size:96px; line-height:1.02; margin-top:40px;">¿Aprobarías<br><span class="azul">hoy</span>?</div>
+      <div style="margin-top:36px; font-size:38px; line-height:1.45; color:#C7D8F8; font-weight:600;">${n} preguntas <strong>literales</strong> de exámenes oficiales de Escala Básica. Sin mirar la solución hasta el final.</div>
+      <div style="display:flex; gap:18px; margin-top:52px;">${bolas}</div>
+      <div style="margin-top:44px; font-size:30px; font-weight:700; color:#8FAEE8;">Apunta tus letras. Las soluciones, en la penúltima slide.</div>
+    </div>
+    ${pie('Desliza para empezar', 'Pregunta 1')}`);
+}
+
+export function slidePreguntaNumerada(p, i, n) {
+  const ops = p.opciones.map((o, k) => `
+    <div style="display:flex; gap:22px; align-items:center; padding:22px 28px; border-radius:20px;
+      background:rgba(30,58,138,.35); border:2px solid rgba(96,165,250,.3); font-size:${p.opciones.some(x => x.texto.length > 60) ? 29 : 32}px; font-weight:600; line-height:1.3;">
+      <span style="min-width:52px;height:52px;border-radius:14px;background:#1D4ED8;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;">${LETRAS[k]}</span>
+      <span>${escaparHtml(o.texto)}</span></div>`).join('');
+  const puntos = Array.from({ length: n }, (_, k) => `<span style="width:${k === i ? 44 : 16}px; height:16px; border-radius:99px; background:${k === i ? '#60A5FA' : 'rgba(96,165,250,.3)'};"></span>`).join('');
+  return shell(`${cabecera()}
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:44px;">
+      <div class="insignia" style="margin-top:0;">PREGUNTA ${i + 1} DE ${n}${p.anio_examen ? ` · EXAMEN ${p.anio_examen}` : ''}</div>
+      <div style="display:flex; gap:8px; align-items:center;">${puntos}</div></div>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="titulo" style="font-size:${p.enunciado.length > 120 ? 44 : 50}px; margin-top:0;">${escaparHtml(p.enunciado)}</div>
+      <div style="display:flex; flex-direction:column; gap:18px; margin-top:40px;">${ops}</div>
+    </div>
+    ${pie(`Tema ${p.tema_numero ?? '—'} · apunta tu letra`, i + 1 < n ? `Pregunta ${i + 2}` : 'Soluciones')}`);
+}
+
+export function slideSoluciones(preguntas) {
+  const filas = preguntas.map((p, i) => {
+    const k = p.opciones.findIndex(o => o.correcta);
+    return `
+    <div style="display:flex; gap:22px; align-items:flex-start; padding:22px 26px; border-radius:22px;
+      background:rgba(4,120,87,.18); border:2px solid rgba(16,185,129,.4);">
+      <div style="flex:none; display:flex; gap:10px; align-items:center;">
+        <span style="width:48px;height:48px;border-radius:14px;background:rgba(30,58,138,.6);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;">${i + 1}</span>
+        <span style="width:48px;height:48px;border-radius:14px;background:#059669;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;">${LETRAS[k] ?? '?'}</span></div>
+      <div style="font-size:26px; line-height:1.4; color:#DBEAFE; font-weight:600;">${escaparHtml(recortarFrase((p.explicacion ?? p.opciones[k]?.texto ?? '').replace(/\*\*/g, ''), 150))}</div></div>`;
+  }).join('');
+  return shell(`${cabecera()}
+    <div class="insignia verde">SOLUCIONES ✓</div>
+    <div class="titulo" style="font-size:52px;">¿Cuántas has acertado <span class="azul">de ${preguntas.length}</span>?</div>
+    <div style="display:flex; flex-direction:column; gap:16px; margin-top:34px; flex:1; justify-content:center;">${filas}</div>
+    ${pie('Comenta tu resultado 👇 <strong>x/5</strong>', 'Antes de irte')}`);
+}
+
+// ── "Tema X en 6 claves" (repaso por tema) ────────────────────────────────
+export function slidePortadaRepaso({ tema, titulo, n = 6 }) {
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia" style="margin-top:0;">REPASO EXPRÉS · TEMA ${tema}</div>
+      <div style="margin-top:40px; font-size:44px; font-weight:700; color:#8FAEE8; line-height:1.3;">${escaparHtml(titulo)}</div>
+      <div class="titulo" style="font-size:92px; line-height:1.02; margin-top:18px;">en <span class="azul">${n} claves</span></div>
+      <div style="margin-top:44px; font-size:36px; line-height:1.5; color:#C7D8F8; font-weight:600;">Lo que no te puedes permitir fallar de este tema, una clave por slide. Tápala, respóndela y pasa.</div>
+    </div>
+    ${pie('Desliza para repasar', 'Clave 1')}`);
+}
+
+export function slideClave(clave, i, n, tema) {
+  const tamT = clave.titulo.length > 42 ? 50 : 58;
+  const tamR = clave.respuesta.length > 150 ? 34 : 38;
+  const puntos = Array.from({ length: n }, (_, k) => `<span style="width:${k === i ? 44 : 16}px; height:16px; border-radius:99px; background:${k === i ? '#60A5FA' : 'rgba(96,165,250,.3)'};"></span>`).join('');
+  return shell(`${cabecera()}
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:44px;">
+      <div class="insignia" style="margin-top:0;">CLAVE ${i + 1} DE ${n} · TEMA ${tema}</div>
+      <div style="display:flex; gap:8px; align-items:center;">${puntos}</div></div>
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div style="font-size:${tamT}px; font-weight:800; line-height:1.18; letter-spacing:-1px;">${escaparHtml(clave.titulo)}</div>
+      <div style="margin-top:40px; padding:36px 40px; border-radius:28px; background:rgba(30,64,175,.28); border-left:6px solid #60A5FA;
+        font-size:${tamR}px; line-height:1.45; color:#DBEAFE; font-weight:600;">${escaparHtml(clave.respuesta)}</div>
+      ${clave.norma ? `<div style="margin-top:28px; font-size:28px; font-weight:700; color:#8FAEE8;">📖 ${escaparHtml(recortar(clave.norma, 70))}</div>` : ''}
+    </div>
+    ${pie('🔖 Guárdalo para la noche anterior', i + 1 < n ? `Clave ${i + 2}` : 'Antes de irte')}`);
+}
+
+// ── Datos: ranking de temas (más / menos preguntados) ─────────────────────
+export function slideRankingTemas({ ranking, total, modo = 'mas', anios = [] }) {
+  const max = Math.max(...ranking.map(r => r.n));
+  const rango = anios.length ? `${Math.min(...anios)}-${Math.max(...anios)}` : '';
+  const filas = ranking.map((r, i) => `
+    <div style="display:flex; align-items:center; gap:20px;">
+      <div style="min-width:50px; height:50px; border-radius:50%; background:linear-gradient(135deg,${i === 0 ? (modo === 'mas' ? '#B45309,#F59E0B' : '#6B7280,#9CA3AF') : '#1D4ED8,#3B82F6'});
+        display:flex; align-items:center; justify-content:center; font-weight:800; font-size:25px;">${i + 1}</div>
+      <div style="flex:1;">
+        <div style="font-size:28px; font-weight:800; line-height:1.2;">Tema ${r.tema}${r.titulo ? ` · ${escaparHtml(recortar(r.titulo, 40))}` : ''}</div>
+        <div style="margin-top:8px; height:16px; border-radius:99px; background:rgba(15,23,42,.6); overflow:hidden;">
+          <div style="width:${Math.max(4, Math.round(r.n / max * 100))}%; height:100%; border-radius:99px;
+            background:linear-gradient(90deg,${modo === 'mas' ? '#1D4ED8,#60A5FA' : '#475569,#94A3B8'}); box-shadow:0 0 18px rgba(59,130,246,.5);"></div></div>
+      </div>
+      <div style="font-size:30px; font-weight:800; color:#93C5FD; min-width:110px; text-align:right;">${r.n} preg.</div>
+    </div>`).join('');
+  const titulo = modo === 'mas'
+    ? `Los ${ranking.length} temas con <span class="azul">más preguntas</span> en los exámenes oficiales`
+    : `Los ${ranking.length} temas con <span class="azul">menos preguntas</span> en los exámenes oficiales`;
+  return shell(`${cabecera()}
+    <div class="insignia ${modo === 'mas' ? '' : 'ambar'}">${modo === 'mas' ? 'LO QUE MÁS CAE 📊' : 'LO QUE MENOS CAE 📉'}</div>
+    <div class="titulo" style="font-size:50px;">${titulo}</div>
+    <div style="display:flex; flex-direction:column; gap:22px; margin-top:38px; flex:1; justify-content:center;">${filas}</div>
+    <div style="margin-top:26px; font-size:25px; color:#8FAEE8; font-weight:600;">Sobre ${total} preguntas oficiales de Escala Básica${rango ? ` (${rango})` : ''}, contadas una a una. Fuente: banco BluCop.</div>
+    ${pie(modo === 'mas' ? '🔖 Guárdalo: es tu orden de repaso' : '⚠️ Menos no es cero: también caen', 'Antes de irte')}`);
+}
+
+export function slideDatosPortada({ modo, anios = [], total }) {
+  const rango = anios.length ? `${Math.min(...anios)}-${Math.max(...anios)}` : '';
+  const grande = modo === 'mas' ? '¿Qué temas caen MÁS?' : modo === 'menos' ? '¿Qué temas caen MENOS?' : 'Un tema, en cifras';
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia" style="margin-top:0;">DATOS REALES · ${anios.length} EXÁMENES OFICIALES</div>
+      <div class="titulo" style="font-size:84px; line-height:1.04; margin-top:40px;">${escaparHtml(grande)}</div>
+      <div style="margin-top:40px; font-size:38px; line-height:1.5; color:#C7D8F8; font-weight:600;">Hemos contado las <strong>${total} preguntas</strong> de los exámenes oficiales de Escala Básica${rango ? ` (${rango})` : ''}, tema a tema. Esto no es una corazonada: son datos.</div>
+    </div>
+    ${pie('Desliza para ver el ranking', 'Los datos')}`);
+}
+
+// ── Datos: un tema en cifras ──────────────────────────────────────────────
+export function slideTemaEnCifras({ tema, titulo, total, porAnio, posicion, nTemas, totalBanco }) {
+  const max = Math.max(1, ...porAnio.map(a => a.n));
+  const barras = porAnio.map(a => `
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:12px;">
+      <div style="font-size:30px; font-weight:800; color:#93C5FD;">${a.n}</div>
+      <div style="width:100%; height:${Math.max(14, Math.round(a.n / max * 260))}px; border-radius:16px 16px 6px 6px;
+        background:linear-gradient(180deg,#60A5FA,#1D4ED8); box-shadow:0 0 22px rgba(59,130,246,.45);"></div>
+      <div style="font-size:26px; font-weight:700; color:#AFC6F5;">${a.anio}</div></div>`).join('');
+  return shell(`${cabecera()}
+    <div class="insignia">TEMA ${tema} EN CIFRAS 📊</div>
+    <div class="titulo" style="font-size:56px;">${escaparHtml(titulo)}</div>
+    <div style="display:flex; gap:20px; margin-top:40px;">
+      <div style="flex:1; padding:28px 30px; border-radius:24px; background:rgba(30,58,138,.35); border:2px solid rgba(96,165,250,.3);">
+        <div style="font-size:72px; font-weight:800; line-height:1; color:#60A5FA;">${total}</div>
+        <div style="margin-top:10px; font-size:26px; font-weight:700; color:#C7D8F8; line-height:1.3;">preguntas en ${porAnio.length} exámenes oficiales</div></div>
+      <div style="flex:1; padding:28px 30px; border-radius:24px; background:rgba(30,58,138,.35); border:2px solid rgba(96,165,250,.3);">
+        <div style="font-size:72px; font-weight:800; line-height:1; color:#FBBF24;">${posicion}º</div>
+        <div style="margin-top:10px; font-size:26px; font-weight:700; color:#C7D8F8; line-height:1.3;">de ${nTemas} temas por preguntas oficiales</div></div>
+    </div>
+    <div style="margin-top:40px; font-size:28px; font-weight:800; letter-spacing:2px; color:#93C5FD;">PREGUNTAS POR EXAMEN</div>
+    <div style="display:flex; gap:18px; align-items:flex-end; margin-top:22px; height:360px;">${barras}</div>
+    <div style="margin-top:30px; font-size:25px; color:#8FAEE8; font-weight:600;">Y en BluCop tienes ${totalBanco} preguntas de este tema para entrenarlo a fondo.</div>
+    ${pie('🔖 Guárdalo si este tema te cuesta', 'Las 3 claves')}`);
 }

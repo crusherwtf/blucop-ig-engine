@@ -57,10 +57,50 @@ export const GANCHOS = {
     'Domingo de simulacro. Sin trampas.',
     'Tu nota real en 20 preguntas 👇',
   ],
+  // El reel de pregunta (animado, con cronómetro y voz) es la pieza principal del
+  // calendario desde el 2026-10-08. El gancho va en la PRIMERA línea del caption: es lo
+  // único que se lee antes del "… más", y tiene que ser concreto y honesto.
   reel: [
+    'Pregunta real de examen. Tienes 6 segundos ⏱️',
+    '¿La aciertas antes de que acabe el cronómetro?',
+    'Cayó en el examen oficial. Comenta tu letra 👇',
+    'Así pregunta el tribunal. ¿La tienes?',
+    'Tu letra en comentarios ANTES de ver la respuesta.',
+  ],
+  reel_trampa: [
+    'La palabra que hace fallar esta pregunta ⚠️',
+    'Fácil de temario, difícil de leer. ¿Caes?',
+    'Pregunta trampa del examen oficial 👇',
+    'Léela dos veces. La trampa está marcada.',
+  ],
+  reel_psico: [
+    '¿Lo sacas en 12 segundos? ⏱️',
+    'Psicotécnico contrarreloj. Como en el examen.',
+    'Si tardas más de 12 s, hay que entrenarlo 🧠',
+    'Rápido: ¿cuál es? Comenta tu letra 👇',
+  ],
+  reel_anuncio: [
     'Tu oposición entera en el móvil 📱',
     'Así estudia la nueva generación 👇',
     'Deja de estudiar a ciegas.',
+  ],
+  test_5: [
+    '¿Aprobarías hoy? 5 preguntas oficiales 👇',
+    '5 preguntas literales de examen. Sin mirar.',
+    'Test exprés: apunta tus 5 letras 📝',
+    'Cinco oficiales. ¿Cuántas sacas?',
+  ],
+  repaso_tema: [
+    'Un tema entero en 6 claves 📌',
+    'Tápalo, respóndelo, pasa. Repaso de 1 minuto.',
+    'Si te sabes estas 6, llevas el tema.',
+    'Guárdalo para la noche antes 🔖',
+  ],
+  datos: [
+    'Lo que MÁS cae en el examen, con datos 📊',
+    'Hemos contado 600 preguntas oficiales 👇',
+    'Datos, no corazonadas: así reparte el tribunal.',
+    'Antes de repasar, mira esto 📊',
   ],
   motivacion: [
     'Para el día que pese la oposición 💙',
@@ -128,8 +168,33 @@ export const CONTEXTO = {
     'Sin nota real no hay plan real. Hazlo y ajusta la semana.',
   ],
   reel: [
+    'Pregunta literal de un examen oficial de Escala Básica. Así redacta el tribunal, así te la vas a encontrar.',
+    'Si la fallas hoy, la aciertas en el examen. Por eso las publicamos.',
+    'Léela con calma: con tres opciones, descartar una ya te deja al 50 %.',
+  ],
+  reel_trampa: [
+    'No se falla por no saber el temario: se falla por leer rápido. Una palabra cambia la pregunta entera.',
+    'El tribunal usa NO, EXCEPTO y SALVO para separar a quien lee de quien adivina.',
+  ],
+  reel_psico: [
+    'En el examen no cuenta solo acertar: cuenta el tiempo. Los psicos se entrenan, no se estudian.',
+    'La clave está en ver el patrón, no en calcular rápido.',
+  ],
+  reel_anuncio: [
     'Temario, test, psicotécnicos y un preparador con IA en el mismo sitio.',
     'Lo que llevas bien y lo que no, medido. Sin autoengaños.',
+  ],
+  test_5: [
+    'Cinco preguntas literales de exámenes oficiales de Escala Básica. Apunta tus letras y compruébalas en la penúltima slide.',
+    'Hazlo sin mirar la solución: el examen no te deja volver atrás.',
+  ],
+  repaso_tema: [
+    'Seis ideas firmes valen más que treinta páginas releídas. Una clave por slide: tápala y respóndela de memoria.',
+    'Repasar no es releer: es recuperar de memoria. Este carrusel está hecho para eso.',
+  ],
+  datos: [
+    'Hemos contado las preguntas de los exámenes oficiales de Escala Básica, tema a tema. Esto no es intuición: son datos del banco de BluCop.',
+    'No se estudia todo por igual: se prioriza lo que más cae. Esta lista es tu orden de repaso.',
   ],
   concepto: [
     'Reconocerlo es fácil; definirlo con precisión es lo que puntúa.',
@@ -180,7 +245,13 @@ export const PIE_ENGAGEMENT = {
   psico: '⏱️ Comenta tu tiempo y tu respuesta.',
   esquema: '💬 ¿Qué tema quieres que resuma el próximo?',
   reto: '🎯 Haz el simulacro y comenta tu nota /10. Honestidad de opositor.',
-  reel: '💬 ¿Qué parte del temario llevas peor? Te leo.',
+  reel: '👇 Comenta tu letra ANTES de ver la respuesta. Y etiqueta a quien oposita contigo.',
+  reel_trampa: '👇 ¿Has caído? Comenta tu letra. A ver quién la ve venir.',
+  reel_psico: '⏱️ Comenta tu letra y los segundos que has tardado.',
+  reel_anuncio: '💬 ¿Qué parte del temario llevas peor? Te leo.',
+  test_5: '💬 Comenta tu resultado: x/5. Honestidad de opositor.',
+  repaso_tema: '💬 ¿Qué tema quieres que resumamos el próximo?',
+  datos: '💬 ¿Cuál de estos temas llevas peor? Dilo en comentarios.',
   concepto: '💬 Defínelo en comentarios ANTES de deslizar. A ver quién lo clava.',
   tres_claves: '💬 ¿Añadirías una cuarta? Dila en comentarios.',
   motivacion: '💬 Etiqueta a quien está opositando contigo. Le hará falta leerlo.',
@@ -198,7 +269,13 @@ export const GUARDADO = {
   psico: '🔖 Guárdalo y cronométrate otra vez mañana.',
   esquema: '🔖 Guárdalo y mándaselo a tu compañero de academia.',
   reto: '🔖 Guárdalo y compara tu nota dentro de un mes.',
-  reel: '🔖 Guárdalo si vas en serio con la convocatoria.',
+  reel: '📤 Mándaselo a tu compañero de academia: que la haga él también.',
+  reel_trampa: '📤 Mándaselo a quien siempre lee rápido.',
+  reel_psico: '📤 Rétale a tu compañero: mándaselo y que diga su tiempo.',
+  reel_anuncio: '🔖 Guárdalo si vas en serio con la convocatoria.',
+  test_5: '🔖 Guárdalo y repítelo en una semana: lo que falles dos veces es lo que hay que repasar.',
+  repaso_tema: '🔖 Guárdalo para el repaso de la noche anterior.',
+  datos: '🔖 Guárdalo: es tu orden de repaso para la recta final.',
   concepto: '🔖 Guárdalo: estos son los que se caen la semana antes.',
   tres_claves: '🔖 Guárdalo para el repaso de la noche anterior.',
   motivacion: '🔖 Guárdalo para el día que quieras dejarlo.',
@@ -218,14 +295,15 @@ export function ctaFundadores(_plazasRestantes) {
   return '🎁 Prueba Premium 1 mes GRATIS en blucop.es. Cancela cuando quieras, sin pagar nada.';
 }
 
-// Instagram 2026: pocos hashtags y específicos > 30 genéricos.
+// Instagram 2026: los hashtags ya casi no reparten (los estudios de 2026 los asocian a
+// MENOS alcance, no a más); se dejan 4-5 específicos del nicho solo como señal temática.
 export const HASHTAGS = [
   '#policianacional', '#oposiciones', '#opositor', '#oposicionespolicianacional',
   '#cnp', '#opositores', '#testpolicianacional', '#psicotecnicos',
-  '#escalabasica', '#policia', '#oposicionpolicia', '#estudiaroposiciones',
+  '#escalabasica', '#oposicionpolicia',
 ];
 
-export function hashtagsDelDia(rng, n = 7) {
+export function hashtagsDelDia(rng, n = 5) {
   const pool = [...HASHTAGS];
   const out = [];
   while (out.length < n && pool.length) out.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);
