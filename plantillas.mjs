@@ -1,8 +1,16 @@
 // Plantillas HTML → PNG/JPG de las publicaciones. Identidad: azul BluCop sobre navy oscuro,
 // tipografía de sistema en pesos altos, mucho aire. Nada de párrafos legales densos.
 import { RAIZ, escaparHtml, mdMini } from './lib/util.mjs';
+import { ofertaActual } from './copys.mjs';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+// Línea de la oferta vigente (ver `ofertaActual` en copys.mjs).
+function lineaOferta(tam) {
+  const [a, num, b, c] = ofertaActual().slide;
+  return `${a} <span style="font-size:${tam}px; color:#FBBF24; font-weight:800;">${num}</span> ${b}<br><strong style="color:#FBBF24">${c}</strong> en blucop.es`;
+}
+
 
 // Incrustadas en base64: Chromium no carga file:// desde páginas montadas con setContent.
 const b64 = f => 'data:image/png;base64,' + readFileSync(path.join(RAIZ, 'marca', f)).toString('base64');
@@ -203,11 +211,11 @@ export function slideReto(plazas) {
     <div class="insignia ambar">RETO DEL DOMINGO 🎯</div>
     <div class="titulo" style="font-size:70px;">¿Cuánto sacarías <span class="azul">HOY</span> en un examen real?</div>
     <div style="margin-top:52px; font-size:36px; line-height:1.6; color:#DBEAFE; font-weight:600;">
-      1️⃣ Entra en blucop.es<br>2️⃣ Haz un simulacro de 20 preguntas<br>3️⃣ Comenta tu nota /10 aquí abajo</div>
+      1️⃣ Entra en blucop.es/test-policia-nacional<br>2️⃣ Haz el test gratis de un tema<br>3️⃣ Comenta tu nota /10 aquí abajo</div>
     <div style="margin-top:56px; display:flex; align-items:center; gap:30px; padding:34px 40px; border-radius:28px;
       background:linear-gradient(90deg,rgba(180,83,9,.35),rgba(245,158,11,.18)); border:2px solid rgba(245,158,11,.5);">
       <img src="${MASCOTA}" style="width:110px; height:110px; object-fit:contain;">
-      <div style="font-size:32px; font-weight:700; line-height:1.4;">Prueba <span style="font-size:46px; color:#FBBF24; font-weight:800;">1 mes</span> de Premium<br><strong style="color:#FBBF24">gratis</strong> en blucop.es</div></div>
+      <div style="font-size:32px; font-weight:700; line-height:1.4;">${lineaOferta(46)}</div></div>
     ${pie('Tu nota en comentarios 👇 Honestidad de opositor')}`);
 }
 
@@ -276,7 +284,7 @@ export function slideCierre(tipo, { plazas = null, dato = null } = {}) {
     <div style="margin-top:44px; display:flex; align-items:center; gap:28px; padding:30px 36px; border-radius:26px;
       background:linear-gradient(90deg,rgba(180,83,9,.32),rgba(245,158,11,.16)); border:2px solid rgba(245,158,11,.45);">
       <img src="${MASCOTA}" style="width:96px; height:96px; object-fit:contain;">
-      <div style="font-size:30px; font-weight:700; line-height:1.4;">Prueba <span style="font-size:42px; color:#FBBF24; font-weight:800;">1 mes</span> de Premium<br><strong style="color:#FBBF24">gratis</strong> en blucop.es</div></div>`;
+      <div style="font-size:30px; font-weight:700; line-height:1.4;">${lineaOferta(42)}</div></div>`;
   const acciones = [
     ['🔖', 'Guárdalo', 'para repasarlo esta semana'],
     ['📤', 'Mándaselo', 'a tu compañero de academia'],

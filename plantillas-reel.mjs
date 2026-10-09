@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { RAIZ, escaparHtml } from './lib/util.mjs';
 import { recortar, recortarFrase } from './plantillas.mjs';
+import { ofertaActual } from './copys.mjs';
 
 const LOGO = 'data:image/png;base64,' + readFileSync(path.join(RAIZ, 'marca', 'logo.png')).toString('base64');
 const LETRAS = ['A', 'B', 'C', 'D'];
@@ -136,7 +137,7 @@ export function reelPregunta(p, tl, { modo = 'oficial', chip = null, serie = nul
     <h1>¿La has <span>acertado</span>?</h1>
     <div class="cta">Comenta tu letra 👇<br>y mándaselo a quien oposita contigo</div>
     <div class="dato">60.070 preguntas reales, temario y psicos<br>en <strong style="color:#7CB1FF">blucop.es</strong> · link en la bio</div>
-    <div class="prueba"><span>🎁</span><span>Prueba Premium <strong>1 mes gratis</strong></span></div>
+    <div class="prueba"><span>🎁</span><span>${ofertaActual().reel}</span></div>
   </div>
   <script>
   const TL = ${JSON.stringify(tl)}; const C = ${C.toFixed(2)}; const CORRECTA = ${correcta}; const N = ${nOp};

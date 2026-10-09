@@ -292,7 +292,29 @@ export const CTAS = [
 // un mes de Premium gratis (con tarjeta, cancelable). El parámetro se ignora; se
 // conserva la firma para no tocar a todos los generadores.
 export function ctaFundadores(_plazasRestantes) {
-  return '🎁 Prueba Premium 1 mes GRATIS en blucop.es. Cancela cuando quieras, sin pagar nada.';
+  return ofertaActual().cta;
+}
+
+// Fin del modo gratis (decisión del 9-oct-2026): desde el 1-nov-2026 00:00
+// (Madrid) BluCop es solo para suscriptores. Hasta entonces se anuncia el cambio
+// y el precio especial para siempre de quien ya tenga cuenta; después, la
+// prueba de 7 días del plan normal. Misma fecha que `config_pago` en Supabase.
+export const MODO_PAGO_DESDE = Date.parse('2026-10-31T23:00:00Z');
+
+export function ofertaActual(ahora = Date.now()) {
+  if (ahora >= MODO_PAGO_DESDE) {
+    return {
+      cta: '🎁 Prueba BluCop 7 días gratis en blucop.es. Después 8,99 €/mes; cancela cuando quieras.',
+      // Para las slides: [antes del número, número destacado, después]
+      slide: ['Prueba', '7 días', 'de BluCop', 'gratis'],
+      reel: 'Prueba BluCop <strong>7 días gratis</strong>',
+    };
+  }
+  return {
+    cta: '📣 Desde el 1 de noviembre BluCop pasa a ser de pago. Crea tu cuenta antes en blucop.es y tendrás precio especial para siempre: 5,99 €/mes.',
+    slide: ['Cuenta antes del 1-nov:', '5,99 €', 'al mes', 'para siempre'],
+    reel: 'Antes del 1-nov: <strong>5,99 €/mes para siempre</strong>',
+  };
 }
 
 // Instagram 2026: los hashtags ya casi no reparten (los estudios de 2026 los asocian a
