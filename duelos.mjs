@@ -34,8 +34,8 @@ export const DUELOS = [
       'Entrada ilegal o quebrantar la prohibición de entrada',
       'Sin ejecutar en 72 horas: se pide internamiento al juez'] },
     b: { nombre: 'Expulsión', claves: [
-      'Puede sustituir a la multa en infracciones graves o muy graves',
-      'Prohibición de entrada de hasta cinco años (diez si es grave)',
+      'Sustituye a la multa en infracciones graves o muy graves',
+      'Prohibición de entrada hasta cinco años (diez si es grave)',
       'Nunca se impone junto con una multa'] },
     norma: 'Arts. 57 y 58 LO 4/2000',
     quiz: { frase: 'Se acuerda sin expediente de expulsión a quien pretende entrar ilegalmente', respuesta: 'a' },
@@ -326,4 +326,330 @@ export const DUELOS = [
     norma: 'Arts. 490 a 496 LECrim',
     quiz: { frase: 'Tiene la obligación de detener a quien presumiblemente no comparecerá', respuesta: 'b' },
     fuentes: ['flashcards:3692ff64-abf6-48a8-a19b-5ea1674e3922','flashcards:107ecf66-5ff8-4ef1-81f6-29550487af3c','flashcards:9a58ae78-5185-413f-801a-1c0de8f4ceff','flashcards:59733def-67ce-461f-9ed3-9373cccbabe7'] },
+
+  // ── Tanda 2 (octubre 2026): el reel pasa a salir un día de cada dos ──────────────────
+  { id: 'detencion-ilegal-vs-secuestro', tema: 17,
+    a: { nombre: 'Detención ilegal', claves: [
+      'Particular que encierra o detiene, privando de libertad',
+      'Prisión de cuatro a seis años',
+      'Más de quince días: prisión de cinco a ocho años'] },
+    b: { nombre: 'Secuestro', claves: [
+      'Se exige una condición para poner en libertad a la persona',
+      'Prisión de seis a diez años',
+      'Más de quince días: pena superior en grado'] },
+    norma: 'Arts. 163 y 164 CP',
+    quiz: { frase: 'Retienen a una persona y piden un rescate para soltarla', respuesta: 'b' },
+    fuentes: ['flashcards:6fbbfe9d-8e59-4588-9df5-6096c2bafbe8','flashcards:6e2234d8-a060-461d-ba69-e71ddf4b79af','flashcards:82b19d3d-d250-41cb-a637-375415271e26','flashcards:96f9d4c6-2e93-4595-82b1-979d1045d10c'] },
+
+  { id: 'amenazas-vs-coacciones', tema: 17,
+    a: { nombre: 'Amenazas', claves: [
+      'Incondicional de un delito: prisión de 6 meses a 2 años',
+      'Mal no delictivo condicional: 3 meses a 1 año o multa',
+      'Leve ordinaria: multa de uno a tres meses, con denuncia'] },
+    b: { nombre: 'Coacciones', claves: [
+      'Impedir con violencia lo que la ley no prohíbe',
+      'O compelerle a hacer lo que no quiere, sea justo o injusto',
+      'Prisión de seis meses a tres años o multa de 12 a 24 meses'] },
+    norma: 'Arts. 169, 171 y 172 CP',
+    quiz: { frase: 'Con violencia obliga a su vecino a firmar un papel que no quería firmar', respuesta: 'b' },
+    fuentes: ['flashcards:180168f5-3d0e-467c-9b74-6d2f648c6463','flashcards:22b47d45-39d2-4738-bfec-877ff281d051','flashcards:5bffa4ee-dbdd-470b-b7e6-66c24a68f36c','flashcards:66a45056-665e-4a90-b270-a5acaa3ccfd8','flashcards:38c4634d-8e10-4d0c-89b8-1651fedb495f'] },
+
+  { id: 'calumnia-vs-injuria', tema: 17,
+    a: { nombre: 'Calumnia', claves: [
+      'Imputar un delito sabiendo que es falso',
+      'O con temerario desprecio hacia la verdad',
+      'Con publicidad: prisión de seis meses a dos años o multa'] },
+    b: { nombre: 'Injuria', claves: [
+      'Acción o expresión que lesiona la dignidad de otra persona',
+      'Solo es delito la que el público tiene por grave',
+      'Grave y con publicidad: multa de seis a catorce meses'] },
+    norma: 'Arts. 205 a 209 CP',
+    quiz: { frase: 'Decir de un compañero que robó en comisaría, sabiendo que es mentira', respuesta: 'a' },
+    fuentes: ['flashcards:b444522a-0191-489f-94da-b9321e0b4141','flashcards:ab858add-9b7b-4ca0-839f-011f6d3a5208','flashcards:284d2e58-56d7-46d1-8523-1c314367a907','flashcards:5a0e7fa5-c4d9-4ca3-8718-cea73b20ba60','flashcards:f16cebf5-a8c3-41e3-86b8-3aedc2aed45a'] },
+
+  { id: 'organizacion-vs-grupo-criminal', tema: 19,
+    a: { nombre: 'Organización criminal', claves: [
+      'Más de dos personas, con carácter estable o indefinido',
+      'Reparto concertado y coordinado de tareas o funciones',
+      'Participar en delitos graves: prisión de dos a cinco años'] },
+    b: { nombre: 'Grupo criminal', claves: [
+      'Más de dos personas para delinquir de forma concertada',
+      'No reúne alguna de las características de la organización',
+      'Otro delito grave: prisión de seis meses a dos años'] },
+    norma: 'Arts. 570 bis y 570 ter CP',
+    quiz: { frase: 'Tres personas se juntan para cometer delitos, pero sin estabilidad ni reparto de funciones', respuesta: 'b' },
+    fuentes: ['flashcards:9ae2c929-2bc8-40be-95d4-d0745531602f','flashcards:9f94ccce-e2fc-48d1-b34c-4d1013dc6085','flashcards:0f6e3ffc-d6da-4792-9d89-36dafc91d076','flashcards:f9c8fb79-722e-4b4b-ba89-9f4ad366487e','flashcards:ebf0422e-6b1d-4e62-bbb9-fceb9330fa1f'] },
+
+  { id: 'eximente-vs-atenuante', tema: 16,
+    a: { nombre: 'Eximente', claves: [
+      'Deja al sujeto exento de responsabilidad criminal',
+      'Anomalía psíquica, intoxicación plena o abstinencia',
+      'También la defensa de la persona o derechos propios o ajenos'] },
+    b: { nombre: 'Atenuante', claves: [
+      'Reduce la pena: con una sola, se aplica la mitad inferior',
+      'Eximente a la que le faltan requisitos para eximir',
+      'Confesar a tiempo, reparar el daño o dilación indebida'] },
+    norma: 'Arts. 20, 21 y 66 CP',
+    quiz: { frase: 'Antes del juicio oral, el culpable compensa a la víctima por el daño causado', respuesta: 'b' },
+    fuentes: ['flashcards:04cf1f5e-cc96-4022-92b3-78f47f0a83c4','flashcards:3e0d2b39-64a2-4ee1-8881-c203f7bcde68','flashcards:971afcf9-0561-4934-9a6b-83ff8c29ea2f','flashcards:209b138b-9bf2-45e4-b151-48a00368891b','flashcards:6052b1b6-9344-49d9-9351-19ee27ce23e5','flashcards:10284af3-637b-4522-acf0-bfc37a259443','flashcards:e473171f-0c29-4cea-a60d-b5a25a2c9f13'] },
+
+  { id: 'legitima-defensa-vs-estado-necesidad', tema: 16,
+    a: { nombre: 'Legítima defensa', claves: [
+      'Exige una agresión ilegítima',
+      'Necesidad racional del medio empleado para repelerla',
+      'Falta de provocación suficiente por parte del defensor'] },
+    b: { nombre: 'Estado de necesidad', claves: [
+      'Evitar un mal propio o ajeno lesionando un bien de otro',
+      'El mal causado no puede ser mayor que el que se evita',
+      'No provocado intencionadamente; sin deber de sacrificarse'] },
+    norma: 'Art. 20.4.º y 20.5.º CP',
+    quiz: { frase: 'Se daña el bien de un tercero para evitar un mal propio que no se provocó a propósito', respuesta: 'b' },
+    fuentes: ['flashcards:58b102b4-ee78-41b8-9888-fa8ac6b874be','flashcards:24c30535-c404-421c-ac45-66872f823a1a','flashcards:27db6529-7e39-4413-bc8f-e10dbe774015','flashcards:fe8700d6-e733-4c40-8b33-287d21603d76','flashcards:11739683-1816-43ae-8a6b-47bc0d203144'] },
+
+  { id: 'error-hecho-vs-ilicitud', tema: 16,
+    a: { nombre: 'Error sobre el hecho', claves: [
+      'Recae sobre un hecho constitutivo de la infracción',
+      'Vencible: se castiga, en su caso, como imprudente',
+      'Sobre un hecho agravante: impide apreciarlo'] },
+    b: { nombre: 'Error sobre la ilicitud', claves: [
+      'Recae sobre la ilicitud del hecho',
+      'Invencible: excluye la responsabilidad criminal',
+      'Vencible: pena inferior en uno o dos grados'] },
+    norma: 'Art. 14 CP',
+    quiz: { frase: 'Creía que su conducta era lícita y no podía haberlo evitado; queda exento', respuesta: 'b' },
+    fuentes: ['flashcards:eaaffdd2-57aa-4376-9918-44fcf807057f','flashcards:2a531649-53b4-4baa-ab3d-75e18f88cb92','flashcards:31ca1866-a64a-43a9-ad20-8f06ef80a079','flashcards:efd80d93-44d2-41c3-bdfd-efbe8a394e76'] },
+
+  { id: 'tentativa-vs-desistimiento', tema: 16,
+    a: { nombre: 'Tentativa', claves: [
+      'Se inicia la ejecución, pero el resultado no se produce',
+      'Por causas independientes de la voluntad del autor',
+      'Pena inferior en uno o dos grados a la del consumado'] },
+    b: { nombre: 'Desistimiento voluntario', claves: [
+      'Evita voluntariamente la consumación del delito',
+      'Desiste de la ejecución o impide el resultado',
+      'Exento de pena por el delito intentado'] },
+    norma: 'Arts. 16 y 62 CP',
+    quiz: { frase: 'Un ladrón abandona el robo por su propia voluntad cuando ya había empezado a ejecutarlo', respuesta: 'b' },
+    fuentes: ['flashcards:7f1226eb-a180-4469-99f3-f5e741c11339','flashcards:96f7bee4-f18e-4cfc-bc9e-094433120237','flashcards:9e7e8331-7011-40c5-afdc-9f41fed92a79','flashcards:e416494a-bb19-4cf6-a1f4-e2471c9f5788','flashcards:a55bbf7d-b97a-4b37-8f9c-677d750004fc'] },
+
+  { id: 'imprudencia-grave-vs-menos-grave', tema: 17,
+    a: { nombre: 'Imprudencia grave', sub: 'Homicidio imprudente', claves: [
+      'Prisión de uno a cuatro años',
+      'Conducir con circunstancias del artículo 379: siempre grave',
+      'Con arma de fuego: privación de armas de 1 a 6 años'] },
+    b: { nombre: 'Imprudencia menos grave', sub: 'Homicidio imprudente', claves: [
+      'Multa de tres a dieciocho meses',
+      'No grave, con infracción grave de tráfico determinante',
+      'Lo aprecia el juez en resolución motivada'] },
+    norma: 'Art. 142 CP',
+    quiz: { frase: 'Pena de multa por una muerte no calificada de grave, causada por una infracción grave de tráfico', respuesta: 'b' },
+    fuentes: ['flashcards:9bbbde59-0997-498b-a02a-cbb4dccbe5d4','flashcards:85b9e818-e4ca-4798-a8a4-986bed0cbcf7','flashcards:56274339-67a9-49bd-9988-a5faebdae899','flashcards:39051899-582f-45c4-a0f1-da27d114adb8','flashcards:32dce8cd-5657-49ac-bfcc-f4cf90148061'] },
+
+  { id: 'estafa-vs-apropiacion-indebida', tema: 18,
+    a: { nombre: 'Estafa', claves: [
+      'Ánimo de lucro y engaño bastante que produce error',
+      'La víctima realiza un acto de disposición en su perjuicio',
+      'Prisión de seis meses a tres años'] },
+    b: { nombre: 'Apropiación indebida', claves: [
+      'Apropiarse de lo recibido en depósito, comisión o custodia',
+      'Existe obligación de entregarlo o devolverlo',
+      'Hasta 400 euros: multa de uno a tres meses'] },
+    norma: 'Arts. 248, 250 y 253 CP',
+    quiz: { frase: 'El depositario de unas joyas se queda con ellas en lugar de devolverlas', respuesta: 'b' },
+    fuentes: ['flashcards:ef81cbbd-25b3-4c47-a6d1-17c192a2c622','flashcards:5cef8413-953d-4f8c-8a9c-7cf01c36f835','flashcards:92c2d56b-28f6-450e-91d7-325ae1044df1','flashcards:7ee75b6e-003e-4cf8-a765-0196fab2beaf','flashcards:cf28e5c8-bc48-4a5e-8197-c896004c3ed0'] },
+
+  { id: 'robo-vs-extorsion', tema: 18,
+    a: { nombre: 'Robo', claves: [
+      'Se apodera de cosas muebles ajenas con ánimo de lucro',
+      'Violencia o intimidación también para proteger la huida',
+      'Con violencia o intimidación: prisión de dos a cinco años'] },
+    b: { nombre: 'Extorsión', claves: [
+      'Obliga a otro, con violencia o intimidación, a actuar',
+      'Realizar u omitir un acto o negocio jurídico',
+      'Perjudica el patrimonio de la víctima o de un tercero'] },
+    norma: 'Arts. 237, 242 y 243 CP',
+    quiz: { frase: 'Bajo amenazas, obligan a un comerciante a firmar un contrato que le perjudica', respuesta: 'b' },
+    fuentes: ['flashcards:8f7b9365-67cf-4fae-b342-7ef88833befe','flashcards:7d805969-6987-4429-8b7b-846c1cb39ea7','flashcards:7fa25d5e-692e-48e5-8d33-0d716ff3376f','flashcards:0a9844bd-1d87-4c14-856e-eb0262b854ce','flashcards:d5fb898f-e377-403d-8308-f0cc1f217d4c'] },
+
+  { id: 'lesiones-vs-maltrato-de-obra', tema: 17,
+    a: { nombre: 'Delito de lesiones', claves: [
+      'Menoscaba la integridad corporal o la salud física o mental',
+      'Exige tratamiento médico o quirúrgico, no solo vigilancia',
+      'Prisión de tres meses a tres años o multa de 6 a 12 meses'] },
+    b: { nombre: 'Maltrato de obra', claves: [
+      'Golpear o maltratar de obra a otro sin causarle lesión',
+      'Multa de uno a dos meses',
+      'Solo se persigue mediante denuncia del agraviado'] },
+    norma: 'Art. 147 CP',
+    quiz: { frase: 'Un empujón violento que no deja lesión alguna en la víctima', respuesta: 'b' },
+    fuentes: ['flashcards:685f75ba-d305-4137-a0f7-4369f452ce3b','flashcards:29176e67-0821-4944-a693-6b0a47465a20','flashcards:9fc77085-35a6-42e8-b7b7-2c61072664c2'] },
+
+  { id: 'organo-principal-vs-no-principal', tema: 17,
+    a: { nombre: 'Órgano o miembro principal', claves: [
+      'Pérdida o inutilidad de órgano, miembro principal o sentido',
+      'También impotencia, esterilidad o grave deformidad',
+      'Prisión de seis a doce años'] },
+    b: { nombre: 'Miembro no principal', claves: [
+      'Pérdida o inutilidad de órgano o miembro no principal',
+      'También la deformidad',
+      'Prisión de tres a seis años'] },
+    norma: 'Arts. 149 y 150 CP',
+    quiz: { frase: 'Prisión de seis a doce años por dejar a otro sin un sentido', respuesta: 'a' },
+    fuentes: ['flashcards:32f2e340-42f0-42b3-8b63-5e708d72a2bb','flashcards:66be8908-9883-49c8-9ba5-a3098b2e5825'] },
+
+  { id: 'reforma-ordinaria-vs-agravada', tema: 3,
+    a: { nombre: 'Reforma ordinaria', sub: 'Artículo 167 CE', claves: [
+      'Tres quintos de cada una de las Cámaras',
+      'Sin acuerdo: Comisión paritaria; después, 2/3 del Congreso',
+      'Referéndum solo si lo pide 1/10 de una Cámara en 15 días'] },
+    b: { nombre: 'Reforma agravada', sub: 'Artículo 168 CE', claves: [
+      'Revisión total, o del Título preliminar, derechos o Corona',
+      'Principio por 2/3 de cada Cámara y disolución de las Cortes',
+      'Nuevo texto por 2/3 de ambas y referéndum obligatorio'] },
+    norma: 'Arts. 167 y 168 CE',
+    quiz: { frase: 'Tras aprobar el principio de la reforma, se disuelven inmediatamente las Cortes', respuesta: 'b' },
+    fuentes: ['flashcards:4bf4bc28-beaf-4dc8-acd6-f3cf0e28df65','flashcards:38debe0d-3675-4ed6-9688-e11945fa34ae','flashcards:19caa820-0597-47c5-9d1a-f776b5f35d4b','flashcards:82cc5a7a-a9a4-40e6-8b6c-19004e653084','flashcards:10fb17d5-5544-4de7-8b06-50615f054123','flashcards:1cd4a1ac-b670-4495-b215-a9b9320a5dd8','flashcards:f773cd40-ea88-4618-b972-0e707ebd6d47','flashcards:766126a4-6998-4186-95eb-c95d599bf9d7'] },
+
+  { id: 'recurso-vs-cuestion-inconstitucionalidad', tema: 3,
+    a: { nombre: 'Recurso', sub: 'de inconstitucionalidad', voz: 'Recurso de inconstitucionalidad', claves: [
+      'Contra leyes y disposiciones con fuerza de ley',
+      'Lo pueden plantear el Presidente del Gobierno y el Defensor',
+      'También 50 Diputados o 50 Senadores'] },
+    b: { nombre: 'Cuestión', sub: 'de inconstitucionalidad', voz: 'Cuestión de inconstitucionalidad', claves: [
+      'La plantea un órgano judicial dentro de un proceso',
+      'Ley aplicable al caso, de cuya validez depende el fallo',
+      'Sus efectos nunca serán suspensivos'] },
+    norma: 'Arts. 161 a 163 CE',
+    quiz: { frase: 'Un juez duda de que una ley aplicable a su caso sea constitucional y acude al Tribunal Constitucional', respuesta: 'b' },
+    fuentes: ['flashcards:bbb61d52-7883-459e-b02c-9ddb6b3593da','flashcards:46d55650-1f9c-4202-9761-3b627c701304','flashcards:35973d38-89b1-4a8b-973a-8a7ef8e80f73'] },
+
+  { id: 'denuncia-vs-querella', tema: 21,
+    a: { nombre: 'Denuncia', claves: [
+      'Por escrito o de palabra, en persona o con mandatario',
+      'El denunciante no está obligado a probar los hechos',
+      'Si es verbal, se extiende acta firmada por ambos'] },
+    b: { nombre: 'Querella', claves: [
+      'Se presenta por Procurador y suscrita por Letrado',
+      'Los españoles pueden querellarse aunque no sean ofendidos',
+      'El querellante particular presta fianza'] },
+    norma: 'Arts. 259 a 280 LECrim',
+    quiz: { frase: 'Un ciudadano ajeno al delito se persona en la causa ejerciendo la acción popular', respuesta: 'b' },
+    fuentes: ['flashcards:48269069-1c07-40c1-b8af-e73640712091','flashcards:24b0f61d-64a2-4a60-a116-d4f2e07853b6','flashcards:96655722-9139-4839-9d74-686f98a1ecf2','flashcards:5269e59c-44ea-496c-b7cf-5b2e17d66d6d','flashcards:a2528a27-f61c-42aa-86e7-625ebd656872','flashcards:c66f85d1-8265-4c2e-a9ea-e1fbc2ad58c5'] },
+
+  { id: 'victima-directa-vs-indirecta', tema: 22,
+    a: { nombre: 'Víctima directa', claves: [
+      'Persona física con daño en su persona o patrimonio',
+      'Daño causado directamente por la comisión de un delito',
+      'Lesiones físicas o psíquicas, daños emocionales o económicos'] },
+    b: { nombre: 'Víctima indirecta', claves: [
+      'Hay muerte o desaparición de alguien causada por un delito',
+      'Cónyuge no separado e hijos que convivieran con la víctima',
+      'Se excluye a los responsables de los hechos'] },
+    norma: 'Art. 2 Ley 4/2015',
+    quiz: { frase: 'Hijo que convivía con la persona fallecida a causa de un delito', respuesta: 'b' },
+    fuentes: ['flashcards:a5b461e9-9678-4ace-ac88-835d7cdcc2d5','flashcards:733702dc-e98b-44f7-8d24-b045858d4195','flashcards:71dfbc24-796b-48db-ab2a-1cb25a7c622e','flashcards:20c9a739-0562-497b-8dd6-82352b37649c','flashcards:8230474a-f35f-458c-bb8a-269b6d4c9851'] },
+
+  { id: 'visado-estancia-vs-residencia-trabajo', tema: 10,
+    a: { nombre: 'Visado de estancia', claves: [
+      'Estancia ininterrumpida o estancias sucesivas',
+      'Máximo de tres meses por semestre',
+      'El plazo cuenta desde la primera entrada'] },
+    b: { nombre: 'Visado residencia-trabajo', voz: 'Visado de residencia y trabajo', claves: [
+      'Entrar y empezar a trabajar en un máximo de tres meses',
+      'El alta en la Seguridad Social da eficacia a la autorización',
+      'Sin alta en el plazo: obligado a salir de España'] },
+    norma: 'Art. 25 bis LO 4/2000',
+    quiz: { frase: 'Un turista hace varias visitas cortas que suman tres meses cada seis', respuesta: 'a' },
+    fuentes: ['flashcards:05a41f41-23b5-405d-ac19-940d84dfcdb4','flashcards:6d6cebeb-fd2a-47ce-85ba-17c1b925b0d6'] },
+
+  { id: 'residencia-temporal-vs-larga-duracion', tema: 10,
+    a: { nombre: 'Residencia temporal', claves: [
+      'Más de 90 días y menos de cinco años',
+      'Las de menos de cinco años pueden renovarse',
+      'Al renovar se valora el esfuerzo de integración'] },
+    b: { nombre: 'Residencia larga duración', claves: [
+      'Autoriza a residir y trabajar indefinidamente',
+      'En las mismas condiciones que los españoles',
+      'Cinco años continuados de residencia temporal previa'] },
+    norma: 'Arts. 30 bis, 31 y 32 LO 4/2000',
+    quiz: { frase: 'Tras cinco años seguidos con autorización temporal, se puede acceder a ella', respuesta: 'b' },
+    fuentes: ['flashcards:437882e1-3c34-4254-83c8-872824200058','flashcards:10506386-9361-4b47-968a-89d22cd00723','flashcards:6c8bc8db-34e6-4a74-9b48-4c6bc803b69c','flashcards:d310ff72-1d99-4a21-b3cc-b5f1ad23c90a','flashcards:a7f300b2-3035-456b-b512-5aa8d1dad457'] },
+
+  { id: 'reagrupar-conyuge-vs-ascendientes', tema: 10,
+    a: { nombre: 'Reagrupar al cónyuge', claves: [
+      'No debe estar separado de hecho ni de derecho',
+      'El matrimonio no puede celebrarse en fraude de ley',
+      'Nunca más de un cónyuge, aunque su ley lo admita'] },
+    b: { nombre: 'Reagrupar a ascendientes', claves: [
+      'Primer grado del reagrupante o de su cónyuge',
+      'A su cargo y mayores de sesenta y cinco años',
+      'Excepción humanitaria: menores de sesenta y cinco'] },
+    norma: 'Art. 17 LO 4/2000',
+    quiz: { frase: 'Un padre de 70 años, que depende económicamente del residente', respuesta: 'b' },
+    fuentes: ['flashcards:7f9f9e93-aa64-4ad1-8662-f7167eedd48c','flashcards:243375d8-fefe-450d-9d48-1724fc1dda5b'] },
+
+  { id: 'cuenta-propia-vs-cuenta-ajena', tema: 11,
+    a: { nombre: 'Trabajo por cuenta propia', claves: [
+      'Mismos requisitos que los nacionales para la actividad',
+      'Se acredita suficiencia de inversión y creación de empleo',
+      'Inicial: como máximo una Comunidad Autónoma y un sector'] },
+    b: { nombre: 'Trabajo por cuenta ajena', claves: [
+      'Se tiene en cuenta la situación nacional de empleo',
+      'Queda en el Catálogo de Ocupaciones de Difícil Cobertura',
+      'Inicial: un territorio y una ocupación determinados'] },
+    norma: 'Arts. 37 y 38 LO 4/2000',
+    quiz: { frase: 'Un autónomo que abre un negocio debe demostrar cuánto empleo creará', respuesta: 'a' },
+    fuentes: ['flashcards:47f1c457-c8c3-481a-a780-31e677785bb2','flashcards:933fd6eb-e226-43f8-a33e-95c0a0608343','flashcards:acf5562a-6ca1-4f6d-b768-8c7da07ede3a','flashcards:200b1b91-2121-4b9e-ba54-9e5aa76c1d6d','flashcards:e349f58b-a197-41e4-8b7a-7420496e2735'] },
+
+  { id: 'delegacion-vs-avocacion', tema: 5,
+    a: { nombre: 'Delegación de competencias', claves: [
+      'Se delega el ejercicio en otro órgano, aun no dependiente',
+      'La resolución se considera dictada por el delegante',
+      'No son delegables las disposiciones de carácter general'] },
+    b: { nombre: 'Avocación', claves: [
+      'El superior toma para sí un asunto de sus dependientes',
+      'Por razones técnicas, económicas, sociales o jurídicas',
+      'Acuerdo motivado; contra él no cabe recurso'] },
+    norma: 'Arts. 9 y 10 Ley 40/2015',
+    quiz: { frase: 'El superior decide resolver él mismo un expediente que correspondía a un órgano inferior', respuesta: 'b' },
+    fuentes: ['flashcards:afbf9b0c-de9f-4bc8-ad94-da08fec0cc9c','flashcards:690458b1-e93b-49b8-ad29-11a7bdaf0402','flashcards:9977acb5-c84f-456f-bd2c-37445e44af02','flashcards:49f3413d-bbc3-41cf-aa12-131f064956a5','flashcards:f43609ee-f081-4c5f-a001-c7335a1145f6'] },
+
+  { id: 'abstencion-vs-recusacion', tema: 5,
+    a: { nombre: 'Abstención', claves: [
+      'La autoridad se aparta y lo comunica a su superior inmediato',
+      'Interés personal, amistad íntima o enemistad manifiesta',
+      'No abstenerse da lugar a la responsabilidad que proceda'] },
+    b: { nombre: 'Recusación', claves: [
+      'La promueven los interesados en cualquier momento',
+      'Por escrito, expresando la causa en que se funda',
+      'El recusado responde a su superior al día siguiente'] },
+    norma: 'Arts. 23 y 24 Ley 40/2015',
+    quiz: { frase: 'Un interesado pide por escrito que se aparte al instructor del expediente', respuesta: 'b' },
+    fuentes: ['flashcards:8407700d-be7f-4348-a744-ec7e8fb44392','flashcards:efbe70e4-9d29-46ad-af1f-10d867cbc82b','flashcards:4adbabf7-0630-4bb7-829a-4d351be9d4aa','flashcards:027e241a-0820-46ef-b639-f6174144c8bd','flashcards:2708aee9-74a7-43f5-bd01-aa66dea8b953','flashcards:4b0767c6-7b44-4e84-9e70-5a3014707134','flashcards:826f1b41-6c6d-4931-b816-390f37f59c24'] },
+
+  { id: 'parlamento-europeo-vs-comision', tema: 4,
+    a: { nombre: 'Parlamento Europeo', claves: [
+      'Con el Consejo, legisla y aprueba el presupuesto',
+      'Elegido por sufragio universal directo cada cinco años',
+      'Elige al Presidente de la Comisión'] },
+    b: { nombre: 'Comisión Europea', claves: [
+      'Propone los actos legislativos (salvo excepciones)',
+      'Vela por que se apliquen los Tratados',
+      'Responde colegiadamente ante el Parlamento Europeo'] },
+    norma: 'Arts. 14 y 17 TUE',
+    quiz: { frase: 'Si prospera una moción de censura, sus miembros dimiten colectivamente', respuesta: 'b' },
+    fuentes: ['flashcards:05f0b2ea-7afb-4251-85b5-7c1b09c1050b','flashcards:5719267d-b77c-4ded-a602-c65c13bd08f0','flashcards:4f86f151-acf1-40d3-a71b-509efc7b348a','flashcards:c5034b6e-abec-4814-81ad-d83b30ba5067','flashcards:272cbdc8-7b8b-4a0b-a67c-48670e1e462b'] },
+
+  { id: 'acto-delegado-vs-acto-ejecucion', tema: 4,
+    a: { nombre: 'Acto delegado (UE)', claves: [
+      'Un acto legislativo delega en la Comisión',
+      'Completa o modifica elementos no esenciales del acto',
+      'El Parlamento o el Consejo pueden revocar la delegación'] },
+    b: { nombre: 'Acto de ejecución (UE)', claves: [
+      'Se exigen condiciones uniformes de ejecución',
+      'Competencia de la Comisión; excepcionalmente, del Consejo',
+      'Los Estados controlan según reglamento previo'] },
+    norma: 'Arts. 290 y 291 TFUE',
+    quiz: { frase: 'Modifica elementos no esenciales de una ley europea por delegación de esta', respuesta: 'a' },
+    fuentes: ['flashcards:acc9adc0-16a1-4d51-b9f1-89ea47ffe839','flashcards:ae489557-794e-4a73-b58a-8c10f1bdcfcf','flashcards:2e3b85e4-91b7-41c9-ad35-0887e89c5b3d','flashcards:89a99787-30a7-499a-b657-4aaa358290d8'] },
 ];

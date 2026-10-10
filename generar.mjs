@@ -3,8 +3,11 @@
 //
 //   node generar.mjs                → tipo automático para hoy
 //   node generar.mjs pregunta       → fuerza un tipo. Calendario actual: reel, reel_trampa,
-//                                     reel_psico, reel_duelo, reel_dato, test_5, repaso_tema,
-//                                     reel_anuncio. Forzables: datos (carrusel antiguo de datos).
+//                                     reel_psico, test_5, repaso_tema, reel_anuncio y, por la tarde,
+//                                     reel_duelo / reel_numero. Forzables: reel_dato (fuera del
+//                                     calendario desde 2026-10-10) y datos (carrusel antiguo).
+//   node generar.mjs tarde          → pseudo-tipo de la franja de tarde: reel_duelo (día par) o
+//                                     reel_numero (día impar); en campaña, cuenta_atras.
 //                                     Antiguos (fuera del calendario): pregunta, pregunta_dificil,
 //                                     sabias, psico, esquema, reto, concepto, tres_claves,
 //                                     motivacion, historia_examen, repaso_oficial…
@@ -18,7 +21,8 @@ import {
 } from './lib/util.mjs';
 import * as T from './plantillas.mjs';
 import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_TRAMPA,
-  reelDuelo, lineaDeTiempoDuelo, textosVozDuelo, reelDato, lineaDeTiempoDato, prepararDato } from './plantillas-reel.mjs';
+  reelDuelo, lineaDeTiempoDuelo, textosVozDuelo, reelDato, lineaDeTiempoDato, prepararDato,
+  reelNumero, lineaDeTiempoNumero, textoVozPreguntaVF, textoVozRevelacionVF } from './plantillas-reel.mjs';
 import { DUELOS } from './duelos.mjs';
 import { DATOS_OPOSICION } from './datos_oposicion.mjs';
 import { sintetizarVoz, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
@@ -37,17 +41,19 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 //   L  reel        pregunta oficial ANIMADA: cronómetro, voz, música, respuesta y por qué
 //   M  test_5      carrusel "¿Aprobarías hoy?": 5 oficiales + soluciones (8 slides)
 //   X  reel_trampa pregunta oficial con la palabra trampa (NO/EXCEPTO) marcada
-//   J  reel_dato   «EL DATO»: reel con una cifra REAL del banco de exámenes oficiales (contador
-//                  gigante + ranking + "¿Lo llevas? SÍ/NO"). Sustituye (2026-10-10) al carrusel
-//                  `datos`, que sigue existiendo como tipo forzable.
+//   X  reel_trampa pregunta oficial con la palabra trampa (NO/EXCEPTO) marcada
+//   J  reel_psico  psicotécnico contrarreloj (pasó aquí el 2026-10-10 desde la tarde)
 //   V  reel        pregunta oficial animada
 //   S  repaso_tema carrusel "Tema X en 6 claves" (8 slides, una clave por slide)
-//   D  reel_duelo  «NO LO CONFUNDAS»: dos conceptos que se mezclan, claves alternas y quiz A/B
-//                  con cronómetro (banco: duelos.mjs). Sustituye (2026-10-10) a uno de los
-//                  reels de pregunta (1 de cada 5 reels de pregunta sigue siendo un anuncio).
-//   Tarde (días alternos): reel_psico, psicotécnico contrarreloj (antes: frase de motivación,
-//   la pieza peor medida tres semanas seguidas).
-const TIPO_POR_DIA = { 1: 'reel', 2: 'test_5', 3: 'reel_trampa', 4: 'reel_dato', 5: 'reel', 6: 'repaso_tema', 0: 'reel_duelo' };
+//   D  reel        pregunta oficial animada (1 de cada 5 reels de pregunta sigue siendo un anuncio)
+//
+// 2026-10-10 (decisión del usuario): la TARDE es DIARIA y alterna dos reels, ver `tarde` más
+// abajo: «NO LO CONFUNDAS» (reel_duelo, banco: duelos.mjs) y «EL NÚMERO» (reel_numero, una cifra
+// o plazo gigante + pregunta del banco). El reel «EL DATO» (reel_dato: plazas y datos públicos
+// de la oposición) sale del calendario porque no es sostenible de mantener; el tipo y el
+// carrusel `datos` siguen existiendo y se pueden forzar a mano. reel_psico, que era la tarde
+// de días alternos, pasa al mediodía del jueves; el domingo vuelve a ser un reel de pregunta.
+const TIPO_POR_DIA = { 1: 'reel', 2: 'test_5', 3: 'reel_trampa', 4: 'reel_psico', 5: 'reel', 6: 'repaso_tema', 0: 'reel' };
 
 // Los tipos antiguos (sabias, psico, esquema, concepto, tres_claves, motivacion, reto…)
 // siguen existiendo y se pueden forzar a mano (`node generar.mjs sabias`), pero ya no
@@ -86,8 +92,14 @@ const campania = enCampania(fecha);
 let tipo = process.argv[2] && process.argv[2] !== 'auto' ? process.argv[2] : TIPO_POR_DIA[diaSemana];
 
 // La franja de tarde llega como pseudo-tipo `tarde` (motor.sh no sabe de campañas):
-// en campaña es la cuenta atrás DIARIA al 26-S; el resto del año, motivación alterna.
-if (tipo === 'tarde') tipo = campania ? 'cuenta_atras' : 'reel_psico';
+// en campaña es la cuenta atrás DIARIA al 26-S; el resto del año es DIARIA y alterna por la
+// paridad del día absoluto: par → reel_duelo, impar → reel_numero. Vive aquí y no en el cron
+// de Actions ni en la tarea del Mac para que ambas máquinas lleguen siempre al mismo tipo
+// (el cron solo dice «a esta hora»; qué toca lo calcula este fichero con la fecha).
+if (tipo === 'tarde') {
+  const diasAbs = Math.floor(Date.parse(fecha + 'T12:00:00Z') / 86400000);
+  tipo = campania ? 'cuenta_atras' : (diasAbs % 2 === 0 ? 'reel_duelo' : 'reel_numero');
+}
 
 // Campaña 26-S: mientras dura, el calendario semanal de mediodía se sustituye por el de
 // campania.mjs (ganchos cada ~5 días, preguntas oficiales el resto). Al día siguiente del
@@ -140,6 +152,77 @@ async function traerPregunta({ dificil = false, maxEnunciado = 200, maxOpcion = 
   if (filas.length < n) throw new Error(`Sin preguntas candidatas (${filas.length}/${n})`);
   filas.forEach(p => estado.usadas_preguntas.push(p.id));
   return n === 1 ? filas[0] : filas;
+}
+
+// «EL NÚMERO» (¿VERDADERO O FALSO?): pregunta del banco cuya respuesta correcta es una CIFRA o un PLAZO.
+// El reel abre con una cifra (el «heroe») gigante: la correcta o un distractor, y se juzga V/F. No exige examen oficial (solo ~30 % de las veces se
+// prefiere una oficial). Descarta la pregunta si el heroe se chiva en el enunciado, si el
+// enunciado es de tipo NO/EXCEPTO (la respuesta correcta ya no sería la cifra «verdadera») o
+// si las otras opciones no son cifras (el reto está en elegir entre números).
+const NUMPAL = 'uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|noventa|cien|ciento|mil';
+const RE_NUM_SQL = String.raw`\m(\d{1,3}(\.\d{3})*|${NUMPAL})\M`;   // ~* (insensible a mayúsculas): «Dos Senadores.»
+const RE_NUM_JS = new RegExp(`(?<![\\p{L}\\d.])(\\d{1,3}(?:\\.\\d{3})+|\\d+|${NUMPAL})(?![\\p{L}\\d])`, 'iu');
+const PALABRAS_NEXO = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'y', 'o', 'e', 'u', 'en', 'a', 'al', 'por', 'para', 'con', 'que', 'se', 'sin', 'su', 'sus']);
+const sinTildes = x => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const mayus1 = x => x.charAt(0).toUpperCase() + x.slice(1);
+
+function derivarHeroe(texto) {
+  const t = String(texto).trim().replace(/[.;\s]+$/, '');
+  // Referencias a normas («Artículo 26 CP», «Ley 4/2015») son identificadores, no una cifra con gancho.
+  if (/^(art[ií]culo|art\.|ley|real decreto|rd|lo|orden|t[ií]tulo|cap[ií]tulo|tema|disposici[oó]n)\b/i.test(t)) return null;
+  if (t.length <= 18) return mayus1(t);
+  const m = RE_NUM_JS.exec(t);
+  if (!m) return null;
+  const sig = t.slice(m.index + m[0].length).match(/^\s+(\p{L}+)/u);
+  const palabra = sig && !PALABRAS_NEXO.has(sinTildes(sig[1])) ? sig[1] : null;
+  if (!palabra) return null;      // una cifra a secas sacada de una respuesta larga («3» de «Multa de 3 a 7 meses») no dice nada
+  return mayus1(palabra ? `${m[0]} ${palabra}` : m[0]);
+}
+
+async function traerPreguntaNumero() {
+  const usadas = estado.usadas_preguntas.length ? `and p.id not in (${estado.usadas_preguntas.map(id => `'${id}'`).join(',')})` : '';
+  const consulta = (soloOficial) => sql(`
+    select p.id, p.enunciado, p.explicacion, p.es_examen_oficial, p.anio_examen, p.tema_numero,
+           json_agg(json_build_object('texto', r.texto, 'correcta', r.es_correcta) order by r.letra) as opciones
+    from preguntas p join respuestas r on r.pregunta_id = p.id
+    where p.activo and coalesce(p.entra_en_oposicion, true)
+      and coalesce(p.calidad_score_v2, 5) >= 4 and p.oposicion_codigo = 'escala_basica'
+      and length(p.enunciado) between 40 and 150 ${soloOficial ? 'and p.es_examen_oficial' : ''} ${usadas}
+    group by p.id
+    having bool_and(length(r.texto) < 60) and count(*) in (3, 4) and bool_or(r.es_correcta)
+      and bool_or(r.es_correcta and length(r.texto) <= 45 and r.texto ~* '${RE_NUM_SQL}')
+      and bool_or(not r.es_correcta and r.texto ~* '${RE_NUM_SQL}')
+    order by random() limit 30;`);
+  // ¿Verdadero o falso? Si es verdadero se propone la respuesta correcta; si es falso, un
+  // distractor con cifra de la MISMA pregunta (así el héroe nunca delata la opción correcta
+  // entre opciones visibles: ya no hay opciones). IG_VF=v|f fuerza el resultado (para probar).
+  const forzado = { v: true, f: false }[String(process.env.IG_VF ?? '').toLowerCase()];
+  const esVerdadero = forzado ?? (rng() < 0.5);
+  const enChivo = (heroe, enun) => {
+    const h = sinTildes(heroe).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(?<![\\p{L}\\d])${h}(?![\\p{L}\\d])`, 'u').test(enun);
+  };
+  // ~30 % de las veces se intenta primero con una pregunta de examen oficial.
+  for (const oficial of rng() < 0.3 ? [true, false] : [false]) {
+    for (const p of await consulta(oficial)) {
+      const ok = p.opciones.find(o => o.correcta);
+      const correctaTxt = ok.texto.trim();
+      if (RE_TRAMPA.test(p.enunciado)) continue;
+      // Respuesta con cuantificador («más de una persona»): un distractor como «dos personas» sería también cierto.
+      if (!esVerdadero && /\b(m[aá]s de|menos de|al menos|como m[ií]nimo|como m[aá]ximo|m[ií]nimo|m[aá]ximo|hasta|superior|inferior)\b/i.test(correctaTxt)) continue;
+      const enun = sinTildes(p.enunciado).replace(/\s+/g, ' ');
+      const distractores = p.opciones.filter(o => !o.correcta && RE_NUM_JS.test(o.texto)).map(o => o.texto.trim());
+      if (!distractores.length) continue;
+      const fuentes = esVerdadero ? [correctaTxt] : distractores.sort(() => rng() - 0.5);
+      const correctaNorm = sinTildes(correctaTxt).replace(/\s+/g, ' ');
+      const heroe = fuentes.map(derivarHeroe).find(h => h && !enChivo(h, enun)
+        && (esVerdadero || !enChivo(h, correctaNorm)));      // un distractor no puede «contener» la respuesta correcta
+      if (!heroe) continue;
+      estado.usadas_preguntas.push(p.id);
+      return { ...p, heroe, esVerdadero, correctaTxt, distractores };
+    }
+  }
+  throw new Error('Sin preguntas candidatas para «El número»');
 }
 
 // Psicotécnico de TEXTO (sin imagen ni tabla) del banco de ómnibus: series, analogías,
@@ -551,6 +634,52 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
     portada_ms: Math.round((tl.tCrono - 0.6) * 1000),
     respuesta_correcta: letras[correcta] ?? null, con_voz: !!voz, anio_examen: p.anio_examen ?? null, bloque: p.bloque ?? null,
     caption: montarCaption(elegir(GANCHOS[tipo], rng), p.anio_examen && !esPsico ? `📅 Examen oficial ${p.anio_examen}${p.tema_numero ? ` · Tema ${p.tema_numero}` : ''}.` : '') + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'reel_numero') {
+  // «¿VERDADERO O FALSO?» (tarde, días impares; el tipo se llama reel_numero): abre con una cifra
+  // GIGANTE (el héroe), que luego es la «respuesta propuesta» de la pregunta: o la correcta o un
+  // distractor de la misma pregunta. El espectador decide V o F con cronómetro de 5 s.
+  // IG_VF=v|f fuerza verdadero/falso (solo para probar a mano).
+  const p = await traerPreguntaNumero();
+  const cronometro = 5;
+
+  const vozHeroe = sintetizarVoz(`${p.heroe}. ¿Sabes de qué va?`, path.join(dir, 'voz-heroe.mp3'));
+  const voz = sintetizarVoz(textoVozPreguntaVF(p, p.heroe), path.join(dir, 'voz.mp3'));
+  const vozExpl = sintetizarVoz(textoVozRevelacionVF(p, p), path.join(dir, 'voz-expl.mp3'));
+  const vozDur0 = vozHeroe ? duracionAudio(vozHeroe) : 0;
+  const vozDur = voz ? duracionAudio(voz) : 0;
+  const explDur = vozExpl ? duracionAudio(vozExpl) : 0;
+  const tl = lineaDeTiempoNumero({ vozDur0, vozDur, explDur, cronometro, nOpciones: 2 });
+
+  const html = reelNumero(p, tl, { heroe: p.heroe, esVerdadero: p.esVerdadero, correctaTxt: p.correctaTxt, tema: p.tema_numero ?? null });
+  const frames = await capturarFotogramas(html, { duracion: tl.duracion, fps: 24, dir });
+
+  const pistas = [
+    { fichero: audio('boom.mp3'), t: tl.tHero, volumen: 0.7 },
+    { fichero: audio('whoosh.mp3'), t: Math.max(0, tl.tTrans - 0.1), volumen: 0.45 },
+    { fichero: audio('whoosh.mp3'), t: Math.max(0, tl.tPregunta - 0.1), volumen: 0.5 },
+    ...tl.tOpciones.map(t => ({ fichero: audio('pop.mp3'), t, volumen: 0.9 })),
+    ...Array.from({ length: cronometro }, (_, k) => ({ fichero: audio('tap.mp3'), t: tl.tCrono + k, volumen: k >= cronometro - 3 ? 1 : 0.45 })),
+    { fichero: audio('correct_answer.mp3'), t: tl.tRespuesta, volumen: 0.8 },
+    { fichero: audio('boom.mp3'), t: tl.tFin + 0.2, volumen: 0.45 },
+  ];
+  if (vozHeroe) pistas.push({ fichero: vozHeroe, t: tl.tVoz0, volumen: 1 });
+  if (voz) pistas.push({ fichero: voz, t: tl.tVoz, volumen: 1 });
+  if (vozExpl) pistas.push({ fichero: vozExpl, t: tl.tVozExpl, volumen: 1 });
+  const musica = estado.reel_idx % 2 === 0
+    ? { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.15 }
+    : { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.15 };
+  montarReel({ dirFrames: frames, fps: 24, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica, pistas,
+    vozRango: (vozHeroe || voz) ? [vozHeroe ? tl.tVoz0 : tl.tVoz, voz ? tl.tVoz + vozDur : tl.tVoz0 + vozDur0] : null });
+
+  // El caption NO desvela si es verdadero (ni la respuesta correcta).
+  const gancho = elegir(GANCHOS.reel_numero, rng).replaceAll('{heroe}', p.heroe);
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: Math.round(tl.duracion * 10) / 10,
+    // Portada: el número gigante, ya a tamaño completo (es lo que se ve en la cuadrícula del perfil).
+    portada_ms: Math.round(tl.tPortada * 1000),
+    es_verdadero: p.esVerdadero, heroe: p.heroe, respuesta_correcta: p.correctaTxt,
+    con_voz: !!(vozHeroe && voz), tema: p.tema_numero ?? null, anio_examen: p.anio_examen ?? null,
+    caption: montarCaption(gancho, p.anio_examen ? `📅 Examen oficial ${p.anio_examen}${p.tema_numero ? ` · Tema ${p.tema_numero}` : ''}.` : (p.tema_numero ? `📚 Tema ${p.tema_numero}.` : '')) + '\n\n' + bloqueFinal });
 
 } else if (tipo === 'reel_duelo') {
   // «NO LO CONFUNDAS» (domingo): dos conceptos que se mezclan. Las tarjetas entran desde los

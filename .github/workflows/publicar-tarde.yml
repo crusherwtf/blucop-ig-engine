@@ -1,11 +1,14 @@
-name: Reel psicotécnico (tarde, días alternos)
+name: Reel de tarde (duelo / número, diario)
 
 # 19:15 UTC = 21:15 en Madrid (20:15 en invierno: GitHub solo entiende UTC).
-# Desde el 2026-10-08 el post de tarde es un psicotécnico contrarreloj en reel (antes, la
-# frase de motivación, la pieza peor medida del calendario).
+# Desde el 2026-10-10 el post de tarde es DIARIO y alterna dos reels: «No lo confundas»
+# (reel_duelo, días pares) y «El número» (reel_numero, días impares). Antes: reel_psico en
+# días alternos (ahora es el reel del jueves a mediodía) y, antes, la frase de motivación.
 # Va MEDIA HORA DESPUÉS de la tarea del Mac (20:45), igual que el flujo de mediodía: si el
 # Mac ya publicó, el candado compartido para esta ejecución; si estaba apagado, publica la
-# nube. El "un día sí, un día no" NO va en el cron: lo decide `lib/candado.mjs tarde` (días
+# nube. Qué reel toca NO va en el cron: lo decide `generar.mjs` (pseudo-tipo `tarde`, por
+# paridad del día absoluto), así Mac y nube nunca discrepan.
+on: lo decide `lib/candado.mjs tarde` (días
 # absolutos pares), así Mac y nube nunca discrepan sobre si hoy toca.
 on:
   schedule:
@@ -16,6 +19,10 @@ on:
         description: 'Ensayo: genera y renderiza pero NO publica'
         type: boolean
         default: true
+      tipo:
+        description: 'Tipo de post a forzar (vacío = el que toca hoy según la paridad del día)'
+        type: string
+        default: ''
 
 concurrency:
   group: instagram-blucop
@@ -56,9 +63,10 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           IG_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.ensayo) && '1' || '' }}
+          TIPO: ${{ github.event_name == 'workflow_dispatch' && inputs.tipo || '' }}
         run: |
           chmod +x motor.sh
-          ./motor.sh tarde
+          ./motor.sh tarde $TIPO
 
       - name: Guardar el post generado (para poder mirarlo)
         if: always()

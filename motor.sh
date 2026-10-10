@@ -12,12 +12,17 @@ source ~/.zshenv 2>/dev/null || true
 echo "── BluCop IG · $(date '+%Y-%m-%d %H:%M') ──"
 
 # Franja: sin argumentos (o con un tipo) es el post de mediodía de siempre. Con `tarde`
-# como primer argumento es el post de la tarde: motivación en días alternos normalmente,
-# o la cuenta atrás DIARIA al 26-S mientras dura la campaña (lo decide generar.mjs con el
-# pseudo-tipo `tarde`; la cadencia y el anti-duplicado por franja los decide el candado).
+# como primer argumento es el post de la tarde: DIARIO desde el 2026-10-10, reel_duelo en
+# días pares y reel_numero en impares (lo decide generar.mjs con el pseudo-tipo `tarde`), o
+# la cuenta atrás al 26-S mientras dura la campaña. El anti-duplicado por franja lo decide
+# el candado. Un segundo argumento tras `tarde` fuerza el tipo (`./motor.sh tarde reel_numero`)
+# manteniendo la franja `tarde` para el candado.
 FRANJA=""
 if [ "${1:-}" = "tarde" ]; then
   FRANJA="tarde"
+  if [ -n "${2:-}" ]; then
+    set -- "$2"      # tipo forzado: generar.mjs recibe el tipo, no el pseudo-tipo
+  fi
 fi
 
 # Candado compartido: si la franja de hoy ya está cubierta (la haya hecho quien la haya

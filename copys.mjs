@@ -89,6 +89,16 @@ export const GANCHOS = {
     'La confusión clásica del temario 🧠',
     '¿A o B? Piénsalo antes de la respuesta.',
   ],
+  // «EL NÚMERO» (tarde, días impares): una cifra o plazo propuesto como respuesta y se juzga V o F.
+  // Ganchos ≤45 caracteres (con {heroe} ya sustituido), sin desvelar si es verdadero ni inventar cifras.
+  reel_numero: [
+    '¿Verdadero o falso? Tienes 5 segundos ⏱️',
+    '{heroe}: ¿verdadero o falso? 👇',
+    'Una cifra. ¿Verdadero o falso?',
+    'Cifras que se confunden en el examen 🔢',
+    '¿Te la cuelan? Comenta V o F 👇',
+    'Piénsalo bien: ¿V o F? 🔢',
+  ],
   // «EL DATO» (jueves): cifras contadas del banco de exámenes oficiales.
   reel_dato: [
     'Contado pregunta a pregunta, no a ojo 📊',
@@ -203,6 +213,10 @@ export const CONTEXTO = {
     'Parejas de conceptos del temario de Escala Básica que suelen mezclarse. Cada clave sale del temario de BluCop, con su norma al pie.',
     'Saber la definición de cada uno no basta: el examen te pone los dos juntos y te pide distinguirlos.',
   ],
+  reel_numero: [
+    'Plazos, cantidades y mayorías: lo primero que se olvida. Una cifra propuesta por reel y tú decides si es la buena, con su porqué.',
+    'En el examen te dan varias cifras parecidas y te piden la correcta: aquí se entrena a detectar la que no encaja.',
+  ],
   reel_dato: [
     'Hemos contado las preguntas de los exámenes oficiales de Escala Básica, tema a tema. Esto no es intuición: son datos del banco de BluCop.',
     'No se estudia todo por igual: se prioriza lo que más cae. Las cifras salen de contar las preguntas oficiales, una a una.',
@@ -276,6 +290,7 @@ export const PIE_ENGAGEMENT = {
   reel_trampa: '👇 ¿Has caído? Comenta tu letra. A ver quién la ve venir.',
   reel_psico: '⏱️ Comenta tu letra y los segundos que has tardado.',
   reel_duelo: '👇 Comenta A o B antes de ver la respuesta.',
+  reel_numero: '🔢 Comenta V o F antes de ver la respuesta.',
   reel_dato: '💬 ¿Lo llevas? Comenta SÍ o NO.',
   reel_anuncio: '💬 ¿Qué parte del temario llevas peor? Te leo.',
   test_5: '💬 Comenta tu resultado: x/5. Honestidad de opositor.',
@@ -302,6 +317,7 @@ export const GUARDADO = {
   reel_trampa: '📤 Mándaselo a quien siempre lee rápido.',
   reel_psico: '📤 Rétale a tu compañero: mándaselo y que diga su tiempo.',
   reel_duelo: '📤 Mándaselo a quien siempre confunde estos dos.',
+  reel_numero: '📤 Mándaselo a quien siempre mezcla los plazos.',
   reel_dato: '🔖 Guárdalo: es tu orden de repaso para la recta final.',
   reel_anuncio: '🔖 Guárdalo si vas en serio con la convocatoria.',
   test_5: '🔖 Guárdalo y repítelo en una semana: lo que falles dos veces es lo que hay que repasar.',

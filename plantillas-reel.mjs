@@ -85,14 +85,14 @@ export function lineaDeTiempo({ vozDur = 0, explDur = 0, cronometro = 6, nOpcion
 
 // ── Reel de pregunta (oficial, trampa o psico) ─────────────────────────────
 // p: { enunciado, opciones:[{texto, correcta}], explicacion, anio_examen }
-// modo: 'oficial' | 'trampa' | 'psico'
-export function reelPregunta(p, tl, { modo = 'oficial', chip = null, serie = null, tema = null } = {}) {
+// modo: 'oficial' | 'trampa' | 'psico' | 'numero'   (numero: { heroe, esVerdadero, correctaTxt } = «¿Verdadero o falso?»: apertura con la cifra + V/F en vez de opciones)
+export function reelPregunta(p, tl, { modo = 'oficial', chip = null, serie = null, tema = null, numero = null } = {}) {
   const correcta = p.opciones.findIndex(o => o.correcta);
   const nOp = p.opciones.length;
   const cortas = p.opciones.every(o => o.texto.length <= 22);
   const enunciadoHtml = modo === 'trampa' ? marcarTrampa(p.enunciado) : escaparHtml(p.enunciado);
   const tamPregunta = p.enunciado.length > 170 ? 46 : (p.enunciado.length > 110 ? 52 : 58);
-  const textoChip = chip ?? (modo === 'psico' ? 'PSICOTÉCNICO · CONTRARRELOJ'
+  const textoChip = chip ?? (modo === 'numero' ? 'EL NÚMERO' : modo === 'psico' ? 'PSICOTÉCNICO · CONTRARRELOJ'
     : modo === 'trampa' ? `PREGUNTA TRAMPA · EXAMEN ${p.anio_examen ?? 'OFICIAL'}`
     : `PREGUNTA REAL · EXAMEN ${p.anio_examen ?? 'OFICIAL'}`);
   const subChip = modo === 'trampa' ? 'Fíjate en la palabra marcada' : (modo === 'psico' ? `${tl.cronometro} segundos. Como en el examen.` : (tema ? `Tema ${tema}` : ''));
@@ -132,38 +132,43 @@ ${CSS_CHIP}  .chipfila { display:flex; align-items:center; gap:22px; flex-wrap:w
   .expl { position:absolute; left:0; right:0; top:0; padding:28px 34px; border-radius:26px; background:rgba(30,64,175,.30); border-left:6px solid #60A5FA;
     font-size:28px; line-height:1.4; color:#DBEAFE; }
   .expl b { display:block; font-size:24px; letter-spacing:2.5px; color:#93C5FD; margin-bottom:10px; font-weight:800; }
-${CSS_MARCA_FINAL}
+${CSS_MARCA_FINAL}${numero ? CSS_HEROE + CSS_VF : ''}
   </style></head><body>
   <div class="orb" id="orb1"></div><div class="orb" id="orb2"></div><div class="rejilla"></div>
   <div class="col" id="col">
     <div class="chipfila anim" id="chip"><span class="chip ${modo === 'trampa' ? 'ambar' : ''}">${escaparHtml(textoChip)}</span>${subChip ? `<span class="sub">${escaparHtml(subChip)}</span>` : ''}</div>
+    ${numero ? '<div id="herodest"></div>' : ''}
     <div class="pregunta anim" id="pregunta">${enunciadoHtml}${serieHtml}</div>
-    <div class="ops">${opciones}</div>
+    ${numero ? htmlVF(numero) : `<div class="ops">${opciones}</div>`}
     <div class="slot">
       <div class="crono anim" id="crono">
         <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="62" fill="rgba(12,22,48,.85)" stroke="rgba(96,165,250,.22)" stroke-width="10"/>
           <circle id="arco" cx="80" cy="80" r="62" fill="none" stroke="#60A5FA" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="0"/></svg>
         <div class="num" id="num">${tl.cronometro}</div>
-        <div class="pista">COMENTA TU LETRA 👇</div>
+        <div class="pista">${numero ? 'COMENTA V O F 👇' : 'COMENTA TU LETRA 👇'}</div>
       </div>
       <div class="expl anim" id="expl"><b>POR QUÉ</b>${escaparHtml(explicacion)}</div>
     </div>
   </div>
+  ${numero ? htmlHeroe(numero.heroe) : ''}
   ${htmlMarca()}
-  ${htmlFinal({ titular: '¿La has <span>acertado</span>?', cta: 'Comenta tu letra 👇<br>y mándaselo a quien oposita contigo' })}
+  ${numero ? htmlFinal({ titular: '¿Lo <span>tenías</span>?', cta: 'Comenta V o F 👇<br>y mándaselo a quien oposita contigo' })
+    : htmlFinal({ titular: '¿La has <span>acertado</span>?', cta: 'Comenta tu letra 👇<br>y mándaselo a quien oposita contigo' })}
   <script>
-  const TL = ${JSON.stringify(tl)}; const C = ${C.toFixed(2)}; const CORRECTA = ${correcta}; const N = ${nOp};
+  const TL = ${JSON.stringify(tl)}; const C = ${C.toFixed(2)}; const CORRECTA = ${correcta}; const N = ${numero ? 0 : nOp};
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const easeOut = x => 1 - Math.pow(1 - x, 3);
   const prog = (t, ini, dur) => easeOut(clamp((t - ini) / dur, 0, 1));
   const entra = (el, t, ini, dur, dx, dy) => { const p = prog(t, ini, dur); el.style.opacity = p; el.style.transform = 'translate(' + (dx * (1 - p)) + 'px,' + (dy * (1 - p)) + 'px)'; };
   const $ = id => document.getElementById(id);
+  ${numero ? jsHeroe(numero.heroe) + jsVF(numero) : ''}
   window.__setT = function (t) {
     // Fondo vivo: los dos focos de luz derivan muy despacio (movimiento, pero sin estridencias).
     $('orb1').style.transform = 'translate(' + (Math.sin(t * .35) * 70) + 'px,' + (Math.cos(t * .28) * 50) + 'px)';
     $('orb2').style.transform = 'translate(' + (Math.cos(t * .30) * 60) + 'px,' + (Math.sin(t * .24) * 45) + 'px)';
     const salida = 1 - prog(t, TL.tFin, 0.45);          // todo lo del cuerpo se va al final
     const col = $('col'); col.style.opacity = salida; col.style.transform = 'translateY(' + (-(1 - salida) * 40) + 'px)';
+    ${numero ? 'heroe(t, salida); vf(t);' : ''}
     entra($('chip'), t, TL.tChip, 0.55, -70, 0);
     entra($('pregunta'), t, TL.tPregunta, 0.65, 0, 60);
     for (let i = 0; i < N; i++) {
@@ -212,6 +217,147 @@ export function textoVozExplicacion(p) {
   const correcta = p.opciones.findIndex(o => o.correcta);
   const expl = recortarFrase((p.explicacion ?? '').replace(/\*\*/g, ''), 170);
   return `La correcta es la ${LETRAS[correcta]}. ${expl}`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Reel «EL NÚMERO» (tarde, días impares) — desde 2026-10-10
+// Es el reel de pregunta con una apertura: la respuesta correcta (una cifra o un plazo, el
+// «heroe») entra GIGANTE y centrada antes de enseñar la pregunta; luego sube y se encoge
+// hasta un chip grande en la cabecera y entra el bloque de pregunta de siempre. Todo lo demás
+// (CSS, orbes, marca, cronómetro, respuesta, pantalla final) es el de reelPregunta.
+// ═══════════════════════════════════════════════════════════════════════════
+const CSS_HEROE = `
+  #herodest { align-self:center; flex:none; }
+  #hbloque { position:absolute; left:60px; right:60px; top:215px; bottom:330px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:40px; pointer-events:none; }
+  #hero { position:relative; display:inline-block; isolation:isolate; font-weight:800; line-height:1; letter-spacing:-.03em; text-align:center; white-space:nowrap;
+    filter:drop-shadow(0 0 .14em rgba(59,130,246,.65)); will-change:transform, opacity; opacity:0; }
+  #htxt { position:relative; z-index:1; display:inline-block; padding:0 .04em .06em;
+    background:linear-gradient(180deg,#F4F9FF 0%,#9CC7FF 52%,#4F8FF5 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  #hpill { position:absolute; z-index:0; left:-.28em; right:-.28em; top:-.06em; bottom:-.06em; border-radius:999px; opacity:0;
+    background:linear-gradient(90deg,rgba(29,78,216,.62),rgba(59,130,246,.38)); border:.018em solid rgba(147,197,253,.75); }
+  #hsub { font-size:48px; font-weight:700; color:#AFC6F5; letter-spacing:-.3px; }
+`;
+const htmlHeroe = (heroe) => `<div id="hbloque">
+    <div id="hero"><span id="hpill"></span><span id="htxt">${escaparHtml(heroe)}</span></div>
+    <div id="hsub" class="anim">¿Sabes de qué va?</div>
+  </div>`;
+// JS de página (texto plano con un único dato, `pura`: la cifra es solo dígitos → 360 px).
+const jsHeroe = (heroe) => `
+  const HERO_PURA = ${JSON.stringify(/^[\d.]+$/.test(heroe))};
+  let heroListo = false, HX = 0, HY = 0, HS = 1;
+  const ajustarAncho = (el, anchoMax, max, min) => { for (let s = max; s >= min; s -= 2) { el.style.fontSize = s + 'px'; if (el.getBoundingClientRect().width <= anchoMax) break; } };
+  function prepararHeroe() {
+    const h = $('hero');
+    // Número puro a 360 px; texto corto a 200 px. Si no cabe se estrecha (una línea hasta 130 px,
+    // después en dos líneas).
+    h.style.fontSize = '200px';
+    if (HERO_PURA) ajustarAncho(h, 900, 360, 160);
+    else {
+      ajustarAncho(h, 900, 200, 130);
+      if (h.getBoundingClientRect().width > 900) {
+        h.style.whiteSpace = 'normal'; h.style.maxWidth = '900px';
+        for (let s = 200; s >= 90; s -= 4) { h.style.fontSize = s + 'px'; if (h.getBoundingClientRect().height <= 440) break; }
+      }
+    }
+    // Destino: un chip grande en la cabecera de la columna (el hueco #herodest), del tamaño del héroe encogido.
+    const r = h.getBoundingClientRect(), em = parseFloat(h.style.fontSize);
+    const wP = r.width + 0.56 * em, hP = r.height + 0.12 * em;      // con la píldora
+    HS = Math.min(1, 150 / hP, 880 / wP);
+    const d = $('herodest'); d.style.width = (wP * HS) + 'px'; d.style.height = (hP * HS) + 'px';
+    const q = d.getBoundingClientRect();
+    HX = (q.left + q.width / 2) - (r.left + r.width / 2); HY = (q.top + q.height / 2) - (r.top + r.height / 2);
+    heroListo = true;
+  }
+  const suave = x => x * x * (3 - 2 * x);
+  function heroe(t, salida) {
+    if (!heroListo) prepararHeroe();
+    const h = $('hero'), bloque = $('hbloque');
+    const pIn = prog(t, TL.tHero, 0.35);
+    const pT = suave(clamp((t - TL.tTrans) / 0.5, 0, 1));            // transición continua hacia el chip
+    const esc = (1.08 - 0.08 * pIn) * (1 + (HS - 1) * pT);           // entra 1,08 → 1 y luego se encoge
+    h.style.opacity = pIn;
+    h.style.transform = 'translate(' + (HX * pT) + 'px,' + (HY * pT) + 'px) scale(' + esc + ')';
+    $('hpill').style.opacity = pT;
+    const ps = prog(t, TL.tSub, 0.45);
+    $('hsub').style.opacity = ps * (1 - clamp((t - (TL.tTrans - 0.05)) / 0.25, 0, 1));
+    $('hsub').style.transform = 'translateY(' + (24 * (1 - ps)) + 'px)';
+    bloque.style.opacity = salida; bloque.style.transform = 'translateY(' + (-(1 - salida) * 40) + 'px)';
+  }
+`;
+
+// Bloque V/F de «El número»: tarjeta «RESPUESTA PROPUESTA» + dos botones (+ «LA CORRECTA» si es falso).
+const CSS_VF = `
+  #vf { display:flex; flex-direction:column; gap:22px; }
+  #prop { padding:20px 34px 24px; border-radius:26px; text-align:center; background:rgba(12,22,48,.86); border:3px solid rgba(251,191,36,.65); box-shadow:0 14px 44px rgba(0,0,0,.35); }
+  #prop .et { font-size:24px; font-weight:800; letter-spacing:3px; color:#FBBF24; }
+  #prop .val { margin-top:8px; font-size:54px; font-weight:800; letter-spacing:-.8px; color:#FDE68A; white-space:nowrap; }
+  #proptxt { position:relative; display:inline-block; }
+  #tach { position:absolute; left:-6px; top:54%; height:7px; border-radius:4px; width:0; background:#EF4444; box-shadow:0 0 14px rgba(239,68,68,.8); }
+  #prop.ok { background:linear-gradient(90deg,rgba(4,120,87,.62),rgba(16,185,129,.34)); border-color:#10B981; box-shadow:0 10px 44px rgba(16,185,129,.4); }
+  #prop.ok .et, #prop.ok .val { color:#A7F3D0; }
+  #prop.ko { background:rgba(127,29,29,.34); border-color:#EF4444; }
+  #prop.ko .et { color:#FCA5A5; } #prop.ko .val { color:#FCA5A5; }
+  #vfb { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:14px; padding:34px 8px; border-radius:24px; font-size:36px; font-weight:800; letter-spacing:.5px; white-space:nowrap; border:3px solid transparent; }
+  .btn .k { width:54px; height:54px; border-radius:15px; background:rgba(0,0,0,.30); display:flex; align-items:center; justify-content:center; font-size:32px; }
+  #bv { background:linear-gradient(90deg,#047857,#10B981); box-shadow:0 8px 30px rgba(16,185,129,.35); }
+  #bf { background:linear-gradient(90deg,#B91C1C,#EF4444); box-shadow:0 8px 30px rgba(239,68,68,.35); }
+  .btn.sel { border-color:#fff; box-shadow:0 0 0 6px rgba(255,255,255,.18), 0 10px 44px rgba(255,255,255,.28); }
+  #lacorrecta { display:flex; justify-content:center; height:84px; align-items:center; }
+  #lacorrecta .pil { max-width:960px; padding:18px 36px; border-radius:999px; font-size:34px; font-weight:800; white-space:nowrap; color:#fff;
+    background:linear-gradient(90deg,#047857,#10B981); box-shadow:0 10px 38px rgba(16,185,129,.45); }
+`;
+const htmlVF = (n) => `<div id="vf">
+      <div id="prop" class="anim"><div class="et" id="propet">RESPUESTA PROPUESTA</div><div class="val"><span id="proptxt">${escaparHtml(n.heroe)}<span id="tach"></span></span></div></div>
+      <div id="vfb" class="anim"><div class="btn" id="bv"><span class="k">V</span>VERDADERO</div><div class="btn" id="bf"><span class="k">F</span>FALSO</div></div>
+      ${n.esVerdadero ? '' : `<div id="lacorrecta" class="anim"><div class="pil"><span id="lcx">LA CORRECTA: ${escaparHtml(n.correctaTxt)}</span></div></div>`}
+    </div>`;
+const jsVF = (n) => `
+  const ES_V = ${JSON.stringify(!!n.esVerdadero)};
+  let vfListo = false;
+  function vf(t) {
+    if (!vfListo) { const lc = $('lcx'); if (lc) ajustarAncho(lc, 840, 34, 20); ajustarAncho($('proptxt'), 860, 54, 30); vfListo = true; }
+    entra($('prop'), t, TL.tOpciones[0], 0.5, 0, 36);
+    entra($('vfb'), t, TL.tOpciones[1], 0.5, 0, 36);
+    const rev = t >= TL.tRespuesta, pr = prog(t, TL.tRespuesta, 0.4);
+    const bv = $('bv'), bf = $('bf'), prop = $('prop');
+    bv.classList.toggle('sel', rev && ES_V); bf.classList.toggle('sel', rev && !ES_V);
+    (ES_V ? bf : bv).style.opacity = rev ? String(1 - 0.7 * pr) : '1';
+    prop.classList.toggle('ok', rev && ES_V); prop.classList.toggle('ko', rev && !ES_V);
+    $('propet').textContent = rev ? (ES_V ? '✓ VERDADERO' : '✗ FALSO') : 'RESPUESTA PROPUESTA';
+    const w = $('proptxt').offsetWidth;
+    $('tach').style.width = (!ES_V && rev ? (w + 12) * prog(t, TL.tRespuesta + 0.15, 0.4) : 0) + 'px';
+    const lc = $('lacorrecta'); if (lc) entra(lc, t, TL.tRespuesta + 0.5, 0.5, 0, 30);
+  }
+`;
+
+// Línea de tiempo: apertura (heroe) + la del reel de pregunta desplazada. La voz 0 dice
+// «<heroe>. ¿Sabes de qué va?»; la transición empieza cuando acaba (mínimo 2,2 s de heroe en pantalla).
+export function lineaDeTiempoNumero({ vozDur0 = 0, vozDur = 0, explDur = 0, cronometro = 6, nOpciones = 3 } = {}) {
+  const tChip = 0.15, tHero = 0.4, tSub = 0.9, tVoz0 = tHero + 0.15;
+  const tTrans = tHero + Math.max(vozDur0, 2.2) + 0.3;
+  const b = lineaDeTiempo({ vozDur, explDur, cronometro, nOpciones });
+  const o = tTrans;
+  return { tChip, tHero, tSub, tVoz0, tTrans, tPregunta: b.tPregunta + o, tOpciones: b.tOpciones.map(t => t + o), tVoz: b.tVoz + o,
+    tCrono: b.tCrono + o, cronometro, tRespuesta: b.tRespuesta + o, tExplicacion: b.tExplicacion + o, tVozExpl: b.tVozExpl + o,
+    tFin: b.tFin + o, duracion: b.duracion + o, tPortada: tHero + 0.6 };
+}
+
+// ¿VERDADERO O FALSO?: se propone una cifra (la correcta o un distractor de la misma pregunta) y
+// el espectador decide. correctaTxt: la respuesta correcta real (sale bajo la tarjeta si es falso).
+export function reelNumero(p, tl, { heroe, esVerdadero, correctaTxt, tema = null } = {}) {
+  return reelPregunta(p, tl, { modo: 'numero', chip: `¿VERDADERO O FALSO?${tema ? ` · TEMA ${tema}` : ''}`,
+    numero: { heroe, esVerdadero, correctaTxt: String(correctaTxt).replace(/[.\s]+$/, '') } });
+}
+
+// Voz de la pregunta (sin opciones) y de la revelación.
+export function textoVozPreguntaVF(p, heroe) {
+  return `${textoVozPregunta(p, { conOpciones: false })} ¿Es ${heroe}? ¿Verdadero o falso?`;
+}
+export function textoVozRevelacionVF(p, { esVerdadero, correctaTxt }) {
+  const expl = recortarFrase((p.explicacion ?? '').replace(/\*\*/g, ''), 170);
+  const c = String(correctaTxt).replace(/[.\s]+$/, '');
+  return `${esVerdadero ? 'Verdadero.' : `Falso. La correcta es ${c}.`} ${expl}`;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
