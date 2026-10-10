@@ -1,18 +1,16 @@
-name: Historias del 26-S (lunes, miércoles y viernes)
+name: Historia diaria
 
-# Lunes, miércoles y viernes a las 16:30 UTC = 18:30 en Madrid (17:30 en invierno: GitHub
-# solo entiende UTC). Tres historias por semana recordando que el día del examen publicamos
-# el examen oficial resuelto. Las stories duran 24 h y no entran en el feed, así que tres a
-# la semana no saturan: cada una vive su tarde y desaparece.
+# Todos los días a las 17:30 UTC = 19:30 en Madrid hasta el cambio de hora del 25-oct y 18:30
+# después (GitHub solo entiende UTC). Una historia en VÍDEO (10-15 s, con
+# sonido) cada día del 2026-10-11 al 2026-12-31, según historias/calendario.json: pregunta
+# oficial, artículo literal, psicotécnico, dato del banco, frase, cuenta atrás y especiales.
+# Las stories duran 24 h y no entran en el feed. Sustituye a la historia semanal del 26-S.
 #
-# PASADO EL 26-S vuelve sola a UNA por semana (los viernes): el cron sigue disparando los
-# tres días, pero `lib/candado.mjs historia` solo deja pasar el viernes cuando la campaña ha
-# terminado. Igual que con los días alternos de la tarde, la cadencia vive en el candado y no
-# en el cron, para que el día que el Mac también lance historias ninguna máquina discrepe.
-# Y la propia plantilla cambia sola de cuenta atrás a "ya publicado": no hay nada que tocar.
+# El candado (`lib/candado.mjs historia`) es común a todas las máquinas: si ya hay historia
+# publicada hoy, esta ejecución no hace nada.
 on:
   schedule:
-    - cron: '30 16 * * 1,3,5'
+    - cron: '30 17 * * *'
   workflow_dispatch:
     inputs:
       ensayo:
@@ -27,7 +25,7 @@ concurrency:
 jobs:
   historia:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -36,10 +34,11 @@ jobs:
           node-version: '22'
           cache: npm
 
-      - name: Tipografías (Inter es lo que iguala el render de Linux al del Mac)
+      - name: Dependencias del sistema (ffmpeg y tipografías)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-color-emoji
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          # Inter: es lo que iguala el render de Linux al del Mac.
           mkdir -p ~/.fonts
           curl -sL https://github.com/rsms/inter/releases/download/v4.0/Inter-4.0.zip -o /tmp/inter.zip
           unzip -qo /tmp/inter.zip -d /tmp/inter
@@ -48,6 +47,10 @@ jobs:
 
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+
+      # Voz de las historias (edge-tts, gratuita). Si fallara, la historia sale sin voz.
+      - name: Voz (edge-tts)
+        run: pip install --quiet edge-tts || true
 
       - name: Publicar la historia (o ensayarla)
         env:

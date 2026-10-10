@@ -35,8 +35,19 @@ envíos por DM y guardados; los hashtags ya casi no reparten.
 Sustituye a `motivacion` (que sigue existiendo para forzarla a mano). La cadencia la decide
 `lib/candado.mjs tarde` (días absolutos pares), no el cron.
 
-**Historias (viernes ~18:30).** `historia_examen`: el examen oficial resuelto en
-blucop.es/examenes. Fuera de campaña va una por semana (lo recorta el candado).
+**Historias diarias en vídeo (19:30, del 2026-10-11 al 2026-12-31).** Una historia 9:16 de
+10-15 s con sonido cada día, publicada por la Graph API (`media_type=STORIES` con `video_url`;
+sin caption, enlaces ni stickers: todo el texto va dentro del vídeo). El tipo de cada fecha está
+en `historias/calendario.json` (lo genera `historias/crear-calendario.mjs` a partir de
+`historias/ritmo.mjs`): L y V `h_pregunta`, M `h_articulo` (artículo literal con voz), X `h_psico`,
+J `h_dato` (cifras del banco en vivo), S `h_frase`, D `h_cuenta_atras`, más especiales
+(`h_especial`, 12-oct, Halloween, 1-nov, 30-nov, 6-dic, Navidad, fin de año). Diseño común en
+`plantillas-historia.mjs` (aurora, partículas, tarjeta final con la oferta vigente); generador:
+`generar-historia.mjs`. Probar una fecha sin gastar contenido:
+`IG_NO_GUARDAR_ESTADO=1 node generar-historia.mjs 2026-12-06` (deja `cola/<fecha>-<tipo>/historia.mp4`).
+Ensayo de publicación (crea el contenedor, no publica): `IG_SIN_PUBLICAR=1 node publicar.mjs cola/<carpeta>`.
+La voz usa `edge-tts`; si falla, la historia sale sin voz. La historia semanal del 26-S
+(`historia_examen`, formato imagen) queda en `generar.mjs` solo para pruebas.
 
 **Captions.** Primera línea = gancho concreto y honesto (es lo único que se ve antes del
 «… más»), una línea de contexto, CTA de **comentario con letra** + CTA de **envío** («mándaselo
@@ -72,7 +83,7 @@ tarde de días alternos y, en campaña del 26-S, cuenta atrás diaria y `repaso_
   (el post queda "preparado"). Token: `~/.blucop-ig-token.json` > `META_IG_TOKEN` en `~/.zshenv`.
 - `refrescar-token.mjs` — renueva el token de 60 días (lo lanza la tarea semanal).
 - `motor.sh` — generar + publicar, con candado anti-doble-publicación (`registro.md`).
-- `historia.sh` — las historias del 26-S (sin respaldo por Zapier: el feed RSS no
+- `historia.sh` — la historia diaria en vídeo (sin respaldo por Zapier: el feed RSS no
   publica stories).
 - `estado.json` — ids ya usados (no se repite contenido) y alternancia de reels.
 - `plantillas.mjs` — todo el diseño estático (HTML → captura). Marca: navy + azul eléctrico, sans grueso.
@@ -102,7 +113,7 @@ soporta carrusel, reels y métricas). Si no hay token, cae automáticamente a la
 ```bash
 cd ~/Projects/blucop-growth/ig-engine && ./motor.sh            # post del día
 ./motor.sh tarde                                               # reel psicotécnico (si toca)
-./historia.sh                                                  # historia del 26-S (si toca)
+./historia.sh                                                  # historia diaria (si no hay ya una hoy)
 node generar.mjs test_5 2026-10-13                             # un tipo/fecha concreto
 IG_NO_GUARDAR_ESTADO=1 node generar.mjs reel 2026-10-12        # mirar un reel sin gastar contenido
 node publicar.mjs cola/2026-08-09-esquema                      # publicar una carpeta
@@ -117,7 +128,7 @@ Cada franja tiene dos oportunidades, con el mismo candado compartido en Supabase
    `blucop-ig-motor-tarde`. Solo si el ordenador está encendido.
 2. **GitHub Actions · 12:20 y 21:15** (10:20/19:15 UTC) — repo privado
    `crusherwtf/blucop-ig-engine` (flujos `publicar.yml` y `publicar-tarde.yml`).
-   Las historias van solo por aquí: `historia-semanal.yml` (fuera de campaña, solo el viernes).
+   Las historias van solo por aquí: `historia-diaria.yml` (cron diario 17:30 UTC).
    El runner instala `edge-tts` con pip para la voz de los reels (si falla, el reel sale sin voz).
    Si el Mac ya publicó, la ejecución de la nube se para sola en el candado. Si el Mac
    estaba apagado, publica ella. **Es la que garantiza que no falte ningún día.**

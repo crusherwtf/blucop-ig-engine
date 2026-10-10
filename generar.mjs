@@ -3,7 +3,8 @@
 //
 //   node generar.mjs                → tipo automático para hoy
 //   node generar.mjs pregunta       → fuerza un tipo. Calendario actual: reel, reel_trampa,
-//                                     reel_psico, test_5, datos, repaso_tema, reel_anuncio.
+//                                     reel_psico, reel_duelo, reel_dato, test_5, repaso_tema,
+//                                     reel_anuncio. Forzables: datos (carrusel antiguo de datos).
 //                                     Antiguos (fuera del calendario): pregunta, pregunta_dificil,
 //                                     sabias, psico, esquema, reto, concepto, tres_claves,
 //                                     motivacion, historia_examen, repaso_oficial…
@@ -16,7 +17,10 @@ import {
   hoyMadrid, asegurarDir, ffmpeg, asegurarMedia,
 } from './lib/util.mjs';
 import * as T from './plantillas.mjs';
-import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_TRAMPA } from './plantillas-reel.mjs';
+import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_TRAMPA,
+  reelDuelo, lineaDeTiempoDuelo, textosVozDuelo, reelDato, lineaDeTiempoDato, prepararDato } from './plantillas-reel.mjs';
+import { DUELOS } from './duelos.mjs';
+import { DATOS_OPOSICION } from './datos_oposicion.mjs';
 import { sintetizarVoz, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
 import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO, FRASES_MOTIVACION } from './copys.mjs';
 import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuentaAtras } from './campania.mjs';
@@ -33,20 +37,27 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 //   L  reel        pregunta oficial ANIMADA: cronómetro, voz, música, respuesta y por qué
 //   M  test_5      carrusel "¿Aprobarías hoy?": 5 oficiales + soluciones (8 slides)
 //   X  reel_trampa pregunta oficial con la palabra trampa (NO/EXCEPTO) marcada
-//   J  datos       carrusel de DATOS: lo que más cae / lo que menos / un tema en cifras
+//   J  reel_dato   «EL DATO»: reel con una cifra REAL del banco de exámenes oficiales (contador
+//                  gigante + ranking + "¿Lo llevas? SÍ/NO"). Sustituye (2026-10-10) al carrusel
+//                  `datos`, que sigue existiendo como tipo forzable.
 //   V  reel        pregunta oficial animada
 //   S  repaso_tema carrusel "Tema X en 6 claves" (8 slides, una clave por slide)
-//   D  reel        pregunta oficial animada (1 de cada 5 reels es un anuncio montado)
+//   D  reel_duelo  «NO LO CONFUNDAS»: dos conceptos que se mezclan, claves alternas y quiz A/B
+//                  con cronómetro (banco: duelos.mjs). Sustituye (2026-10-10) a uno de los
+//                  reels de pregunta (1 de cada 5 reels de pregunta sigue siendo un anuncio).
 //   Tarde (días alternos): reel_psico, psicotécnico contrarreloj (antes: frase de motivación,
 //   la pieza peor medida tres semanas seguidas).
-const TIPO_POR_DIA = { 1: 'reel', 2: 'test_5', 3: 'reel_trampa', 4: 'datos', 5: 'reel', 6: 'repaso_tema', 0: 'reel' };
+const TIPO_POR_DIA = { 1: 'reel', 2: 'test_5', 3: 'reel_trampa', 4: 'reel_dato', 5: 'reel', 6: 'repaso_tema', 0: 'reel_duelo' };
 
 // Los tipos antiguos (sabias, psico, esquema, concepto, tres_claves, motivacion, reto…)
 // siguen existiendo y se pueden forzar a mano (`node generar.mjs sabias`), pero ya no
 // entran en el calendario automático.
+// POOL_ESTATICO es el pool de los días `estatico` (solo CARRUSELES): `datos` sigue ahí aunque
+// el jueves ya sea el reel `reel_dato`, porque este pool no admite reels.
 const POOL_ESTATICO = ['test_5', 'datos', 'repaso_tema'];
 
-// Carruseles de datos: rotan sobre estos tres modos (estado.datos_idx).
+// Carrusel `datos` y reel `reel_dato`: rotan sobre estos tres modos (estado.datos_idx). El reel
+// añade un cuarto, `publico`, cuando datos_oposicion.mjs deja de estar vacío.
 const MODOS_DATOS = ['mas', 'tema', 'menos'];
 
 // Los vídeos base viven en el Escritorio del Mac y, como respaldo, en el bucket
@@ -540,6 +551,109 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
     portada_ms: Math.round((tl.tCrono - 0.6) * 1000),
     respuesta_correcta: letras[correcta] ?? null, con_voz: !!voz, anio_examen: p.anio_examen ?? null, bloque: p.bloque ?? null,
     caption: montarCaption(elegir(GANCHOS[tipo], rng), p.anio_examen && !esPsico ? `📅 Examen oficial ${p.anio_examen}${p.tema_numero ? ` · Tema ${p.tema_numero}` : ''}.` : '') + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'reel_duelo') {
+  // «NO LO CONFUNDAS» (domingo): dos conceptos que se mezclan. Las tarjetas entran desde los
+  // lados, el VS golpea, las claves se revelan alternando lado (cada una con su pop y su voz)
+  // y cierra un quiz A/B con cronómetro. Cada clave sale de texto real del temario (duelos.mjs).
+  let libres = DUELOS.filter(x => !(estado.usados_duelos ?? []).includes(x.id));
+  if (!libres.length) { estado.usados_duelos = []; libres = [...DUELOS]; }   // agotados: se reinicia
+  const d = elegir(libres, rng);
+  estado.usados_duelos = [...(estado.usados_duelos ?? []), d.id];
+  const swap = rng() < 0.5;   // qué concepto va a la izquierda (A): así la respuesta no se hace previsible
+  const cronometro = 5;
+
+  const tx = textosVozDuelo(d, { swap });
+  const OPC_VOZ = { rate: '+20%' };
+  const vozIntro = sintetizarVoz(tx.intro, path.join(dir, 'voz-intro.mp3'), OPC_VOZ);
+  // Si edge-tts no está disponible, el reel sale sin voz con 1,6 s por clave (lineaDeTiempoDuelo).
+  const vozClaves = vozIntro ? tx.claves.map((t, k) => sintetizarVoz(t, path.join(dir, `voz-clave-${k}.mp3`), OPC_VOZ)) : tx.claves.map(() => null);
+  const vozQuiz = vozIntro ? sintetizarVoz(tx.quiz, path.join(dir, 'voz-quiz.mp3'), OPC_VOZ) : null;
+  const vozResp = vozIntro ? sintetizarVoz(tx.respuesta, path.join(dir, 'voz-resp.mp3'), OPC_VOZ) : null;
+  const dur = f => (f ? duracionAudio(f) : 0);
+  const tl = lineaDeTiempoDuelo({ d1: dur(vozIntro), dClaves: vozClaves.map(dur), d2: dur(vozQuiz), d3: dur(vozResp), cronometro });
+
+  const html = reelDuelo(d, tl, { swap });
+  const frames = await capturarFotogramas(html, { duracion: tl.duracion, fps: 24, dir });
+
+  const pistas = [
+    { fichero: audio('whoosh.mp3'), t: Math.max(0, tl.tCards - 0.1), volumen: 0.5 },
+    { fichero: audio('boom.mp3'), t: tl.tVS, volumen: 0.6 },
+    ...tl.tClaves.map(t => ({ fichero: audio('pop.mp3'), t, volumen: 0.9 })),
+    { fichero: audio('whoosh.mp3'), t: tl.tQuiz, volumen: 0.4 },
+    ...Array.from({ length: cronometro }, (_, k) => ({ fichero: audio('tap.mp3'), t: tl.tCrono + k, volumen: k >= cronometro - 3 ? 1 : 0.45 })),
+    { fichero: audio('correct_answer.mp3'), t: tl.tRespuesta, volumen: 0.8 },
+    { fichero: audio('boom.mp3'), t: tl.tFin + 0.2, volumen: 0.45 },
+  ];
+  if (vozIntro) pistas.push({ fichero: vozIntro, t: tl.tVoz1, volumen: 1 });
+  vozClaves.forEach((v, k) => { if (v) pistas.push({ fichero: v, t: tl.tClaves[k] + 0.05, volumen: 1 }); });
+  if (vozQuiz) pistas.push({ fichero: vozQuiz, t: tl.tVoz2, volumen: 1 });
+  if (vozResp) pistas.push({ fichero: vozResp, t: tl.tVoz3, volumen: 1 });
+  const musica = estado.reel_idx % 2 === 0
+    ? { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.15 }
+    : { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.15 };
+  montarReel({ dirFrames: frames, fps: 24, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica, pistas,
+    vozRango: vozIntro ? [tl.tVoz1, tl.tVoz3 + dur(vozResp)] : null });
+
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: Math.round(tl.duracion * 10) / 10,
+    // Portada: las dos columnas con todas las claves ya reveladas (justo antes de que suban para el quiz).
+    portada_ms: Math.round(tl.tPortada * 1000),
+    respuesta_correcta: tx.letraOk, con_voz: !!vozIntro, duelo: d.id, tema: d.tema, izquierda: swap ? 'b' : 'a',
+    caption: montarCaption(elegir(GANCHOS.reel_duelo, rng), `🧠 Tema ${d.tema} · ${d.norma}`) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'reel_dato') {
+  // «EL DATO» (jueves): una cifra REAL contada del banco de exámenes oficiales (o, cuando
+  // datos_oposicion.mjs tenga entradas verificadas, un dato público de la oposición). El
+  // contador rueda de 0 a la cifra, la voz lo lee, tres cifras de apoyo y "¿Lo llevas? SÍ/NO".
+  const modos = DATOS_OPOSICION.length ? [...MODOS_DATOS, 'publico'] : MODOS_DATOS;
+  // IG_DATO_MODO=publico|mas|tema|menos fija el modo (solo para probar a mano; no mueve la rotación real).
+  const modo = (modos.includes(process.env.IG_DATO_MODO) && process.env.IG_DATO_MODO) || modos[(estado.datos_idx ?? 0) % modos.length];
+  estado.datos_idx = (estado.datos_idx ?? 0) + 1;
+  let base, publico = null;
+  if (modo === 'publico') {
+    const i = (estado.datos_publico_idx ?? 0) % DATOS_OPOSICION.length;
+    publico = DATOS_OPOSICION[i]; estado.datos_publico_idx = i + 1; base = { modo, anios: [] };
+  } else base = await traerDatos(modo);
+  const dato = prepararDato(base, publico);
+
+  const OPC_VOZ = { rate: '+14%' };
+  const voz1 = sintetizarVoz(dato.voz1, path.join(dir, 'voz-dato.mp3'), OPC_VOZ);
+  const voz2 = voz1 && dato.voz2 ? sintetizarVoz(dato.voz2, path.join(dir, 'voz-apoyo.mp3'), OPC_VOZ) : null;
+  const vozFin = voz1 ? sintetizarVoz('¿Lo llevas? Comenta sí o no.', path.join(dir, 'voz-fin.mp3'), OPC_VOZ) : null;
+  const dur = f => (f ? duracionAudio(f) : 0);
+  const tl = lineaDeTiempoDato({ d1: dur(voz1), d2: dur(voz2), dFin: dur(vozFin), nApoyo: dato.apoyo.length });
+
+  const html = reelDato(dato, tl);
+  const frames = await capturarFotogramas(html, { duracion: tl.duracion, fps: 24, dir });
+
+  const nTaps = Math.floor(tl.roll / 0.2);
+  const pistas = [
+    { fichero: audio('whoosh.mp3'), t: Math.max(0, tl.tCont - 0.15), volumen: 0.45 },
+    // Un tap suave cada ~0,2 s mientras el contador rueda, y un pop al clavar la cifra.
+    ...Array.from({ length: nTaps }, (_, k) => ({ fichero: audio('tap.mp3'), t: tl.tCont + k * 0.2, volumen: 0.35 })),
+    { fichero: audio('pop.mp3'), t: tl.tCont + tl.roll, volumen: 0.8 },
+    ...tl.tApoyo.map(t => ({ fichero: audio('pop.mp3'), t, volumen: 0.9 })),
+    { fichero: audio('riser.mp3'), t: Math.max(0, tl.tRiser), volumen: 0.6 },
+    { fichero: audio('boom.mp3'), t: tl.tFin + 0.2, volumen: 0.45 },
+  ];
+  if (voz1) pistas.push({ fichero: voz1, t: tl.tVoz, volumen: 1 });
+  if (voz2) pistas.push({ fichero: voz2, t: tl.tVoz2, volumen: 1 });
+  if (vozFin) pistas.push({ fichero: vozFin, t: tl.tVozFin, volumen: 1 });
+  const musica = estado.reel_idx % 2 === 0
+    ? { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.15 }
+    : { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.15 };
+  montarReel({ dirFrames: frames, fps: 24, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica, pistas,
+    vozRango: voz1 ? [tl.tVoz, tl.tVozFin + dur(vozFin)] : null });
+
+  // Caption con el dato en texto (el mismo que montaba el carrusel `datos`).
+  let extra;
+  if (publico) extra = `📊 ${publico.titular} (Fuente: ${publico.fuente}).`;
+  else if (modo === 'tema') extra = `📊 Tema ${base.tema} · ${base.titulo}: ${base.totalTema} preguntas en ${base.porAnio.length} exámenes oficiales (${base.posicion}º de ${base.nTemas}).`;
+  else extra = `📊 ${base.total} preguntas oficiales (${Math.min(...base.anios)}-${Math.max(...base.anios)}) contadas tema a tema. ${modo === 'mas' ? 'Los que más caen' : 'Los que menos caen'}: ${base.ranking.slice(0, 3).map(r => `Tema ${r.tema} (${r.n})`).join(' · ')}.`;
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: Math.round(tl.duracion * 10) / 10,
+    portada_ms: Math.round(tl.tPortada * 1000), con_voz: !!voz1, modo, cifra: dato.cifra, tema: base.tema ?? null,
+    ranking: base.ranking ?? null,
+    caption: montarCaption(elegir(GANCHOS.reel_dato, rng), extra) + '\n\n' + bloqueFinal });
 
 } else if (tipo === 'test_5') {
   // Carrusel de 8: portada + 5 preguntas oficiales (una por slide) + soluciones + cierre.

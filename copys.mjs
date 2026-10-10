@@ -79,6 +79,25 @@ export const GANCHOS = {
     'Si tardas más de 12 s, hay que entrenarlo 🧠',
     'Rápido: ¿cuál es? Comenta tu letra 👇',
   ],
+  // «NO LO CONFUNDAS» (domingo): dos conceptos del temario que se mezclan + quiz A o B.
+  // Ganchos ≤45 caracteres, sin cifras ni estadísticas inventadas.
+  reel_duelo: [
+    '¿Sabes la diferencia? Comenta A o B 👇',
+    'Dos conceptos que se confunden. ¿Cuál es?',
+    'No lo confundas: tienes 5 segundos ⏱️',
+    'Parecen lo mismo. No lo son 👀',
+    'La confusión clásica del temario 🧠',
+    '¿A o B? Piénsalo antes de la respuesta.',
+  ],
+  // «EL DATO» (jueves): cifras contadas del banco de exámenes oficiales.
+  reel_dato: [
+    'Contado pregunta a pregunta, no a ojo 📊',
+    '¿Estudias lo que más cae? Mira esto 👇',
+    'Hemos contado las preguntas oficiales 📊',
+    'Datos de exámenes oficiales, sin inventar.',
+    '¿Lo llevas? El dato de la semana 📊',
+    'Esta cifra cambia tu orden de repaso 📊',
+  ],
   reel_anuncio: [
     'Tu oposición entera en el móvil 📱',
     'Así estudia la nueva generación 👇',
@@ -180,6 +199,14 @@ export const CONTEXTO = {
     'En el examen no cuenta solo acertar: cuenta el tiempo. Los psicos se entrenan, no se estudian.',
     'La clave está en ver el patrón, no en calcular rápido.',
   ],
+  reel_duelo: [
+    'Parejas de conceptos del temario de Escala Básica que suelen mezclarse. Cada clave sale del temario de BluCop, con su norma al pie.',
+    'Saber la definición de cada uno no basta: el examen te pone los dos juntos y te pide distinguirlos.',
+  ],
+  reel_dato: [
+    'Hemos contado las preguntas de los exámenes oficiales de Escala Básica, tema a tema. Esto no es intuición: son datos del banco de BluCop.',
+    'No se estudia todo por igual: se prioriza lo que más cae. Las cifras salen de contar las preguntas oficiales, una a una.',
+  ],
   reel_anuncio: [
     'Temario, test, psicotécnicos y un preparador con IA en el mismo sitio.',
     'Lo que llevas bien y lo que no, medido. Sin autoengaños.',
@@ -248,6 +275,8 @@ export const PIE_ENGAGEMENT = {
   reel: '👇 Comenta tu letra ANTES de ver la respuesta. Y etiqueta a quien oposita contigo.',
   reel_trampa: '👇 ¿Has caído? Comenta tu letra. A ver quién la ve venir.',
   reel_psico: '⏱️ Comenta tu letra y los segundos que has tardado.',
+  reel_duelo: '👇 Comenta A o B antes de ver la respuesta.',
+  reel_dato: '💬 ¿Lo llevas? Comenta SÍ o NO.',
   reel_anuncio: '💬 ¿Qué parte del temario llevas peor? Te leo.',
   test_5: '💬 Comenta tu resultado: x/5. Honestidad de opositor.',
   repaso_tema: '💬 ¿Qué tema quieres que resumamos el próximo?',
@@ -272,6 +301,8 @@ export const GUARDADO = {
   reel: '📤 Mándaselo a tu compañero de academia: que la haga él también.',
   reel_trampa: '📤 Mándaselo a quien siempre lee rápido.',
   reel_psico: '📤 Rétale a tu compañero: mándaselo y que diga su tiempo.',
+  reel_duelo: '📤 Mándaselo a quien siempre confunde estos dos.',
+  reel_dato: '🔖 Guárdalo: es tu orden de repaso para la recta final.',
   reel_anuncio: '🔖 Guárdalo si vas en serio con la convocatoria.',
   test_5: '🔖 Guárdalo y repítelo en una semana: lo que falles dos veces es lo que hay que repasar.',
   repaso_tema: '🔖 Guárdalo para el repaso de la noche anterior.',

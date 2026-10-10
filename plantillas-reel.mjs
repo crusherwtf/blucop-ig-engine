@@ -27,6 +27,47 @@ function marcarTrampa(enunciado) {
     + escaparHtml(enunciado.slice(i + m[0].length));
 }
 
+// ── Piezas COMPARTIDAS por los reels animados (pregunta, duelo y dato) ─────
+// El fondo, el chip, la marca y la PANTALLA FINAL son los mismos en todos: así el cierre
+// (logo, titular, CTA, dato y oferta) es idéntico y un cambio de oferta se hace en un sitio.
+const CSS_BASE = `  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; }
+  body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", "Inter", "Noto Sans", sans-serif; color:#F2F6FF;
+    background: linear-gradient(165deg, #060B1C 0%, #0A1430 52%, #070E24 100%); position:relative; }
+  .orb { position:absolute; border-radius:50%; filter:blur(70px); will-change:transform; }
+  #orb1 { width:760px; height:760px; left:520px; top:-260px; background:radial-gradient(circle, rgba(59,130,246,.40), transparent 65%); }
+  #orb2 { width:680px; height:680px; left:-300px; top:1240px; background:radial-gradient(circle, rgba(37,99,235,.32), transparent 65%); }
+  .rejilla { position:absolute; inset:0; opacity:.30; background-image: radial-gradient(rgba(148,180,255,.14) 1.4px, transparent 1.4px); background-size: 44px 44px; }
+`;
+const CSS_CHIP = `  .anim { opacity:0; will-change:transform, opacity; }
+  .chip { display:inline-block; padding:14px 28px; border-radius:999px; font-size:26px; font-weight:800; letter-spacing:2px; white-space:nowrap;
+    background:linear-gradient(90deg,#1D4ED8,#3B82F6); box-shadow:0 8px 32px rgba(59,130,246,.45); }
+  .chip.ambar { background:linear-gradient(90deg,#B45309,#F59E0B); box-shadow:0 8px 32px rgba(245,158,11,.4); }
+  .chip.verde { background:linear-gradient(90deg,#047857,#10B981); box-shadow:0 8px 32px rgba(16,185,129,.4); }
+  .sub { font-size:28px; font-weight:700; color:#8FAEE8; }
+`;
+const CSS_MARCA_FINAL = `  .marca { position:absolute; right:72px; top:150px; display:flex; align-items:center; gap:12px; font-size:25px; font-weight:800; color:#AFC6F5; }
+  .marca img { width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(59,130,246,.6)); }
+  .final { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:34px; padding:0 80px; }
+  .final h1 { font-size:108px; font-weight:800; letter-spacing:-3px; line-height:1; }
+  .final h1 span { color:#60A5FA; }
+  .final .cta { font-size:42px; font-weight:800; line-height:1.3; }
+  .final .dato { font-size:32px; font-weight:700; color:#AFC6F5; line-height:1.4; }
+  .final .prueba { margin-top:14px; display:flex; align-items:center; gap:22px; padding:24px 36px; border-radius:24px;
+    background:linear-gradient(90deg,rgba(180,83,9,.32),rgba(245,158,11,.16)); border:2px solid rgba(245,158,11,.45); font-size:31px; font-weight:700; }
+  .final .prueba strong { color:#FBBF24; font-weight:800; }
+  .final img { width:96px; height:96px; object-fit:contain; filter:drop-shadow(0 6px 24px rgba(59,130,246,.5)); }
+`;
+const htmlMarca = () => `<div class="marca anim" id="marca"><img src="${LOGO}"><span>@blucop_app · blucop.es</span></div>`;
+// titular y cta llevan HTML ya escapado/compuesto por quien llama (son textos fijos del código).
+const htmlFinal = ({ titular, cta }) => `<div class="final anim" id="final">
+    <img src="${LOGO}">
+    <h1>${titular}</h1>
+    <div class="cta">${cta}</div>
+    <div class="dato">60.070 preguntas reales, temario y psicos<br>en <strong style="color:#7CB1FF">blucop.es</strong> · link en la bio</div>
+    <div class="prueba"><span>🎁</span><span>${ofertaActual().reel}</span></div>
+  </div>`;
+
 // ── Línea de tiempo ────────────────────────────────────────────────────────
 // vozDur: duración de la locución de la pregunta (0 si no hay voz); explDur: la de la
 // explicación. El cronómetro arranca cuando la voz termina de leer las opciones.
@@ -66,22 +107,9 @@ export function reelPregunta(p, tl, { modo = 'oficial', chip = null, serie = nul
   const C = 2 * Math.PI * 62;
 
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html,body { width:1080px; height:1920px; overflow:hidden; }
-  body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", "Inter", "Noto Sans", sans-serif; color:#F2F6FF;
-    background: linear-gradient(165deg, #060B1C 0%, #0A1430 52%, #070E24 100%); position:relative; }
-  .orb { position:absolute; border-radius:50%; filter:blur(70px); will-change:transform; }
-  #orb1 { width:760px; height:760px; left:520px; top:-260px; background:radial-gradient(circle, rgba(59,130,246,.40), transparent 65%); }
-  #orb2 { width:680px; height:680px; left:-300px; top:1240px; background:radial-gradient(circle, rgba(37,99,235,.32), transparent 65%); }
-  .rejilla { position:absolute; inset:0; opacity:.30; background-image: radial-gradient(rgba(148,180,255,.14) 1.4px, transparent 1.4px); background-size: 44px 44px; }
+${CSS_BASE}
   .col { position:absolute; left:72px; right:72px; top:215px; bottom:330px; display:flex; flex-direction:column; justify-content:center; gap:26px; }
-  .anim { opacity:0; will-change:transform, opacity; }
-  .chipfila { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
-  .chip { display:inline-block; padding:14px 28px; border-radius:999px; font-size:26px; font-weight:800; letter-spacing:2px; white-space:nowrap;
-    background:linear-gradient(90deg,#1D4ED8,#3B82F6); box-shadow:0 8px 32px rgba(59,130,246,.45); }
-  .chip.ambar { background:linear-gradient(90deg,#B45309,#F59E0B); box-shadow:0 8px 32px rgba(245,158,11,.4); }
-  .chip.verde { background:linear-gradient(90deg,#047857,#10B981); box-shadow:0 8px 32px rgba(16,185,129,.4); }
-  .sub { font-size:28px; font-weight:700; color:#8FAEE8; }
+${CSS_CHIP}  .chipfila { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
   .pregunta { font-size:${tamPregunta}px; font-weight:800; line-height:1.2; letter-spacing:-.8px; padding:32px 38px; border-radius:28px;
     background:rgba(12,22,48,.78); border:2px solid rgba(96,165,250,.28); box-shadow:0 20px 60px rgba(0,0,0,.35); }
   .trampa { background:linear-gradient(180deg,#F59E0B,#D97706); color:#1a1200; padding:0 14px; border-radius:12px; }
@@ -104,17 +132,7 @@ export function reelPregunta(p, tl, { modo = 'oficial', chip = null, serie = nul
   .expl { position:absolute; left:0; right:0; top:0; padding:28px 34px; border-radius:26px; background:rgba(30,64,175,.30); border-left:6px solid #60A5FA;
     font-size:28px; line-height:1.4; color:#DBEAFE; }
   .expl b { display:block; font-size:24px; letter-spacing:2.5px; color:#93C5FD; margin-bottom:10px; font-weight:800; }
-  .marca { position:absolute; right:72px; top:150px; display:flex; align-items:center; gap:12px; font-size:25px; font-weight:800; color:#AFC6F5; }
-  .marca img { width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(59,130,246,.6)); }
-  .final { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:34px; padding:0 80px; }
-  .final h1 { font-size:108px; font-weight:800; letter-spacing:-3px; line-height:1; }
-  .final h1 span { color:#60A5FA; }
-  .final .cta { font-size:42px; font-weight:800; line-height:1.3; }
-  .final .dato { font-size:32px; font-weight:700; color:#AFC6F5; line-height:1.4; }
-  .final .prueba { margin-top:14px; display:flex; align-items:center; gap:22px; padding:24px 36px; border-radius:24px;
-    background:linear-gradient(90deg,rgba(180,83,9,.32),rgba(245,158,11,.16)); border:2px solid rgba(245,158,11,.45); font-size:31px; font-weight:700; }
-  .final .prueba strong { color:#FBBF24; font-weight:800; }
-  .final img { width:96px; height:96px; object-fit:contain; filter:drop-shadow(0 6px 24px rgba(59,130,246,.5)); }
+${CSS_MARCA_FINAL}
   </style></head><body>
   <div class="orb" id="orb1"></div><div class="orb" id="orb2"></div><div class="rejilla"></div>
   <div class="col" id="col">
@@ -131,14 +149,8 @@ export function reelPregunta(p, tl, { modo = 'oficial', chip = null, serie = nul
       <div class="expl anim" id="expl"><b>POR QUÉ</b>${escaparHtml(explicacion)}</div>
     </div>
   </div>
-  <div class="marca anim" id="marca"><img src="${LOGO}"><span>@blucop_app · blucop.es</span></div>
-  <div class="final anim" id="final">
-    <img src="${LOGO}">
-    <h1>¿La has <span>acertado</span>?</h1>
-    <div class="cta">Comenta tu letra 👇<br>y mándaselo a quien oposita contigo</div>
-    <div class="dato">60.070 preguntas reales, temario y psicos<br>en <strong style="color:#7CB1FF">blucop.es</strong> · link en la bio</div>
-    <div class="prueba"><span>🎁</span><span>${ofertaActual().reel}</span></div>
-  </div>
+  ${htmlMarca()}
+  ${htmlFinal({ titular: '¿La has <span>acertado</span>?', cta: 'Comenta tu letra 👇<br>y mándaselo a quien oposita contigo' })}
   <script>
   const TL = ${JSON.stringify(tl)}; const C = ${C.toFixed(2)}; const CORRECTA = ${correcta}; const N = ${nOp};
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -200,4 +212,358 @@ export function textoVozExplicacion(p) {
   const correcta = p.opciones.findIndex(o => o.correcta);
   const expl = recortarFrase((p.explicacion ?? '').replace(/\*\*/g, ''), 170);
   return `La correcta es la ${LETRAS[correcta]}. ${expl}`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Reels «NO LO CONFUNDAS» (duelo, domingo) y «EL DATO» (jueves) — desde 2026-10-10
+// Misma maquinaria que el reel de pregunta: fondo con orbes, texto que entra UNA vez con
+// barrido suave (easeOut, sin rebotes ni latidos), marca arriba a la derecha, pantalla final
+// compartida, y `window.__setT(t)` determinista (un fotograma por instante).
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Utilidades de página comunes a los dos (texto plano: no lleva interpolaciones).
+const JS_UTIL = `
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const prog = (t, ini, dur) => easeOut(clamp((t - ini) / dur, 0, 1));
+  const entra = (el, t, ini, dur, dx, dy) => { const p = prog(t, ini, dur); el.style.opacity = p; el.style.transform = 'translate(' + (dx * (1 - p)) + 'px,' + (dy * (1 - p)) + 'px)'; return p; };
+  const $ = id => document.getElementById(id);
+  const orbes = t => {
+    $('orb1').style.transform = 'translate(' + (Math.sin(t * .35) * 70) + 'px,' + (Math.cos(t * .28) * 50) + 'px)';
+    $('orb2').style.transform = 'translate(' + (Math.cos(t * .30) * 60) + 'px,' + (Math.sin(t * .24) * 45) + 'px)';
+  };
+  // Ajusta el cuerpo de letra de un elemento hasta que no desborde (alto y ancho). Se llama
+  // una sola vez antes del primer fotograma: es determinista porque no depende de t.
+  const ajustar = (el, max, min) => { for (let s = max; s >= min; s -= 2) { el.style.fontSize = s + 'px';
+    if (el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1) break; } };
+  const ajustarAncho = (el, anchoMax, max, min) => { for (let s = max; s >= min; s -= 2) { el.style.fontSize = s + 'px'; if (el.getBoundingClientRect().width <= anchoMax) break; } };
+  const salidaFin = (t, tFin) => 1 - prog(t, tFin, 0.45);
+  const pantallaFinal = (t, tFin) => { const f = $('final'); const pf = prog(t, tFin + 0.25, 0.7); f.style.opacity = pf; f.style.transform = 'translateY(' + ((1 - pf) * 50) + 'px)'; };
+`;
+
+const limpiarVoz = (s) => String(s).replace(/[()]/g, ',')
+  .replace(/\s*,\s*/g, (m, i, t) => (/\d/.test(t[i - 1] ?? '') && /\d/.test(t[i + m.length] ?? '') ? ',' : ', '))
+  .replace(/,\s*$/, '').replace(/\s+/g, ' ').trim();
+// "entre X y Y": la conjunción pasa a "e" ante palabra que empieza por "i"/"hi" sin diptongo.
+const conjY = (siguiente) => (/^(h?i)(?![aeiouáéíóú])/i.test(siguiente.trim()) ? 'e' : 'y');
+
+// ── Duelo ───────────────────────────────────────────────────────────────────
+// d1: voz de entrada; dClaves[6]: voz de cada clave (orden A1,B1,A2,B2,A3,B3); d2: voz del
+// quiz; d3: voz de la respuesta. Si una voz no existe (0), se usan tiempos de respaldo.
+export function lineaDeTiempoDuelo({ d1 = 0, dClaves = [], d2 = 0, d3 = 0, cronometro = 5 } = {}) {
+  const tChip = 0.15, tCards = 0.5, tVS = 1.3, tVoz1 = 1.55;
+  const dur1 = d1 || 2.6;
+  let fin = tVoz1 + dur1;
+  const tClaves = [], durClaves = [];
+  for (let k = 0; k < 6; k++) {
+    const dur = dClaves[k] || 1.6;                     // respaldo sin voz: 1,6 s por clave
+    const t = fin + (k === 0 ? 0.3 : 0.35);            // 0,35 s de aire entre claves
+    tClaves.push(t); durClaves.push(dur); fin = t + dur;
+  }
+  const tQuiz = fin + 0.7;                             // las columnas suben, entra la tarjeta del quiz
+  const tFrase = tQuiz + 0.35;
+  const tVoz2 = tQuiz + 0.8;
+  const tCrono = tVoz2 + (d2 || 3.2) + 0.3;
+  const tRespuesta = tCrono + cronometro;
+  const tVoz3 = tRespuesta + 0.4;
+  const tFin = tVoz3 + (d3 || 1.6) + 1.5;
+  const duracion = tFin + 3.4;
+  return { tChip, tCards, tVS, tVoz1, dur1, tClaves, durClaves, tQuiz, tFrase, tVoz2, tCrono, cronometro,
+    tRespuesta, tVoz3, tFin, duracion, tPortada: tQuiz - 0.15 };
+}
+
+// Textos que lee la voz (el que llama los sintetiza; aquí solo se componen).
+export function textosVozDuelo(d, { swap = false } = {}) {
+  const izq = swap ? d.b : d.a, der = swap ? d.a : d.b;
+  const letraOk = (d.quiz.respuesta === 'a') === !swap ? 'A' : 'B';
+  const ganadora = letraOk === 'A' ? izq : der;
+  const nombreVoz = (x) => limpiarVoz(x.voz ?? x.nombre);
+  return {
+    intro: `¿Sabes la diferencia entre ${nombreVoz(izq)} ${conjY(nombreVoz(der))} ${nombreVoz(der)}? Atento.`,
+    claves: [izq.claves[0], der.claves[0], izq.claves[1], der.claves[1], izq.claves[2], der.claves[2]].map(limpiarVoz),
+    quiz: limpiarVoz(d.quiz.frase) + '. ¿A o B?',
+    respuesta: `Era la ${letraOk}: ${nombreVoz(ganadora)}.`,
+    letraOk,
+  };
+}
+
+export function reelDuelo(d, tl, { swap = false } = {}) {
+  const izq = swap ? d.b : d.a, der = swap ? d.a : d.b;
+  const letraOk = (d.quiz.respuesta === 'a') === !swap ? 'A' : 'B';
+  const nombreOk = (letraOk === 'A' ? izq : der).nombre;
+  const C = 2 * Math.PI * 62;
+  const cabecera = (x, lado, letra) => `
+      <div class="cab anim" id="cab${lado}">
+        <div class="cab-fila"><span class="ins">${letra}</span>${x.sub ? `<span class="subn">${escaparHtml(x.sub)}</span>` : ''}</div>
+        <div class="nom" id="nom${lado}">${escaparHtml(x.nombre)}</div>
+      </div>`;
+  const claves = (x, lado) => x.claves.map((c, i) =>
+    `<div class="cl anim" id="cl${lado}${i}"><div class="tx">${escaparHtml(c)}</div></div>`).join('');
+  const SHIFT = 171;
+
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+${CSS_BASE}
+${CSS_CHIP}${CSS_MARCA_FINAL}
+  .chipfila { position:absolute; left:72px; top:215px; display:flex; align-items:center; gap:22px; }
+  #cuerpo { position:absolute; inset:0; will-change:transform, opacity; }
+  #cols { position:absolute; left:60px; top:471px; width:960px; height:922px; display:flex; gap:24px; will-change:transform; }
+  .lado { width:468px; display:flex; flex-direction:column; gap:18px; }
+  .cab { height:280px; border-radius:32px; padding:18px 30px 14px 30px; display:flex; flex-direction:column; gap:8px; }
+  .cab-fila { height:50px; display:flex; align-items:center; gap:14px; }
+  .ins { width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; font-weight:800; }
+  .subn { font-size:26px; font-weight:700; letter-spacing:.5px; }
+  .nom { flex:1; display:flex; align-items:center; justify-content:center; text-align:center; font-weight:800; line-height:1.05; letter-spacing:-1px;
+    overflow:hidden; word-break:normal; overflow-wrap:normal; hyphens:none; }
+  .L .cab { background:linear-gradient(160deg, rgba(30,64,175,.62), rgba(12,22,48,.88)); border:3px solid #3B82F6; box-shadow:0 18px 50px rgba(37,99,235,.32); padding-right:82px; }
+  .R .cab { background:linear-gradient(200deg, rgba(107,33,168,.62), rgba(12,22,48,.88)); border:3px solid #A855F7; box-shadow:0 18px 50px rgba(147,51,234,.32); padding-left:82px; }
+  .L .ins { background:#3B82F6; } .R .ins { background:#A855F7; }
+  .L .subn { color:#9FC2FF; } .R .subn { color:#DDB8FF; }
+  .cl { height:196px; border-radius:28px; padding:22px 26px; display:flex; align-items:center; background:rgba(12,22,48,.82); }
+  .cl .tx { width:100%; max-height:152px; overflow:hidden; font-size:38px; font-weight:700; line-height:1.2; color:#EAF1FF; word-break:normal; overflow-wrap:normal; hyphens:none; }
+  .L .cl { border:2px solid rgba(59,130,246,.38); border-left:8px solid #3B82F6; }
+  .R .cl { border:2px solid rgba(168,85,247,.38); border-left:8px solid #A855F7; }
+  .cl.activa { background:rgba(24,42,92,.95); box-shadow:0 12px 40px rgba(0,0,0,.45); }
+  .L .cl.activa { border-color:#60A5FA; border-left-color:#60A5FA; } .R .cl.activa { border-color:#C084FC; border-left-color:#C084FC; }
+  .lado.ok .cab { border-color:#10B981; box-shadow:0 18px 56px rgba(16,185,129,.5); background:linear-gradient(160deg, rgba(4,120,87,.62), rgba(12,22,48,.88)); }
+  .lado.ok .ins { background:#059669; }
+  #vs { position:absolute; left:405px; top:70px; width:150px; height:150px; border-radius:50%; z-index:5; display:flex; align-items:center; justify-content:center;
+    font-size:62px; font-weight:900; letter-spacing:1px; color:#fff; background:radial-gradient(circle, rgba(255,255,255,.22), rgba(255,255,255,.06));
+    border:4px solid rgba(255,255,255,.95); text-shadow:0 0 24px rgba(255,255,255,.95); box-shadow:0 0 50px rgba(255,255,255,.55), 0 0 110px rgba(147,197,253,.4); }
+  #qcard { position:absolute; left:60px; top:700px; width:960px; padding:30px 38px 34px; border-radius:32px; background:rgba(12,22,48,.86);
+    border:2px solid rgba(147,197,253,.4); box-shadow:0 20px 60px rgba(0,0,0,.4); display:flex; flex-direction:column; gap:18px; }
+  #qcard .chip { align-self:flex-start; padding:12px 28px; font-size:28px; }
+  #qfrase { max-height:200px; overflow:hidden; font-size:42px; font-weight:800; line-height:1.18; letter-spacing:-.6px; word-break:normal; overflow-wrap:normal; }
+  #crono { position:absolute; left:445px; top:1090px; width:190px; height:190px; }
+  #crono svg { position:absolute; inset:0; width:190px; height:190px; transform:rotate(-90deg); }
+  #crono .num { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:80px; font-weight:800; letter-spacing:-2px; }
+  #pista { position:absolute; left:0; right:0; top:1305px; text-align:center; font-size:32px; font-weight:800; letter-spacing:3px; color:#93C5FD; }
+  #resp { position:absolute; left:0; right:0; top:1115px; display:flex; justify-content:center; }
+  #resp .pildora { display:inline-flex; align-items:center; max-width:960px; padding:26px 46px; border-radius:999px; font-weight:800; white-space:nowrap;
+    background:linear-gradient(90deg,#047857,#10B981); box-shadow:0 12px 44px rgba(16,185,129,.5); }
+  </style></head><body>
+  <div class="orb" id="orb1"></div><div class="orb" id="orb2"></div><div class="rejilla"></div>
+  <div id="cuerpo">
+    <div class="chipfila anim" id="chip"><span class="chip">NO LO CONFUNDAS · TEMA ${d.tema}</span></div>
+    <div id="cols">
+      <div class="lado L" id="ladoL">${cabecera(izq, 'L', 'A')}${claves(izq, 'L')}</div>
+      <div class="lado R" id="ladoR">${cabecera(der, 'R', 'B')}${claves(der, 'R')}</div>
+      <div id="vs" class="anim">VS</div>
+    </div>
+    <div id="qcard" class="anim"><span class="chip">¿A O B?</span><div id="qfrase">${escaparHtml(d.quiz.frase)}</div></div>
+    <div id="crono" class="anim">
+      <svg viewBox="0 0 160 160" width="190" height="190"><circle cx="80" cy="80" r="62" fill="rgba(12,22,48,.85)" stroke="rgba(96,165,250,.22)" stroke-width="10"/>
+        <circle id="arco" cx="80" cy="80" r="62" fill="none" stroke="#60A5FA" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="0"/></svg>
+      <div class="num" id="num">${tl.cronometro}</div>
+    </div>
+    <div id="pista" class="anim">COMENTA A O B 👇</div>
+    <div id="resp" class="anim"><div class="pildora"><span id="resptxt">✓ Era la ${letraOk}: ${escaparHtml(nombreOk)}</span></div></div>
+  </div>
+  ${htmlMarca()}
+  ${htmlFinal({ titular: '¿Lo tenías <span>claro</span>?', cta: 'Comenta A o B 👇<br>y mándaselo a quien oposita contigo' })}
+  <script>
+  ${JS_UTIL}
+  const TL = ${JSON.stringify(tl)}; const C = ${C.toFixed(2)}; const SHIFT = ${SHIFT}; const OK = ${JSON.stringify(letraOk === 'A' ? 'L' : 'R')};
+  const ORDEN = ['L','R','L','R','L','R'];
+  let listo = false;
+  function preparar() {
+    ['L','R'].forEach(l => { ajustar($('nom' + l), 68, 40); for (let i = 0; i < 3; i++) ajustar(document.querySelector('#cl' + l + i + ' .tx'), 38, 28); });
+    ajustar($('qfrase'), 42, 30);
+    ajustarAncho($('resptxt'), 860, 52, 30);
+    listo = true;
+  }
+  window.__setT = function (t) {
+    if (!listo) preparar();
+    orbes(t);
+    const salida = salidaFin(t, TL.tFin);
+    const cuerpo = $('cuerpo'); cuerpo.style.opacity = salida; cuerpo.style.transform = 'translateY(' + (-(1 - salida) * 40) + 'px)';
+    entra($('chip'), t, TL.tChip, 0.55, -70, 0);
+    entra($('cabL'), t, TL.tCards, 0.55, -150, 0);
+    entra($('cabR'), t, TL.tCards, 0.55, 150, 0);
+    // VS: aparece con escala 1,25 → 1 (con el golpe de boom.mp3), sin rebote.
+    const pv = prog(t, TL.tVS, 0.35); const vs = $('vs'); vs.style.opacity = pv; vs.style.transform = 'scale(' + (1.25 - 0.25 * pv) + ')';
+    for (let k = 0; k < 6; k++) {
+      const lado = ORDEN[k], i = k >> 1, el = $('cl' + lado + i);
+      const pcl = entra(el, t, TL.tClaves[k], 0.45, lado === 'L' ? -60 : 60, 0);
+      // Al llegar el quiz las claves se desvanecen (dejan sitio a la pregunta); los nombres se quedan arriba.
+      el.style.opacity = String(pcl * (1 - prog(t, TL.tQuiz, 0.4)));
+      // La clave que suena se resalta (cambio de estado, no latido); al acabar vuelve a su sitio.
+      el.classList.toggle('activa', t >= TL.tClaves[k] && t < TL.tClaves[k] + TL.durClaves[k]);
+    }
+    // Las columnas suben y entra el quiz.
+    const ps = prog(t, TL.tQuiz, 0.6); $('cols').style.transform = 'translateY(' + (-SHIFT * ps) + 'px)';
+    entra($('qcard'), t, TL.tFrase + 0.1, 0.55, 0, 50);
+    // Cronómetro (mismo anillo que el reel de pregunta); se desvanece al revelar.
+    const visC = prog(t, TL.tCrono - 0.4, 0.4) * (1 - prog(t, TL.tRespuesta, 0.3));
+    const crono = $('crono'); crono.style.opacity = visC; crono.style.transform = 'translateY(' + ((1 - prog(t, TL.tCrono - 0.4, 0.4)) * 30) + 'px)';
+    const rest = clamp(TL.cronometro - (t - TL.tCrono), 0, TL.cronometro);
+    $('arco').setAttribute('stroke-dashoffset', (C * (1 - rest / TL.cronometro)).toFixed(2));
+    const urgente = rest <= 3 && t >= TL.tCrono;
+    $('arco').setAttribute('stroke', urgente ? '#F59E0B' : '#60A5FA');
+    $('num').textContent = Math.ceil(rest); $('num').style.color = urgente ? '#FDE68A' : '#F2F6FF';
+    $('pista').style.opacity = prog(t, TL.tCrono - 0.4, 0.4) * (1 - prog(t, TL.tRespuesta, 0.3));
+    // Respuesta: se ilumina el lado correcto, el otro se atenúa.
+    const rev = t >= TL.tRespuesta;
+    ['L','R'].forEach(l => {
+      const lado = $('lado' + l); lado.classList.toggle('ok', rev && l === OK);
+      lado.style.opacity = (rev && l !== OK) ? String(1 - 0.7 * prog(t, TL.tRespuesta, 0.4)) : '1';
+      document.querySelector('#lado' + l + ' .ins').textContent = (rev && l === OK) ? '✓' : (l === 'L' ? 'A' : 'B');
+    });
+    entra($('resp'), t, TL.tRespuesta + 0.2, 0.5, 0, 30);
+    $('marca').style.opacity = prog(t, 0.2, 0.6) * salida;
+    pantallaFinal(t, TL.tFin);
+  };
+  window.__setT(0);
+  </script></body></html>`;
+}
+
+// ── Dato ────────────────────────────────────────────────────────────────────
+const fmtNum = (n) => (Math.abs(n) >= 1000 ? String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : String(n));
+const plural = (n, uno, varios) => (n === 1 ? uno : varios);
+const coma = (x, dec = 1) => x.toFixed(dec).replace('.', ',').replace(/,0$/, '');
+const cortar = (s, n) => { const t = String(s ?? '').trim(); return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; };
+
+// Convierte lo que devuelve traerDatos(modo) (o un dato `publico` de datos_oposicion.mjs) en
+// lo que pinta y lee el reel. Todas las cifras salen del banco: nada se inventa aquí.
+export function prepararDato(d, publico = null) {
+  const anios = d.anios ?? [];
+  const nEx = anios.length;
+  const rango = anios.length ? `${Math.min(...anios)}-${Math.max(...anios)}` : '';
+  const chip = publico ? 'EL DATO · OPOSICIÓN POLICÍA NACIONAL' : `EL DATO · EXÁMENES OFICIALES ${rango}`;
+  const fuente = publico ? `Fuente: ${publico.fuente}` : 'Fuente: exámenes oficiales de Escala Básica · blucop.es/examenes';
+  if (publico) {
+    const apoyo = (publico.apoyo ?? []).map(([big, cap]) => ({ big: String(big), cap: String(cap) }));
+    // La voz lee los apoyos que son cifras limpias («2.163 turno libre, 541 militares…»); fórmulas como «A − E/2» no.
+    const leibles = apoyo.filter(a => /^[\d.,]+$/.test(a.big));
+    return { chip, fuente, cifra: publico.cifra, etiqueta: publico.unidad, sub: publico.sub ?? '', apoyo,
+      voz1: limpiarVoz(`${publico.titular} ${publico.sub ?? ''}`),
+      voz2: leibles.length >= 2 ? limpiarVoz(leibles.map(a => `${a.big} ${a.cap}`).join(', ')) + '.' : '' };
+  }
+  const preg = (n) => `${fmtNum(n)} ${plural(n, 'pregunta', 'preguntas')}`;
+  if (d.modo === 'tema') {
+    const N = Math.round(d.total / d.totalTema);
+    const media = d.totalTema / Math.max(1, d.porAnio.length);
+    return {
+      chip, fuente, cifra: d.totalTema,
+      etiqueta: `${plural(d.totalTema, 'pregunta', 'preguntas')} del Tema ${d.tema} en ${nEx} exámenes oficiales`,
+      sub: d.titulo,
+      apoyo: [
+        { big: `${d.posicion}º`, cap: `de ${d.nTemas} temas por número de preguntas` },
+        { big: fmtNum(d.totalBanco), cap: 'preguntas de este tema en el banco' },
+        { big: coma(media), cap: 'preguntas por examen de media' },
+      ],
+      voz1: limpiarVoz(`${preg(d.totalTema)} del Tema ${d.tema}, ${d.titulo}, en ${nEx} exámenes oficiales.${N >= 2 ? ` Uno de cada ${N} del examen sale de este tema.` : ''}`),
+      voz2: limpiarVoz(`Es el ${d.posicion}º de ${d.nTemas} temas por preguntas, con ${coma(media)} por examen de media.`),
+    };
+  }
+  const [r0, ...resto] = d.ranking;
+  const sig = resto.slice(0, 3);
+  const N = Math.round(d.total / r0.n);
+  const mas = d.modo === 'mas';
+  const apoyo = sig.map(r => ({ big: fmtNum(r.n), cap: `Tema ${r.tema} · ${cortar(r.titulo, 24)}` }));
+  const lista = sig.map(r => `el ${r.tema} con ${r.n}`);
+  const listaTxt = lista.length > 1 ? `${lista.slice(0, -1).join(', ')} y ${lista.at(-1)}` : (lista[0] ?? '');
+  return {
+    chip, fuente, cifra: r0.n,
+    etiqueta: `${plural(r0.n, 'pregunta', 'preguntas')} del Tema ${r0.tema}: el que ${mas ? 'MÁS' : 'MENOS'} cae`,
+    sub: `${r0.titulo} · en ${nEx} exámenes oficiales`,
+    apoyo,
+    voz1: limpiarVoz(`El tema que ${mas ? 'más' : 'menos'} cae es el ${r0.tema}, ${r0.titulo}: ${preg(r0.n)} en ${nEx} exámenes oficiales.${mas && N >= 2 ? ` Uno de cada ${N} del examen sale de este tema.` : ''}`),
+    voz2: limpiarVoz(`${mas ? 'Después,' : 'Le siguen'} ${listaTxt}.${mas ? '' : ' Cae poco, pero cae.'}`),
+  };
+}
+
+export function lineaDeTiempoDato({ d1 = 0, d2 = 0, dFin = 0, nApoyo = 3 } = {}) {
+  const tChip = 0.15, tCont = 0.9, roll = 1.6;
+  const tEtq = tCont + 0.35;
+  const tVoz = tCont + roll + 0.7;
+  const end1 = tVoz + (d1 || 6);
+  let tApoyo = [], tVoz2 = null, end2 = end1;
+  if (nApoyo > 0) {
+    const t0 = end1 + 0.45;
+    tApoyo = Array.from({ length: nApoyo }, (_, i) => t0 + i * 0.3);
+    tVoz2 = t0 + 0.55;
+    end2 = tVoz2 + (d2 || 3.5);
+  }
+  const tPregunta = end2 + 0.9;
+  const tRiser = tPregunta - 1.7;
+  const tVozFin = tPregunta + 0.35;
+  const tFin = tVozFin + (dFin || 1.8) + 1.5;
+  const duracion = tFin + 3.4;
+  return { tChip, tCont, roll, tEtq, tVoz, tApoyo, tVoz2, tPregunta, tRiser, tVozFin, tFin, duracion, tPortada: tPregunta + 0.6 };
+}
+
+export function reelDato(dato, tl) {
+  const apoyo = dato.apoyo.map((a, i) => `
+      <div class="ap anim" id="ap${i}"><div class="big">${escaparHtml(a.big)}</div><div class="cap">${escaparHtml(a.cap)}</div></div>`).join('');
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+${CSS_BASE}
+${CSS_CHIP}${CSS_MARCA_FINAL}
+  .chipfila { position:absolute; left:72px; top:215px; display:flex; align-items:center; gap:22px; }
+  #cuerpo { position:absolute; inset:0; will-change:transform, opacity; }
+  #bloque { position:absolute; left:60px; right:60px; top:290px; bottom:340px; display:flex; flex-direction:column; justify-content:center; gap:0; }
+  #cifra { height:350px; display:flex; align-items:center; justify-content:center; white-space:nowrap;
+    font-size:400px; font-weight:900; letter-spacing:-10px; line-height:1; font-variant-numeric:tabular-nums; font-feature-settings:"tnum";
+    color:#F2F6FF; text-shadow:0 0 70px rgba(59,130,246,.55), 0 10px 40px rgba(0,0,0,.4); }
+  #etq { margin:8px 20px 0; text-align:center; font-size:56px; font-weight:800; line-height:1.15; letter-spacing:-.8px; max-height:134px; overflow:hidden; }
+  #sub { margin:12px 20px 0; text-align:center; font-size:36px; font-weight:700; color:#8FAEE8; max-height:92px; overflow:hidden; line-height:1.2; }
+  #apoyo { margin-top:40px; height:250px; display:flex; gap:20px; }
+  .ap { flex:1; border-radius:28px; padding:20px 20px; background:rgba(12,22,48,.84); border:2px solid rgba(96,165,250,.38); border-top:7px solid #3B82F6;
+    display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:10px; }
+  .ap .big { font-size:72px; font-weight:800; letter-spacing:-2px; line-height:1; font-variant-numeric:tabular-nums; }
+  .ap .cap { font-size:28px; font-weight:700; line-height:1.2; color:#BCD3FF; max-height:104px; overflow:hidden; width:100%; }
+  #preg { margin-top:32px; padding:28px 40px 32px; border-radius:34px; text-align:center;
+    background:linear-gradient(160deg, rgba(30,64,175,.55), rgba(12,22,48,.9)); border:3px solid rgba(96,165,250,.7); box-shadow:0 20px 60px rgba(37,99,235,.35); }
+  #preg .q { font-size:92px; font-weight:900; letter-spacing:-2.5px; line-height:1.05; }
+  #preg .q span { color:#60A5FA; }
+  #preg .c { margin-top:16px; display:inline-block; padding:14px 36px; border-radius:999px; font-size:38px; font-weight:800; letter-spacing:1px;
+    background:linear-gradient(90deg,#1D4ED8,#3B82F6); box-shadow:0 8px 32px rgba(59,130,246,.45); }
+  #fuente { margin-top:26px; text-align:center; font-size:26px; font-weight:700; color:#7F9BCB; }
+  </style></head><body>
+  <div class="orb" id="orb1"></div><div class="orb" id="orb2"></div><div class="rejilla"></div>
+  <div id="cuerpo">
+    <div class="chipfila anim" id="chip"><span class="chip">${escaparHtml(dato.chip)}</span></div>
+    <div id="bloque">
+      <div id="cifra" class="anim"><span id="cn">0</span></div>
+      <div id="etq" class="anim">${escaparHtml(dato.etiqueta)}</div>
+      <div id="sub" class="anim">${escaparHtml(dato.sub)}</div>
+      <div id="apoyo">${apoyo}</div>
+      <div id="preg" class="anim"><div class="q">¿Lo <span>llevas</span>?</div><div class="c">Comenta SÍ o NO 👇</div></div>
+      <div id="fuente" class="anim">${escaparHtml(dato.fuente)}</div>
+    </div>
+  </div>
+  ${htmlMarca()}
+  ${htmlFinal({ titular: '¿Lo <span>llevas</span>?', cta: 'Comenta SÍ o NO 👇<br>y guárdalo para tu repaso' })}
+  <script>
+  ${JS_UTIL}
+  const TL = ${JSON.stringify(tl)}; const CIFRA = ${JSON.stringify(dato.cifra)};
+  const miles = n => (Math.abs(n) >= 1000 ? String(Math.round(n)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '.') : String(Math.round(n)));
+  let listo = false;
+  function preparar() {
+    // Cifra gigante: 400 px; solo se estrecha si no cabe (cifras de 5-6 caracteres de datos públicos).
+    $('cn').textContent = miles(CIFRA);
+    ajustarAncho($('cn'), 940, 400, 200);
+    ajustar($('etq'), 56, 38); ajustar($('sub'), 36, 26);
+    document.querySelectorAll('.ap .cap').forEach(c => ajustar(c, 28, 20));
+    listo = true;
+  }
+  window.__setT = function (t) {
+    if (!listo) preparar();
+    orbes(t);
+    const salida = salidaFin(t, TL.tFin);
+    const cuerpo = $('cuerpo'); cuerpo.style.opacity = salida; cuerpo.style.transform = 'translateY(' + (-(1 - salida) * 40) + 'px)';
+    entra($('chip'), t, TL.tChip, 0.55, -70, 0);
+    // Contador: rueda de 0 a la cifra en 'roll' segundos con easeOut (sin rebote).
+    const pc = prog(t, TL.tCont, TL.roll);
+    const cif = $('cifra'); $('cn').textContent = miles(CIFRA * pc);
+    cif.style.opacity = clamp((t - TL.tCont + 0.25) / 0.3, 0, 1); cif.style.transform = 'translateY(' + ((1 - clamp((t - TL.tCont + 0.25) / 0.5, 0, 1)) * 40) + 'px)';
+    entra($('etq'), t, TL.tEtq, 0.6, -70, 0);
+    entra($('sub'), t, TL.tEtq + 0.25, 0.6, -70, 0);
+    for (let i = 0; i < ${dato.apoyo.length}; i++) entra($('ap' + i), t, TL.tApoyo[i], 0.5, 0, 40);
+    entra($('preg'), t, TL.tPregunta, 0.6, 0, 60);
+    entra($('fuente'), t, TL.tChip + 0.4, 0.6, 0, 0);
+    $('marca').style.opacity = prog(t, 0.2, 0.6) * salida;
+    pantallaFinal(t, TL.tFin);
+  };
+  window.__setT(0);
+  </script></body></html>`;
 }

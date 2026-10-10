@@ -126,6 +126,12 @@ if (meta.formato === 'carrusel') {
   const url = await subir(meta.slides[0], clave);
   creacion = await graph(`${igUser}/media`, { media_type: 'STORIES', image_url: url });
   await esperarContenedor(creacion.id, { minutos: 2, etiqueta: 'historia' });
+} else if (meta.formato === 'historia_video') {
+  // Story en VÍDEO (1080x1920, 10-15 s, con sonido). Igual que la imagen: sin caption, sin
+  // enlaces ni stickers; el texto va dentro del vídeo. Los vídeos tardan más en procesarse.
+  const url = await subir(meta.video, clave);
+  creacion = await graph(`${igUser}/media`, { media_type: 'STORIES', video_url: url });
+  await esperarContenedor(creacion.id, { minutos: 8, etiqueta: 'historia' });
 } else if (meta.formato === 'reel') {
   const url = await subir(meta.video, clave);
   // share_to_feed: el reel también aparece en la cuadrícula del perfil. thumb_offset: la
