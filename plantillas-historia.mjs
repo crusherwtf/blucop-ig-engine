@@ -15,7 +15,6 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { RAIZ, escaparHtml } from './lib/util.mjs';
 import { recortarFrase } from './plantillas.mjs';
-import { ofertaActual } from './copys.mjs';
 import { sintetizarVoz, duracionAudio, audio } from './lib/reel.mjs';
 
 const LOGO = 'data:image/png;base64,' + readFileSync(path.join(RAIZ, 'marca', 'logo.png')).toString('base64');
@@ -76,7 +75,6 @@ export function shellHistoria({ duracion, fecha, cuerpo, css = '', script, extra
     x: Math.round(rnd() * 1080), y0: Math.round(rnd() * 2040), v: 16 + rnd() * 46,
     s: 3 + Math.round(rnd() * 3), c: pal.particulas[Math.floor(rnd() * pal.particulas.length)], ph: rnd() * 6.28,
   }));
-  const oferta = ofertaActual(Date.parse(fecha + 'T12:00:00Z'));
   const FIN = duracion - DUR_FINAL;
   const grano = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(#n)'/></svg>`);
@@ -113,9 +111,9 @@ export function shellHistoria({ duracion, fecha, cuerpo, css = '', script, extra
   #final h1 { font-size:132px; font-weight:800; letter-spacing:-5px; line-height:1; }
   #final h1 span { color:var(--pri); }
   #final .url { font-size:54px; font-weight:800; letter-spacing:-.6px; }
-  #final .oferta { margin-top:22px; padding:30px 44px; border-radius:28px; font-size:40px; font-weight:700; line-height:1.3;
-    background:linear-gradient(90deg,rgba(180,83,9,.40),rgba(245,158,11,.20)); border:2px solid rgba(245,158,11,.55); box-shadow:0 12px 44px rgba(245,158,11,.22); }
-  #final .oferta strong { color:var(--acc2); font-weight:800; }
+  #final .oferta { margin-top:22px; padding:26px 44px; border-radius:999px; font-size:38px; font-weight:700; line-height:1.3;
+    background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.18); }
+  #final .oferta strong { color:var(--pri2); font-weight:800; }
   ${css}
   </style></head><body>
   <div id="fondo">
@@ -132,7 +130,7 @@ export function shellHistoria({ duracion, fecha, cuerpo, css = '', script, extra
     <img class="logo rv c" id="fl" src="${LOGO}">
     <h1 class="rv c" id="fh">Blu<span>Cop</span></h1>
     <div class="url rv c" id="fu">blucop.es · link en la bio</div>
-    <div class="oferta rv c" id="fo">${oferta.reel}</div>
+    <div class="oferta rv c" id="fo">Test, temario y psicos · <strong>Policía Nacional</strong></div>
   </div>
   <script>
   const D = ${duracion}; const FIN = ${FIN.toFixed(3)}; const INT = ${intensidad};
@@ -576,35 +574,49 @@ export async function construirArticulo(candidatos, ctx) {
 }
 
 // ═══ h_frase ══════════════════════════════════════════════════════════════
+// Rediseño del 10-oct (el usuario vio la primera versión «muy cutre»: comillas gigantes que
+// tapaban el chip y texto que aparecía lento). Ahora: tipografía cinética palabra a palabra
+// (cada palabra entra de golpe, 0,11 s entre ellas, con un tic), la última frase en
+// gradiente, una línea de acento que se dibuja al acabar y un golpe de música. Nada de
+// chips ni adornos: solo la frase, grande, ocupando la pantalla.
 export function construirFrase(frase, ctx) {
   const { fecha, dia } = ctx;
-  const duracion = 10;
+  const duracion = 9;
   const FIN = duracion - DUR_FINAL;
   const partes = frase.split(/(?<=[.?!])\s+/).filter(Boolean);
+  const palabras = [];                   // { txt, seg } · seg = pertenece a la última frase
+  partes.forEach((p, i) => p.split(/\s+/).forEach(w => palabras.push({ txt: w, seg: partes.length > 1 && i === partes.length - 1 })));
   const largo = frase.length;
-  const tam = largo <= 55 ? 96 : largo <= 85 ? 90 : 84;
-  const tIni = 2.0;                      // el riser (2,1 s) sube hasta aquí
-  const tP = partes.map((_, i) => tIni + i * 1.6);
+  const tam = largo <= 45 ? 118 : largo <= 70 ? 104 : largo <= 95 ? 92 : 82;
+  const tIni = 0.35, paso = 0.11;
+  const tPal = palabras.map((_, i) => tIni + i * paso);
+  const tFinPal = tPal.at(-1) + 0.3;     // última palabra ya en pantalla
   const cuerpo = `
-    <div class="fila rv c" id="chip" style="justify-content:center"><span class="chip">PARA HOY</span></div>
-    <div class="marca-q rv c" id="q">“</div>
-    <div class="frase">${partes.map((p, i) => `<div class="pf rv c ${i > 0 ? 'seg' : ''}" id="pf${i}">${escaparHtml(p)}</div>`).join('')}</div>`;
+    <div class="frase" id="frase">${(() => { let k = 0; return partes.map((p, i) => `<div class="pf ${partes.length > 1 && i === partes.length - 1 ? 'seg' : ''}">${
+        p.split(/\s+/).map(w => `<span class="w" id="w${k++}">${escaparHtml(w)}</span>`).join(' ')}</div>`).join(''); })()}</div>
+    <div class="raya" id="raya"></div>`;
   const css = `
-  #zona { align-items:center; text-align:center; }
-  .marca-q { font-size:320px; line-height:.5; height:120px; font-weight:800; color:var(--pri); opacity:.5; }
-  .frase { display:flex; flex-direction:column; gap:44px; }
-  .pf { font-size:${tam}px; font-weight:800; line-height:1.14; letter-spacing:-.045em; color:#fff; text-shadow:0 6px 50px rgba(0,0,0,.45); }
-  .pf.seg { background:linear-gradient(180deg,#FFFFFF,#9CC4FF 60%,#67E8F9); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 40px rgba(56,189,248,.3)); }`;
+  #zona { align-items:center; text-align:center; gap:48px; }
+  .frase { display:flex; flex-direction:column; gap:30px; }
+  .pf { font-size:${tam}px; font-weight:800; line-height:1.08; letter-spacing:-.045em; color:#fff; text-shadow:0 8px 60px rgba(0,0,0,.5); }
+  .pf.seg .w { background:linear-gradient(180deg,#FFFFFF,#9CC4FF 60%,#67E8F9); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 40px rgba(56,189,248,.35)); }
+  .w { display:inline-block; opacity:0; will-change:transform, opacity; }
+  .raya { width:0; height:8px; border-radius:4px; background:linear-gradient(90deg,var(--pri),#67E8F9); box-shadow:0 0 34px var(--chipSombra); }`;
   const script = `
-  const T_P = ${JSON.stringify(tP)};
+  const T_W = ${JSON.stringify(tPal)}; const T_RAYA = ${tFinPal.toFixed(3)};
   function cuerpo(t) {
-    reveal($('chip'), t, 0.3, 0.6); reveal($('q'), t, 1.2, 0.8);
-    for (let i = 0; i < T_P.length; i++) reveal($('pf' + i), t, T_P[i], 0.8);
+    for (let i = 0; i < T_W.length; i++) {
+      const el = $('w' + i); const p = prog(t, T_W[i], 0.16);
+      el.style.opacity = p; el.style.transform = 'translateY(' + ((1 - p) * 26).toFixed(1) + 'px) scale(' + (1.28 - 0.28 * p).toFixed(3) + ')';
+    }
+    $('raya').style.width = (prog(t, T_RAYA, 0.5) * 420).toFixed(1) + 'px';
   }`;
-  const html = shellHistoria({ duracion, fecha, cuerpo, css, script, seed: 'frase', intensidad: 1.45, nParticulas: 44 });
+  const html = shellHistoria({ duracion, fecha, cuerpo, css, script, seed: 'frase', intensidad: 1.6, nParticulas: 48 });
+  // Un tic suave por palabra (cada dos, para no saturar), golpe en la última y riser corto al final.
   const pistas = [
-    { fichero: audio('riser.mp3'), t: 0.1, volumen: 0.6 },
-    { fichero: audio('boom.mp3'), t: tIni - 0.05, volumen: 0.35 },
+    ...tPal.filter((_, i) => i % 2 === 0).map(t => ({ fichero: audio('tap.mp3'), t, volumen: 0.28 })),
+    { fichero: audio('boom.mp3'), t: tPal.at(-1), volumen: 0.5 },
+    { fichero: audio('whoosh.mp3'), t: tFinPal, volumen: 0.3 },
     pistaFinal(FIN),
   ];
   return { html, duracion, pistas, musica: musicaDelDia(dia), vozRango: null, resumen: `Frase: ${frase}`, con_voz: false };
