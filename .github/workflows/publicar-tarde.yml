@@ -8,8 +8,6 @@ name: Reel de tarde (duelo / número, diario)
 # Mac ya publicó, el candado compartido para esta ejecución; si estaba apagado, publica la
 # nube. Qué reel toca NO va en el cron: lo decide `generar.mjs` (pseudo-tipo `tarde`, por
 # paridad del día absoluto), así Mac y nube nunca discrepan.
-on: lo decide `lib/candado.mjs tarde` (días
-# absolutos pares), así Mac y nube nunca discrepan sobre si hoy toca.
 on:
   schedule:
     - cron: '15 19 * * *'
