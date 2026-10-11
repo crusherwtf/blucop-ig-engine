@@ -329,7 +329,7 @@ export const GUARDADO = {
 };
 
 export const CTAS = [
-  '📲 60.070 preguntas, temario completo y Cerberus (tu preparador IA) en BluCop → link en bio',
+  '📲 60.070 preguntas, temario completo y simulacros con nota real en BluCop → link en bio',
   '📲 Entrena esto a diario en BluCop: temario, test y psicos con IA → link en bio',
   '📲 En BluCop tienes el temario completo + 10.586 psicotécnicos → link en bio',
 ];

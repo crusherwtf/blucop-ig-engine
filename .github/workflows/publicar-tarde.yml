@@ -21,6 +21,14 @@ on:
         description: 'Tipo de post a forzar (vacío = el que toca hoy según la paridad del día)'
         type: string
         default: ''
+      pregunta_id:
+        description: 'Rehacer: id de la pregunta a usar (solo reel_numero)'
+        type: string
+        default: ''
+      vf:
+        description: 'Rehacer: forzar v (verdadero) o f (falso) en reel_numero'
+        type: string
+        default: ''
 
 concurrency:
   group: instagram-blucop
@@ -62,6 +70,8 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           IG_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.ensayo) && '1' || '' }}
           TIPO: ${{ github.event_name == 'workflow_dispatch' && inputs.tipo || '' }}
+          IG_PREGUNTA_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.pregunta_id || '' }}
+          IG_VF: ${{ github.event_name == 'workflow_dispatch' && inputs.vf || '' }}
         run: |
           chmod +x motor.sh
           ./motor.sh tarde $TIPO

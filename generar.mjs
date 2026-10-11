@@ -180,7 +180,10 @@ function derivarHeroe(texto) {
 }
 
 async function traerPreguntaNumero() {
-  const usadas = estado.usadas_preguntas.length ? `and p.id not in (${estado.usadas_preguntas.map(id => `'${id}'`).join(',')})` : '';
+  // IG_PREGUNTA_ID=<uuid> fuerza una pregunta concreta (para REHACER un reel ya publicado).
+  const fija = /^[0-9a-f-]{36}$/i.test(process.env.IG_PREGUNTA_ID ?? '') ? process.env.IG_PREGUNTA_ID : null;
+  const usadas = fija ? `and p.id = '${fija}'`
+    : estado.usadas_preguntas.length ? `and p.id not in (${estado.usadas_preguntas.map(id => `'${id}'`).join(',')})` : '';
   const consulta = (soloOficial) => sql(`
     select p.id, p.enunciado, p.explicacion, p.es_examen_oficial, p.anio_examen, p.tema_numero,
            json_agg(json_build_object('texto', r.texto, 'correcta', r.es_correcta) order by r.letra) as opciones
