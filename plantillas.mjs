@@ -223,6 +223,7 @@ export function slideReto(plazas) {
 // El guardado es la señal que más pesa en Instagram: esta slide lo pide de forma
 // explícita y da la razón para hacerlo. Va la última para que se llegue al final.
 const CIERRES = {
+  novedad: { titulo: 'Cambia la doctrina, cambia BluCop', razon: 'Preguntas, resúmenes y esquemas del tema 20 actualizados hoy con esta sentencia. Estudia con lo que vale ahora, no con apuntes de hace tres años.' },
   instruccion: { titulo: 'La normativa cambia. Tú, al día', razon: 'El nuevo apartado Instrucciones de BluCop te da cada instrucción de la Secretaría de Estado de Seguridad explicada, resumida y subrayable.' },
   pregunta:  { titulo: 'Falla aquí, no en el examen', razon: 'Cada pregunta que fallas hoy es un punto que ganas en junio.' },
   psico:     { titulo: 'Los psicos se entrenan', razon: 'No se aprueban por listo: se aprueban por horas de serie hecha.' },
@@ -915,4 +916,121 @@ export function slideTemaEnCifras({ tema, titulo, total, porAnio, posicion, nTem
     <div style="display:flex; gap:18px; align-items:flex-end; margin-top:22px; height:360px;">${barras}</div>
     <div style="margin-top:30px; font-size:25px; color:#8FAEE8; font-weight:600;">Y en BluCop tienes ${totalBanco} preguntas de este tema para entrenarlo a fondo.</div>
     ${pie('🔖 Guárdalo si este tema te cuesta', 'Las 3 claves')}`);
+}
+
+// ── Canal de X @blucop_News (especial, carrusel de 3) ──────────────────────
+// Anuncia el canal de Jurisprudencia Policial en X. Lo genera generar-xnews.mjs.
+
+export function slideXPortada() {
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia">NUEVO CANAL EN X</div>
+      <div class="titulo" style="font-size:78px;"><span class="azul">Jurisprudencia policial</span>, cada día en X</div>
+      <div style="margin-top:34px; font-size:38px; line-height:1.45; color:#C7D8F8; font-weight:600;">Noticias, sentencias del Supremo y del Constitucional y preguntas de calle, pensadas para la gente de las FCS.</div>
+      <div style="align-self:flex-start; margin-top:48px; padding:18px 32px; border-radius:18px;
+        background:rgba(30,58,138,.35); border:2px solid rgba(96,165,250,.35); font-size:38px; font-weight:800; color:#fff;">
+        𝕏 &nbsp;@blucop_News</div>
+    </div>
+    ${pie('@blucop_app · <strong>Jurisprudencia policial</strong>', 'Qué publica')}`);
+}
+
+export function slideXFranjas() {
+  const filas = [
+    ['09:00', 'La noticia', 'que afecta a tu trabajo, explicada sin rodeos.'],
+    ['14:00', 'La sentencia', 'del Supremo o del Constitucional que tienes que conocer, en claro.'],
+    ['20:30', 'La pregunta de calle', 'para ponerte a prueba antes de cenar.'],
+  ].map(([hora, fuerte, resto]) => `
+    <div style="display:flex; gap:28px; padding:32px 36px; border-radius:24px; align-items:center;
+      background:rgba(30,58,138,.32); border:2px solid rgba(96,165,250,.28);">
+      <span style="flex:none; min-width:150px; padding:14px 0; text-align:center; border-radius:16px;
+        background:linear-gradient(135deg,#1D4ED8,#3B82F6); font-size:38px; font-weight:800;">${hora}</span>
+      <span style="font-size:34px; line-height:1.4; font-weight:600;"><strong style="color:#fff; font-weight:800;">${fuerte}</strong> ${resto}</span></div>`).join('');
+  return shell(`${cabecera()}
+    <div class="insignia">TRES CITAS AL DÍA</div>
+    <div style="display:flex; flex-direction:column; gap:26px; margin-top:48px; flex:1; justify-content:center;">${filas}</div>
+    ${pie('@blucop_News · <strong>Hora de Madrid</strong>', 'Antes de irte')}`);
+}
+
+export function slideXCierre() {
+  const acciones = [
+    ['🔗', 'Enlace en la bio', 'de @blucop_app para llegar directo'],
+    ['𝕏', 'Síguelo', 'y no te pierdas la sentencia del día'],
+    ['📤', 'Mándaselo', 'a tu compañero de academia o de turno'],
+  ].map(([ico, fuerte, resto]) => `
+    <div style="display:flex; align-items:center; gap:24px; padding:26px 32px; border-radius:22px;
+      background:rgba(30,58,138,.32); border:2px solid rgba(96,165,250,.28); font-size:34px; font-weight:600;">
+      <span style="font-size:42px; min-width:52px; text-align:center;">${ico}</span><span><strong style="color:#fff; font-weight:800;">${fuerte}</strong> ${resto}</span></div>`).join('');
+  return shell(`${cabecera()}
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="insignia" style="margin-top:0;">ANTES DE IRTE</div>
+      <div class="titulo" style="font-size:72px;">La jurisprudencia, al día y en tu bolsillo</div>
+      <div style="margin-top:28px; font-size:36px; line-height:1.45; color:#C7D8F8; font-weight:600;">Lo que dicen los tribunales sobre tu actuación, cada día y gratis, en <strong>@blucop_News</strong>.</div>
+      <div style="display:flex; flex-direction:column; gap:22px; margin-top:52px;">${acciones}</div>
+    </div>
+    ${pie('@blucop_app · <strong>Oposición Policía Nacional</strong>')}`);
+}
+
+// ── Novedad jurisprudencial (especial, carrusel de 4) ──────────────────────
+// Sentencia del Supremo que cambia o fija doctrina de examen. Lo genera
+// generar-novedad-sts.mjs. Portada sobre FOTO (fondos-ia) con la cifra gancho,
+// claves numeradas, «no lo confundas» a dos columnas y cierre estándar.
+
+export function slideNovedadPortada({ chip, cifra, cifraSub, igual, texto, fecha, fondoB64 }) {
+  const fondo = fondoB64 ? `<div style="position:absolute; inset:0; background:url(${fondoB64}) center/cover;"></div>` : '';
+  return shell(`
+    ${fondo}${grano(.09)}
+    <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,9,26,.78) 0%, rgba(5,9,26,.55) 45%, rgba(5,9,26,.88) 100%);"></div>
+    <div style="position:absolute; inset:0; background:radial-gradient(ellipse 70% 45% at 50% 46%, rgba(245,158,11,.16), transparent 70%);"></div>
+    <div class="lienzo" style="position:absolute; inset:0;">
+      ${cabecera()}
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+        <div class="insignia ambar" style="align-self:center; margin-top:0;">${escaparHtml(chip)}</div>
+        <div style="margin-top:46px; font-size:236px; line-height:.95; font-weight:800; letter-spacing:-.05em; font-variant-numeric:tabular-nums; color:#fff;
+          text-shadow:0 10px 60px rgba(0,0,0,.8), 0 0 90px rgba(245,158,11,.35);">${escaparHtml(cifra)}</div>
+        <div style="margin-top:22px; font-size:36px; font-weight:700; color:#C7D8F8; text-shadow:0 2px 18px rgba(0,0,0,.9);">${escaparHtml(cifraSub)}</div>
+        <div style="margin-top:38px; font-size:84px; line-height:1.02; font-weight:800; letter-spacing:-.03em; color:#FBBF24;
+          text-shadow:0 8px 40px rgba(0,0,0,.85), 0 0 60px rgba(245,158,11,.3);">${escaparHtml(igual)}</div>
+        <div style="margin-top:40px; max-width:860px; font-size:34px; line-height:1.45; font-weight:600; color:#E2EBFF; text-shadow:0 2px 16px rgba(0,0,0,.95);">${escaparHtml(texto)}</div>
+        <div style="margin-top:36px; padding:14px 26px; border-radius:16px; background:rgba(7,13,31,.7); border:2px solid rgba(96,165,250,.45);
+          font-size:27px; font-weight:700; color:#AFC6F5;">📅 ${escaparHtml(fecha)}</div>
+      </div>
+      ${pie('@blucop_app · <strong>Jurisprudencia para el examen</strong>', 'Por qué')}
+    </div>`);
+}
+
+export function slideNovedadClaves({ insignia, claves }) {
+  const muchas = claves.length >= 5;
+  const fuente = muchas ? 27 : 30;
+  const filas = claves.map(([fuerte, resto], i) => `
+    <div style="display:flex; gap:22px; padding:${muchas ? '20px 26px' : '26px 30px'}; border-radius:22px; align-items:flex-start;
+      background:rgba(30,58,138,.32); border:2px solid rgba(96,165,250,.28);">
+      <span style="flex:none; width:48px; height:48px; border-radius:15px; display:flex; align-items:center; justify-content:center;
+        background:linear-gradient(135deg,#B45309,#F59E0B); font-size:26px; font-weight:800;">${i + 1}</span>
+      <span style="font-size:${fuente}px; line-height:1.4; font-weight:600;"><strong style="color:#fff; font-weight:800;">${escaparHtml(fuerte)}.</strong> ${escaparHtml(resto)}</span></div>`).join('');
+  return shell(`${cabecera()}
+    <div class="insignia ambar">${escaparHtml(insignia)}</div>
+    <div style="display:flex; flex-direction:column; gap:${muchas ? 16 : 22}px; margin-top:${muchas ? 34 : 44}px; flex:1; justify-content:center;">${filas}</div>
+    ${pie('@blucop_app · <strong>Oposición Policía Nacional</strong>', 'No lo confundas')}`);
+}
+
+export function slideNovedadVersus({ insignia, izq, der, pieTexto }) {
+  const col = (c, acento) => `
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:20px; padding:38px 32px; border-radius:28px;
+      background:rgba(30,58,138,.26); border:2px solid ${acento}66;">
+      <div style="font-size:26px; font-weight:800; letter-spacing:2px; color:${acento};">${escaparHtml(c.sobre)}</div>
+      <div style="font-size:54px; font-weight:800; letter-spacing:-1px; line-height:1.05; color:#fff;">${escaparHtml(c.titulo)}</div>
+      <div style="font-size:31px; font-weight:600; color:#C7D8F8; line-height:1.4; min-height:96px;">${escaparHtml(c.sub)}</div>
+      <div style="height:2px; background:${acento}55; margin:6px 0;"></div>
+      ${c.puntos.map(([ico, t]) => `<div style="display:flex; gap:16px; align-items:flex-start; font-size:33px; line-height:1.38; font-weight:700; margin-top:10px;">
+        <span style="font-size:38px; line-height:1.1;">${ico}</span><span>${escaparHtml(t)}</span></div>`).join('')}
+    </div>`;
+  return shell(`${cabecera()}
+    <div class="insignia">${escaparHtml(insignia)}</div>
+    <div style="display:flex; gap:22px; margin-top:44px; flex:1; align-items:stretch;">
+      ${col(izq, '#60A5FA')}
+      <div style="align-self:center; width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none;
+        background:linear-gradient(135deg,#1D4ED8,#F59E0B); font-size:30px; font-weight:800;">VS</div>
+      ${col(der, '#FBBF24')}
+    </div>
+    ${pie(pieTexto, 'Antes de irte')}`);
 }

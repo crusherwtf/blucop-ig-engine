@@ -196,7 +196,9 @@ if (tipo === 'h_pregunta') {
 } else if (tipo === 'h_psico') {
   r = H.construirPsico(await traerPsicoSerie(), ctx);
 } else if (tipo === 'h_dato') {
-  r = H.construirDato(await traerDato(), ctx);
+  // `params.dato` permite un dato FIJO desde el calendario (p. ej. una novedad
+  // jurisprudencial repetida en días alternos) en vez del dato del banco.
+  r = H.construirDato(params.dato ?? await traerDato(), ctx);
 } else if (tipo === 'h_articulo') {
   r = await H.construirArticulo(await candidatasArticulo(), ctx);
   if (!params.articulo_fijo) estado.hist_articulos = [...(estado.hist_articulos ?? []), r.elegido.id];

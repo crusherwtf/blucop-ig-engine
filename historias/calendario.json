@@ -24,7 +24,20 @@
   },
   {
     "fecha": "2026-10-13",
-    "tipo": "h_articulo"
+    "tipo": "h_dato",
+    "params": {
+      "dato": {
+        "chip": "NOVEDAD · TRIBUNAL SUPREMO",
+        "valor": 6,
+        "etiqueta": "<b>meses de prisión</b> por pagar 31,50 € con una tarjeta ajena. Nunca es delito leve.",
+        "pills": [
+          "Art. 249 CP · sin límite de 400 €",
+          "STS 565/2026 · 25 de septiembre"
+        ],
+        "fuente": "Tema 20 ya actualizado en BluCop"
+      },
+      "motivo": "STS 565/2026 (estafa con tarjeta sin delito leve), un día sí y otro no"
+    }
   },
   {
     "fecha": "2026-10-14",
@@ -32,7 +45,20 @@
   },
   {
     "fecha": "2026-10-15",
-    "tipo": "h_dato"
+    "tipo": "h_dato",
+    "params": {
+      "dato": {
+        "chip": "EL LÍMITE QUE NO EXISTE",
+        "valor": 400,
+        "etiqueta": "<b>euros</b>: el límite del delito leve de estafa <b>no se aplica</b> a la tarjeta ajena ni a la estafa informática.",
+        "pills": [
+          "Solo vale en el art. 248",
+          "Art. 249: prisión siempre"
+        ],
+        "fuente": "STS 565/2026 · Tema 20 actualizado en BluCop"
+      },
+      "motivo": "STS 565/2026 (estafa con tarjeta sin delito leve), un día sí y otro no"
+    }
   },
   {
     "fecha": "2026-10-16",
@@ -40,7 +66,20 @@
   },
   {
     "fecha": "2026-10-17",
-    "tipo": "h_frase"
+    "tipo": "h_dato",
+    "params": {
+      "dato": {
+        "chip": "EL ARTÍCULO QUE TIENES QUE SABER",
+        "valor": 249,
+        "etiqueta": "del Código Penal: tarjeta ajena, sus datos o manipulación informática. <b>Prisión de 6 meses a 3 años</b>, sea cual sea la cuantía.",
+        "pills": [
+          "Sin delito leve",
+          "STS 565/2026"
+        ],
+        "fuente": "Tema 20 ya actualizado en BluCop"
+      },
+      "motivo": "STS 565/2026 (estafa con tarjeta sin delito leve), un día sí y otro no"
+    }
   },
   {
     "fecha": "2026-10-18",
@@ -55,7 +94,20 @@
   },
   {
     "fecha": "2026-10-19",
-    "tipo": "h_pregunta"
+    "tipo": "h_dato",
+    "params": {
+      "dato": {
+        "chip": "NOVEDAD · TRIBUNAL SUPREMO",
+        "valor": 6,
+        "etiqueta": "<b>meses de prisión</b> por pagar 31,50 € con una tarjeta ajena. Nunca es delito leve.",
+        "pills": [
+          "Art. 249 CP · sin límite de 400 €",
+          "STS 565/2026 · 25 de septiembre"
+        ],
+        "fuente": "Tema 20 ya actualizado en BluCop"
+      },
+      "motivo": "STS 565/2026 (estafa con tarjeta sin delito leve), un día sí y otro no"
+    }
   },
   {
     "fecha": "2026-10-20",
@@ -63,7 +115,20 @@
   },
   {
     "fecha": "2026-10-21",
-    "tipo": "h_psico"
+    "tipo": "h_dato",
+    "params": {
+      "dato": {
+        "chip": "EL LÍMITE QUE NO EXISTE",
+        "valor": 400,
+        "etiqueta": "<b>euros</b>: el límite del delito leve de estafa <b>no se aplica</b> a la tarjeta ajena ni a la estafa informática.",
+        "pills": [
+          "Solo vale en el art. 248",
+          "Art. 249: prisión siempre"
+        ],
+        "fuente": "STS 565/2026 · Tema 20 actualizado en BluCop"
+      },
+      "motivo": "STS 565/2026 (estafa con tarjeta sin delito leve), un día sí y otro no"
+    }
   },
   {
     "fecha": "2026-10-22",
@@ -71,7 +136,20 @@
   },
   {
     "fecha": "2026-10-23",
-    "tipo": "h_pregunta"
+    "tipo": "h_dato",
+    "params": {
+      "dato": {
+        "chip": "EL ARTÍCULO QUE TIENES QUE SABER",
+        "valor": 249,
+        "etiqueta": "del Código Penal: tarjeta ajena, sus datos o manipulación informática. <b>Prisión de 6 meses a 3 años</b>, sea cual sea la cuantía.",
+        "pills": [
+          "Sin delito leve",
+          "STS 565/2026"
+        ],
+        "fuente": "Tema 20 ya actualizado en BluCop"
+      },
+      "motivo": "STS 565/2026 (estafa con tarjeta sin delito leve), un día sí y otro no"
+    }
   },
   {
     "fecha": "2026-10-24",
