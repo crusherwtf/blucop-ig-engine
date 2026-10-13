@@ -1015,13 +1015,13 @@ export function slideNovedadClaves({ insignia, claves }) {
 
 export function slideNovedadVersus({ insignia, izq, der, pieTexto }) {
   const col = (c, acento) => `
-    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:20px; padding:38px 32px; border-radius:28px;
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:16px; padding:32px 30px; border-radius:28px;
       background:rgba(30,58,138,.26); border:2px solid ${acento}66;">
       <div style="font-size:26px; font-weight:800; letter-spacing:2px; color:${acento};">${escaparHtml(c.sobre)}</div>
-      <div style="font-size:54px; font-weight:800; letter-spacing:-1px; line-height:1.05; color:#fff;">${escaparHtml(c.titulo)}</div>
-      <div style="font-size:31px; font-weight:600; color:#C7D8F8; line-height:1.4; min-height:96px;">${escaparHtml(c.sub)}</div>
+      <div style="font-size:50px; font-weight:800; letter-spacing:-1px; line-height:1.05; color:#fff;">${escaparHtml(c.titulo)}</div>
+      <div style="font-size:29px; font-weight:600; color:#C7D8F8; line-height:1.4; min-height:84px;">${escaparHtml(c.sub)}</div>
       <div style="height:2px; background:${acento}55; margin:6px 0;"></div>
-      ${c.puntos.map(([ico, t]) => `<div style="display:flex; gap:16px; align-items:flex-start; font-size:33px; line-height:1.38; font-weight:700; margin-top:10px;">
+      ${c.puntos.map(([ico, t]) => `<div style="display:flex; gap:16px; align-items:flex-start; font-size:31px; line-height:1.36; font-weight:700; margin-top:4px;">
         <span style="font-size:38px; line-height:1.1;">${ico}</span><span>${escaparHtml(t)}</span></div>`).join('')}
     </div>`;
   return shell(`${cabecera()}
