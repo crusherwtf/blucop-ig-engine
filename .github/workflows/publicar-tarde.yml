@@ -68,6 +68,7 @@ jobs:
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           IG_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.ensayo) && '1' || '' }}
           TIPO: ${{ github.event_name == 'workflow_dispatch' && inputs.tipo || '' }}
           IG_PREGUNTA_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.pregunta_id || '' }}

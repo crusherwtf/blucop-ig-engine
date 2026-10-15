@@ -41,6 +41,7 @@ echo "Generado: $CARPETA"
 # Modo ensayo: genera y renderiza, pero no publica (se usa para probar el runner de CI).
 if [ -n "$IG_DRY_RUN" ]; then
   echo "DRY_RUN: no se publica. Ficheros en $CARPETA"
+  TIKTOK_ENSAYO=1 node publicar-tiktok.mjs "$CARPETA" || echo "⚠️  El ensayo de TikTok falló (ver arriba)."
   exit 0
 fi
 
@@ -50,6 +51,9 @@ fi
 set +e
 node publicar.mjs "$CARPETA"
 COD=$?
+# TikTok (vía Upload-Post) con la misma pieza, pase lo que pase en Instagram. Su fallo
+# no cambia el código de salida: TikTok es un extra, el candado sigue siendo el de IG.
+node publicar-tiktok.mjs "$CARPETA" || echo "⚠️  TikTok falló; Instagram no se ve afectado."
 set -e
 [ "$COD" -eq 0 ] && exit 0
 
