@@ -35,13 +35,41 @@ if [ -z "$IG_DRY_RUN" ]; then
   [ "$YA" -eq 0 ] && exit 0
 fi
 
+# TikTok: desde el 2026-10-16 (decisión del usuario) solo lleva reels de PREGUNTAS y PSICOS.
+# publicar-tiktok.mjs sale con 4 si la pieza no lo es (carrusel test_5/repaso_tema, anuncio…).
+# Entonces, si es la franja de mediodía, se genera un reel SOLO para TikTok (psico o trampa,
+# alternos por día) para que TikTok tenga también su post de mediodía. Nada de esto cambia el
+# código de salida del motor: TikTok es un extra, el candado sigue siendo el de Instagram.
+# Con TIKTOK_ENSAYO=1 todo es ensayo y el reel extra no gasta contenido del estado.
+tiktok() {
+  set +e
+  node publicar-tiktok.mjs "$1"
+  local C=$?
+  if [ "$C" -eq 4 ] && [ -z "$FRANJA" ]; then
+    local EXTRA_TIPO=reel_psico
+    [ $(( $(date +%s) / 86400 % 2 )) -eq 1 ] && EXTRA_TIPO=reel_trampa
+    echo "TikTok: la pieza de hoy no es de preguntas; genero un ${EXTRA_TIPO} solo para TikTok…"
+    local EXTRA
+    EXTRA=$(IG_NO_GUARDAR_ESTADO=${TIKTOK_ENSAYO:+1} node generar.mjs "$EXTRA_TIPO")
+    if [ $? -eq 0 ] && [ -n "$EXTRA" ]; then
+      node publicar-tiktok.mjs "$EXTRA" || echo "⚠️  TikTok falló con el reel extra; Instagram no se ve afectado."
+    else
+      echo "⚠️  No pude generar el reel extra de TikTok."
+    fi
+  elif [ "$C" -ne 0 ] && [ "$C" -ne 4 ]; then
+    echo "⚠️  TikTok falló; Instagram no se ve afectado."
+  fi
+  set -e
+  return 0
+}
+
 CARPETA=$(node generar.mjs "$@")
 echo "Generado: $CARPETA"
 
 # Modo ensayo: genera y renderiza, pero no publica (se usa para probar el runner de CI).
 if [ -n "$IG_DRY_RUN" ]; then
   echo "DRY_RUN: no se publica. Ficheros en $CARPETA"
-  TIKTOK_ENSAYO=1 node publicar-tiktok.mjs "$CARPETA" || echo "⚠️  El ensayo de TikTok falló (ver arriba)."
+  TIKTOK_ENSAYO=1 tiktok "$CARPETA"
   exit 0
 fi
 
@@ -51,9 +79,8 @@ fi
 set +e
 node publicar.mjs "$CARPETA"
 COD=$?
-# TikTok (vía Upload-Post) con la misma pieza, pase lo que pase en Instagram. Su fallo
-# no cambia el código de salida: TikTok es un extra, el candado sigue siendo el de IG.
-node publicar-tiktok.mjs "$CARPETA" || echo "⚠️  TikTok falló; Instagram no se ve afectado."
+# TikTok (vía Buffer) pase lo que pase en Instagram; ver tiktok() arriba.
+tiktok "$CARPETA"
 set -e
 [ "$COD" -eq 0 ] && exit 0
 

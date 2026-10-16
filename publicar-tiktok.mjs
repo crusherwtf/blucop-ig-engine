@@ -38,6 +38,14 @@ if (!['reel', 'carrusel', 'imagen'].includes(meta.formato)) {
   console.log(`TikTok: el formato «${meta.formato}» no se publica allí. Nada que hacer.`);
   process.exit(0);
 }
+// Desde el 2026-10-16 (decisión del usuario) a TikTok solo van los reels de preguntas y
+// psicotécnicos: nada de carruseles ni anuncios. Sale con 4 para que motor.sh genere un reel
+// de los buenos en su lugar. TIKTOK_FORZAR=1 se salta el filtro (piezas especiales a mano).
+const TIPOS_TIKTOK = new Set(['reel', 'reel_trampa', 'reel_psico', 'reel_duelo', 'reel_numero']);
+if (!process.env.TIKTOK_FORZAR && !TIPOS_TIKTOK.has(meta.tipo)) {
+  console.log(`TikTok: «${meta.tipo}» no es un reel de preguntas ni de psicos; no se sube.`);
+  process.exit(4);
+}
 if (!claveBuffer && !claveUP && !ENSAYO) {
   console.log('TikTok: falta BUFFER_API_KEY (o UPLOAD_POST_API_KEY); no se publica (Instagram no se ve afectado).');
   process.exit(0);
