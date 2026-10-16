@@ -1,0 +1,94 @@
+name: Pieza especial (script a medida)
+
+# Para las piezas fuera del calendario (nota de corte, novedades del Supremo, anuncios…):
+# ejecuta el generador que se indique y, si no es ensayo, publica el resultado en Instagram
+# y en TikTok (saltando el filtro de tipos de TikTok). Se lanza a mano:
+#   gh workflow run especial.yml -f script=generar-nota-corte.mjs -f ensayo=false
+# La ventaja de hacerlo aquí y no en el Mac: en el runner edge-tts funciona y el reel sale con voz.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Generador a ejecutar (p. ej. generar-nota-corte.mjs)'
+        type: string
+        required: true
+      args:
+        description: 'Argumentos para el generador (opcional)'
+        type: string
+        default: ''
+      ensayo:
+        description: 'Ensayo: genera y renderiza pero NO publica'
+        type: boolean
+        default: true
+      tiktok:
+        description: 'Publicar también en TikTok'
+        type: boolean
+        default: true
+
+concurrency:
+  group: instagram-blucop
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Dependencias del sistema (ffmpeg y tipografías)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          # Inter: es lo que hace que el render de Linux se parezca al del Mac.
+          mkdir -p ~/.fonts
+          curl -sL https://github.com/rsms/inter/releases/download/v4.0/Inter-4.0.zip -o /tmp/inter.zip
+          unzip -qo /tmp/inter.zip -d /tmp/inter
+          find /tmp/inter -name '*.ttf' -exec cp {} ~/.fonts/ \;
+          fc-cache -f
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      # Voz de los reels (edge-tts, gratuita). Si fallara, el motor publica el reel sin voz.
+      - name: Voz (edge-tts)
+        run: pip install --quiet edge-tts || true
+
+      - name: Generar (y publicar si no es ensayo)
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          ENSAYO: ${{ inputs.ensayo && '1' || '' }}
+          CON_TIKTOK: ${{ inputs.tiktok && '1' || '' }}
+        run: |
+          set -e
+          case "${{ inputs.script }}" in generar-*.mjs) ;; *) echo "Solo se admiten generadores generar-*.mjs"; exit 1;; esac
+          node "${{ inputs.script }}" ${{ inputs.args }}
+          # cola/ no va en git: en el runner solo contiene lo que acaba de generar este paso.
+          SALIDA=$(ls -dt cola/*/ | head -1); SALIDA=${SALIDA%/}
+          echo "Carpeta: $SALIDA"
+          if [ -n "$ENSAYO" ]; then
+            echo "ENSAYO: no se publica."
+            TIKTOK_FORZAR=1 TIKTOK_ENSAYO=1 node publicar-tiktok.mjs "$SALIDA" || true
+            exit 0
+          fi
+          node publicar.mjs "$SALIDA"
+          if [ -n "$CON_TIKTOK" ]; then
+            TIKTOK_FORZAR=1 TIKTOK_FRANJA=especial node publicar-tiktok.mjs "$SALIDA" || echo "⚠️  TikTok falló; Instagram ya está publicado."
+          fi
+
+      - name: Guardar el post generado (para poder mirarlo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: especial-${{ github.run_number }}
+          path: cola/
+          retention-days: 14
+          if-no-files-found: ignore

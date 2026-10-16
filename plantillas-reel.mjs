@@ -30,7 +30,7 @@ function marcarTrampa(enunciado) {
 // ── Piezas COMPARTIDAS por los reels animados (pregunta, duelo y dato) ─────
 // El fondo, el chip, la marca y la PANTALLA FINAL son los mismos en todos: así el cierre
 // (logo, titular, CTA, dato y oferta) es idéntico y un cambio de oferta se hace en un sitio.
-const CSS_BASE = `  * { margin:0; padding:0; box-sizing:border-box; }
+export const CSS_BASE = `  * { margin:0; padding:0; box-sizing:border-box; }
   html,body { width:1080px; height:1920px; overflow:hidden; }
   body { font-family: -apple-system, "SF Pro Display", "Helvetica Neue", "Inter", "Noto Sans", sans-serif; color:#F2F6FF;
     background: linear-gradient(165deg, #060B1C 0%, #0A1430 52%, #070E24 100%); position:relative; }
@@ -39,14 +39,14 @@ const CSS_BASE = `  * { margin:0; padding:0; box-sizing:border-box; }
   #orb2 { width:680px; height:680px; left:-300px; top:1240px; background:radial-gradient(circle, rgba(37,99,235,.32), transparent 65%); }
   .rejilla { position:absolute; inset:0; opacity:.30; background-image: radial-gradient(rgba(148,180,255,.14) 1.4px, transparent 1.4px); background-size: 44px 44px; }
 `;
-const CSS_CHIP = `  .anim { opacity:0; will-change:transform, opacity; }
+export const CSS_CHIP = `  .anim { opacity:0; will-change:transform, opacity; }
   .chip { display:inline-block; padding:14px 28px; border-radius:999px; font-size:26px; font-weight:800; letter-spacing:2px; white-space:nowrap;
     background:linear-gradient(90deg,#1D4ED8,#3B82F6); box-shadow:0 8px 32px rgba(59,130,246,.45); }
   .chip.ambar { background:linear-gradient(90deg,#B45309,#F59E0B); box-shadow:0 8px 32px rgba(245,158,11,.4); }
   .chip.verde { background:linear-gradient(90deg,#047857,#10B981); box-shadow:0 8px 32px rgba(16,185,129,.4); }
   .sub { font-size:28px; font-weight:700; color:#8FAEE8; }
 `;
-const CSS_MARCA_FINAL = `  .marca { position:absolute; right:72px; top:150px; display:flex; align-items:center; gap:12px; font-size:25px; font-weight:800; color:#AFC6F5; }
+export const CSS_MARCA_FINAL = `  .marca { position:absolute; right:72px; top:150px; display:flex; align-items:center; gap:12px; font-size:25px; font-weight:800; color:#AFC6F5; }
   .marca img { width:44px; height:44px; object-fit:contain; filter:drop-shadow(0 4px 16px rgba(59,130,246,.6)); }
   .final { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:34px; padding:0 80px; }
   .final h1 { font-size:108px; font-weight:800; letter-spacing:-3px; line-height:1; }
@@ -58,9 +58,9 @@ const CSS_MARCA_FINAL = `  .marca { position:absolute; right:72px; top:150px; di
   .final .prueba strong { color:#FBBF24; font-weight:800; }
   .final img { width:96px; height:96px; object-fit:contain; filter:drop-shadow(0 6px 24px rgba(59,130,246,.5)); }
 `;
-const htmlMarca = () => `<div class="marca anim" id="marca"><img src="${LOGO}"><span>@blucop_app · blucop.es</span></div>`;
+export const htmlMarca = () => `<div class="marca anim" id="marca"><img src="${LOGO}"><span>@blucop_app · blucop.es</span></div>`;
 // titular y cta llevan HTML ya escapado/compuesto por quien llama (son textos fijos del código).
-const htmlFinal = ({ titular, cta }) => `<div class="final anim" id="final">
+export const htmlFinal = ({ titular, cta }) => `<div class="final anim" id="final">
     <img src="${LOGO}">
     <h1>${titular}</h1>
     <div class="cta">${cta}</div>
@@ -368,7 +368,7 @@ export function textoVozRevelacionVF(p, { esVerdadero, correctaTxt }) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 // Utilidades de página comunes a los dos (texto plano: no lleva interpolaciones).
-const JS_UTIL = `
+export const JS_UTIL = `
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const easeOut = x => 1 - Math.pow(1 - x, 3);
   const prog = (t, ini, dur) => easeOut(clamp((t - ini) / dur, 0, 1));
