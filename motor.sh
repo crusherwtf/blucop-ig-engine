@@ -23,45 +23,88 @@ if [ "${1:-}" = "tarde" ]; then
   if [ -n "${2:-}" ]; then
     set -- "$2"      # tipo forzado: generar.mjs recibe el tipo, no el pseudo-tipo
   fi
+elif [ "${1:-}" = "tiktok" ]; then
+  FRANJA="tiktok"    # franja de mañana SOLO para TikTok (desde 2026-10-16), ver abajo
+  set --
 fi
+# Nombre de la franja en el registro de TikTok (mañana / mediodía / tarde).
+FRANJA_TT=${FRANJA:-mediodia}
+[ "$FRANJA" = "tiktok" ] && FRANJA_TT=manana
 
-# Candado compartido: si la franja de hoy ya está cubierta (la haya hecho quien la haya
-# hecho), fuera. En modo ensayo no aplica: ahí no se publica, no hay nada que duplicar.
-if [ -z "$IG_DRY_RUN" ]; then
-  set +e
-  node lib/candado.mjs $FRANJA
-  YA=$?
-  set -e
-  [ "$YA" -eq 0 ] && exit 0
-fi
-
-# TikTok: desde el 2026-10-16 (decisión del usuario) solo lleva reels de PREGUNTAS y PSICOS.
-# publicar-tiktok.mjs sale con 4 si la pieza no lo es (carrusel test_5/repaso_tema, anuncio…).
-# Entonces, si es la franja de mediodía, se genera un reel SOLO para TikTok (psico o trampa,
-# alternos por día) para que TikTok tenga también su post de mediodía. Nada de esto cambia el
-# código de salida del motor: TikTok es un extra, el candado sigue siendo el de Instagram.
+# ── TikTok ─────────────────────────────────────────────────────────────────
+# Desde el 2026-10-16 (decisión del usuario) TikTok lleva solo reels de PREGUNTAS y PSICOS,
+# 3 al día (mañana, mediodía y tarde) y sin repetir nada: todo sale de los mismos bancos que
+# Instagram, que marcan lo usado en el estado (usadas_preguntas, usadas_psicos…).
+#  · mediodía y tarde: la misma pieza que Instagram si es un reel de preguntas; si no
+#    (carrusel o anuncio: publicar-tiktok.mjs sale con 4) o si TikTok falla, un reel nuevo
+#    solo para TikTok.
+#  · mañana: un reel solo para TikTok (tiktok-manana.yml → ./motor.sh tiktok).
+#  · rescate: si Instagram ya estaba hecho en la franja (lo hizo la otra máquina) pero TikTok
+#    no, también va un reel solo para TikTok (lo comprueba lib/candado-tiktok.mjs).
+# Nada de esto cambia el código de salida del motor: TikTok es un extra.
 # Con TIKTOK_ENSAYO=1 todo es ensayo y el reel extra no gasta contenido del estado.
+
+# Reel SOLO para TikTok: psico o trampa (bancos grandes; el duelo tiene 49 parejas y se
+# reservaría para Instagram). Mañana y mediodía alternan al revés para no repetir tipo el
+# mismo día; si generar uno falla, se prueba el otro. Carpeta con sufijo -tiktok para que no
+# choque con la de Instagram del mismo tipo y día.
+reel_solo_tiktok() {
+  local DIA=$(( $(date +%s) / 86400 ))
+  local A=reel_psico B=reel_trampa
+  if [ $(( DIA % 2 )) -eq 1 ]; then A=reel_trampa; B=reel_psico; fi
+  if [ "$1" = "manana" ]; then local X=$A; A=$B; B=$X; fi
+  local T EXTRA
+  for T in $A $B; do
+    echo "TikTok ($1): genero un ${T} solo para TikTok…"
+    EXTRA=$(IG_SUFIJO=-tiktok IG_NO_GUARDAR_ESTADO=${TIKTOK_ENSAYO:+1} node generar.mjs "$T")
+    if [ $? -eq 0 ] && [ -n "$EXTRA" ]; then
+      TIKTOK_FRANJA=$1 node publicar-tiktok.mjs "$EXTRA" || echo "⚠️  TikTok falló con el reel extra ($1)."
+      return 0
+    fi
+  done
+  echo "⚠️  No pude generar ningún reel para TikTok ($1)."
+}
+
 tiktok() {
   set +e
-  node publicar-tiktok.mjs "$1"
+  TIKTOK_FRANJA=$FRANJA_TT node publicar-tiktok.mjs "$1"
   local C=$?
-  if [ "$C" -eq 4 ] && [ -z "$FRANJA" ]; then
-    local EXTRA_TIPO=reel_psico
-    [ $(( $(date +%s) / 86400 % 2 )) -eq 1 ] && EXTRA_TIPO=reel_trampa
-    echo "TikTok: la pieza de hoy no es de preguntas; genero un ${EXTRA_TIPO} solo para TikTok…"
-    local EXTRA
-    EXTRA=$(IG_NO_GUARDAR_ESTADO=${TIKTOK_ENSAYO:+1} node generar.mjs "$EXTRA_TIPO")
-    if [ $? -eq 0 ] && [ -n "$EXTRA" ]; then
-      node publicar-tiktok.mjs "$EXTRA" || echo "⚠️  TikTok falló con el reel extra; Instagram no se ve afectado."
-    else
-      echo "⚠️  No pude generar el reel extra de TikTok."
-    fi
-  elif [ "$C" -ne 0 ] && [ "$C" -ne 4 ]; then
-    echo "⚠️  TikTok falló; Instagram no se ve afectado."
+  if [ "$C" -eq 4 ]; then
+    reel_solo_tiktok "$FRANJA_TT"
+  elif [ "$C" -ne 0 ]; then
+    echo "⚠️  TikTok falló con la pieza de Instagram; pruebo con un reel nuevo."
+    reel_solo_tiktok "$FRANJA_TT"
   fi
   set -e
   return 0
 }
+
+# Franja de mañana: solo TikTok, Instagram no se toca.
+if [ "$FRANJA" = "tiktok" ]; then
+  if [ -z "$IG_DRY_RUN" ]; then
+    set +e; node lib/candado-tiktok.mjs manana; YT=$?; set -e
+    [ "$YT" -eq 0 ] && exit 0
+  else
+    export TIKTOK_ENSAYO=1
+  fi
+  set +e; reel_solo_tiktok manana; set -e
+  exit 0
+fi
+
+# Candado compartido: si la franja de hoy ya está cubierta (la haya hecho quien la haya
+# hecho), fuera. En modo ensayo no aplica: ahí no se publica, no hay nada que duplicar.
+# Antes de salir se mira TikTok: si en esta franja aún no tiene su reel, se le hace uno.
+if [ -z "$IG_DRY_RUN" ]; then
+  set +e
+  node lib/candado.mjs $FRANJA
+  YA=$?
+  if [ "$YA" -eq 0 ]; then
+    node lib/candado-tiktok.mjs $FRANJA_TT
+    [ $? -eq 1 ] && reel_solo_tiktok "$FRANJA_TT"
+    exit 0
+  fi
+  set -e
+fi
 
 CARPETA=$(node generar.mjs "$@")
 echo "Generado: $CARPETA"

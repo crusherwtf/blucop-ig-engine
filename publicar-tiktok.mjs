@@ -105,7 +105,8 @@ function validar() {
 
 async function anotar(entrada) {
   const fresco = (await kvLeer('tiktok_registro')) ?? { publicaciones: [] };
-  fresco.publicaciones = [{ carpeta: nombre, formato: meta.formato, via, ...entrada, cuando: new Date().toISOString() },
+  // `franja` (manana / mediodia / tarde) la pone motor.sh; la usa lib/candado-tiktok.mjs.
+  fresco.publicaciones = [{ carpeta: nombre, formato: meta.formato, tipo: meta.tipo, via, franja: process.env.TIKTOK_FRANJA ?? null, ...entrada, cuando: new Date().toISOString() },
     ...fresco.publicaciones].slice(0, 400);
   await kvGuardar('tiktok_registro', fresco);
 }

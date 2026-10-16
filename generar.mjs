@@ -126,7 +126,9 @@ if (tipo === 'reel' && !campania) {
   estado.reel_idx++;
 }
 
-const dir = asegurarDir(path.join(RAIZ, 'cola', `${fecha}-${tipo}`));
+// IG_SUFIJO (p. ej. `-tiktok`): carpeta aparte para las piezas solo de TikTok, para que no
+// choquen con la de Instagram del mismo tipo y día.
+const dir = asegurarDir(path.join(RAIZ, 'cola', `${fecha}-${tipo}${process.env.IG_SUFIJO ?? ''}`));
 
 // ── Contenido ──────────────────────────────────────────────────────────────
 // Expresión de Postgres equivalente a RE_TRAMPA (palabras que hacen fallar una pregunta).
