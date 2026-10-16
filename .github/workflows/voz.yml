@@ -1,0 +1,46 @@
+name: Voz (edge-tts en la nube)
+
+# edge-tts da 403 desde el Mac a menudo; en el runner funciona. Este flujo sintetiza las
+# frases que se le pasen y las deja como artefacto para montar vídeos en local (Remotion).
+#   gh workflow run voz.yml -f lineas='{"uno":"Hola","dos":"Adiós"}' -f rate=+14%
+on:
+  workflow_dispatch:
+    inputs:
+      lineas:
+        description: 'JSON {clave: texto} con las frases a sintetizar'
+        type: string
+        required: true
+      voz:
+        description: 'Voz de edge-tts'
+        type: string
+        default: 'es-ES-AlvaroNeural'
+      rate:
+        description: 'Velocidad (p. ej. +14%)'
+        type: string
+        default: '+14%'
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: pip install --quiet edge-tts
+      - name: Sintetizar
+        env:
+          LINEAS: ${{ inputs.lineas }}
+          VOZ: ${{ inputs.voz }}
+          RATE: ${{ inputs.rate }}
+        run: |
+          mkdir -p voz
+          python3 - <<'PY'
+          import json, os, subprocess
+          lineas = json.loads(os.environ['LINEAS'])
+          for k, t in lineas.items():
+              subprocess.run(['python3', '-m', 'edge_tts', '--voice', os.environ['VOZ'], f"--rate={os.environ['RATE']}",
+                              '--text', t, '--write-media', f'voz/{k}.mp3'], check=True)
+              print(k, os.path.getsize(f'voz/{k}.mp3'), 'bytes')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voz-${{ github.run_number }}
+          path: voz/
