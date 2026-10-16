@@ -29,13 +29,13 @@ const dir = asegurarDir(path.join(RAIZ, 'cola', `especial-nota-corte-${fecha}`))
 // ── Locución (cada clip es un plano; los números, en letra para que la voz los diga bien) ──
 const LOCUCION = {
   uno: 'Siete con cero cinco. Ya está la nota de corte.',
-  dosA: 'Si estás por encima, enhorabuena: ahora tocan las físicas.',
-  dosB: 'Si estás por debajo, quédate un segundo.',
+  dosA: 'Por encima: enhorabuena, ahora tocan las físicas.',
+  dosB: 'Por debajo: quédate un segundo.',
   tresA: 'En este examen cada décima es una pregunta. Una.',
-  tresB: 'Un seis con noventa y cinco se quedó a una sola pregunta de pasar.',
+  tresB: 'Un seis noventa y cinco se quedó a una pregunta de pasar.',
   cuatroA: 'Esa pregunta ya sabes cuál es: la que fallaste.',
-  cuatroB: 'Tienes el examen del veintiséis de septiembre resuelto, pregunta a pregunta, en BluCop.',
-  cinco: 'Y un banco de preguntas que te dice en qué temas fallas antes de que lo haga el tribunal.',
+  cuatroB: 'El examen del veintiséis de septiembre, resuelto pregunta a pregunta, en BluCop.',
+  cinco: 'Y un banco que te dice en qué temas fallas antes de que lo haga el tribunal.',
   seis: 'La nota de corte no te define. Lo que hagas hasta la próxima, sí. BluCop.',
 };
 // Duración de respaldo (s) si no hay voz (edge-tts a veces da 403): el reel sale mudo y más corto.
@@ -43,7 +43,8 @@ const NOMINAL = { uno: 2.6, dosA: 3.4, dosB: 2.4, tresA: 2.8, tresB: 4.0, cuatro
 
 const claves = Object.keys(LOCUCION);
 const ficheros = {};
-for (const k of claves) ficheros[k] = sintetizarVoz(LOCUCION[k], path.join(dir, `voz-${k}.mp3`));
+// +20 %: un punto más rápido que los reels del calendario para que la pieza quede en ~40 s.
+for (const k of claves) ficheros[k] = sintetizarVoz(LOCUCION[k], path.join(dir, `voz-${k}.mp3`), { rate: '+20%' });
 const conVoz = claves.every(k => ficheros[k]);
 const D = Object.fromEntries(claves.map(k => [k, conVoz ? duracionAudio(ficheros[k]) : NOMINAL[k]]));
 if (!conVoz) console.error('Aviso: no hay voz completa; el reel sale sin voz (con_voz:false).');
@@ -58,7 +59,7 @@ tl.end1 = Math.max(3.4, tl.v1 + D.uno + 0.3);
 tl.s2 = tl.end1 + 0.1;
 tl.rowA = tl.s2 + 0.15; tl.vA2 = tl.s2 + 0.35;
 tl.rowB = tl.vA2 + D.dosA + 0.15; tl.vB2 = tl.rowB + 0.1;
-tl.end2 = tl.vB2 + D.dosB + 0.35;
+tl.end2 = tl.vB2 + D.dosB + 0.25;
 // 3 · una décima = una pregunta
 tl.s3 = tl.end2 + 0.1;
 tl.head3 = tl.s3 + 0.15; tl.vA3 = tl.s3 + 0.35;
@@ -66,17 +67,17 @@ tl.card1 = tl.vA3 + 1.2;
 tl.vB3 = tl.vA3 + D.tresA + 0.15;
 tl.card2 = tl.vB3 + 0.05;
 tl.pill = tl.vB3 + D.tresB * 0.6;
-tl.end3 = tl.vB3 + D.tresB + 0.4;
+tl.end3 = tl.vB3 + D.tresB + 0.3;
 // 4 · la que fallaste / examen resuelto
 tl.s4 = tl.end3 + 0.1;
 tl.blqA = tl.s4 + 0.15; tl.vA4 = tl.s4 + 0.35;
 tl.blqB = tl.vA4 + D.cuatroA + 0.15; tl.vB4 = tl.blqB + 0.1;
-tl.end4 = tl.vB4 + D.cuatroB + 0.4;
+tl.end4 = tl.vB4 + D.cuatroB + 0.3;
 // 5 · BluCop te dice dónde fallas
 tl.s5 = tl.end4 + 0.1;
 tl.l1 = tl.s5 + 0.15; tl.v5 = tl.s5 + 0.35;
 tl.l2 = tl.v5 + D.cinco * 0.5;
-tl.end5 = tl.v5 + D.cinco + 0.4;
+tl.end5 = tl.v5 + D.cinco + 0.3;
 // 6 · cierre
 tl.tFin = tl.end5;
 tl.v6 = tl.tFin + 0.5;
