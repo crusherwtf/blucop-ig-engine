@@ -1,0 +1,291 @@
+[
+ {
+  "id": "escuela-avila",
+  "unidad": "Escuela Nacional de Policía",
+  "gancho": "¿Dónde se forman los nuevos policías?",
+  "explicacion": "La Escuela Nacional de Policía planifica e imparte los programas formativos de la segunda categoría de la Escala Ejecutiva y de la segunda categoría de la Escala Básica de la Policía Nacional. Su sede está en Ávila.",
+  "datos": [
+   "Sede de la Escuela Nacional de Policía: Ávila",
+   "Depende de la División de Formación y Perfeccionamiento",
+   "Forma a la Escala Ejecutiva y a la Escala Básica"
+  ],
+  "cita": "Le corresponde planificar e impartir los programas formativos a la segunda categoría de la Escala Ejecutiva y la segunda categoría de la Escala Básica de la Policía Nacional.",
+  "subrayado": "planificar e impartir los programas formativos",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "12",
+  "referencia": "Art. 12 · Orden INT/859/2023",
+  "ley_larga": "Artículo 12 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "uip",
+  "unidad": "UIP · Intervención Policial",
+  "gancho": "¿Sabes qué hace la UIP?",
+  "explicacion": "Las Unidades de Intervención Policial se ocupan del orden público. Su trabajo es prevenirlo, mantenerlo y restablecerlo cuando se pierde. Las coordina una jefatura de la Comisaría General de Seguridad Ciudadana.",
+  "datos": [
+   "Depende de la Comisaría General de Seguridad Ciudadana",
+   "Orden público: prevenir, mantener y restablecer",
+   "Las coordina la Jefatura de Unidades de Intervención Policial"
+  ],
+  "cita": "Le corresponde la prevención, mantenimiento y restablecimiento del orden público. Coordina, supervisa y controla las Unidades de Intervención Policial",
+  "subrayado": "la prevención, mantenimiento y restablecimiento del orden público",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "7",
+  "referencia": "Art. 7 · Orden INT/859/2023",
+  "ley_larga": "Artículo 7 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "geo",
+  "unidad": "GEO · Operaciones Especiales",
+  "gancho": "¿Qué hace el GEO cuando todo se complica?",
+  "explicacion": "El Grupo Especial de Operaciones interviene en situaciones que exigen una cualificación especial. Sobre todo las de carácter terrorista, y las que suponen un grave riesgo para la vida y los bienes de las personas. Él mismo forma y selecciona a su personal.",
+  "datos": [
+   "Sede del GEO: Guadalajara",
+   "Responsable de formar y seleccionar a su personal",
+   "Coordina operativamente sus distintas bases"
+  ],
+  "cita": "Con la misión de intervenir en situaciones cuya ejecución requiera una especial cualificación, particularmente de carácter terrorista, y aquellas otras que entrañen grave riesgo para la vida y bienes de las personas",
+  "subrayado": "intervenir en situaciones cuya ejecución requiera una especial cualificación",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "4",
+  "referencia": "Art. 4 · Orden INT/859/2023",
+  "ley_larga": "Artículo 4 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "guias-caninos",
+  "unidad": "Guías Caninos",
+  "gancho": "¿Cómo trabajan los perros policía?",
+  "explicacion": "Guías Caninos dirige técnicamente los servicios en los que participan unidades caninas. Y asesora en la selección, el adiestramiento y el cuidado de los perros. Forma parte de la Jefatura de Unidades Especiales.",
+  "datos": [
+   "Depende de la Jefatura de Unidades Especiales",
+   "Dirige los servicios con unidades caninas",
+   "Asesora en selección, adiestramiento y cuidado"
+  ],
+  "cita": "Guías Caninos. Se encarga de la dirección técnica de los servicios en los que participen unidades caninas, así como de la asesoría en los procesos de selección, adiestramiento y cuidado de perros.",
+  "subrayado": "la dirección técnica de los servicios en los que participen unidades caninas",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "7",
+  "referencia": "Art. 7 · Orden INT/859/2023",
+  "ley_larga": "Artículo 7 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "unidad-aerea",
+  "unidad": "Unidad Aérea de la Policía",
+  "gancho": "¿Tiene la Policía helicópteros y drones?",
+  "explicacion": "La Unidad Aérea tiene un área que explota los medios aéreos, tripulados y no tripulados, los controla y los mantiene, y forma al personal. Otra área gestiona la seguridad en los aeropuertos y ejerce como policía de aviación civil.",
+  "datos": [
+   "Medios aéreos tripulados y no tripulados",
+   "Área de Seguridad y Protección Aérea",
+   "Policía de aviación civil"
+  ],
+  "cita": "Responsable de la explotación integral de los medios aéreos, tripulados y no tripulados, del control y mantenimiento de los mismos y de la formación técnica específica del personal",
+  "subrayado": "la explotación integral de los medios aéreos, tripulados y no tripulados",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "4",
+  "referencia": "Art. 4 · Orden INT/859/2023",
+  "ley_larga": "Artículo 4 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "ciber",
+  "unidad": "Unidad de Ciberdelincuencia",
+  "gancho": "¿Quién persigue los delitos en internet?",
+  "explicacion": "La Unidad Central de Ciberdelincuencia investiga y persigue, en España y fuera de ella, los delitos en los que las nuevas tecnologías son el instrumento fundamental. Además, es el Centro de Prevención y Respuesta E-Crime de la Policía Nacional.",
+  "datos": [
+   "Depende de la Comisaría General de Policía Judicial",
+   "Es el Centro de Prevención y Respuesta E-Crime",
+   "Incluye la Brigada Central de Investigación Tecnológica"
+  ],
+  "cita": "Le corresponde la investigación y persecución… de las actividades delictivas en las que el uso de las nuevas tecnologías o sistemas de información supongan el instrumento o medio fundamental de comisión",
+  "subrayado": "las actividades delictivas en las que el uso de las nuevas tecnologías o sistemas de información supongan el instrumento o medio fundamental de comisión",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "6",
+  "referencia": "Art. 6 · Orden INT/859/2023",
+  "ley_larga": "Artículo 6 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "caballeria",
+  "unidad": "Caballería de la Policía",
+  "gancho": "¿Para qué tiene caballos la Policía?",
+  "explicacion": "La Caballería dirige técnicamente a las unidades montadas. Lo hace en los servicios y actos de protocolo o representación en los que participan. Además asesora en la gestión y administración de su equipamiento y de las cuadras.",
+  "datos": [
+   "Depende de la Jefatura de Unidades Especiales",
+   "Dirección técnica de las unidades montadas",
+   "Asesora en equipamiento y estabulación"
+  ],
+  "cita": "Caballería. Le compete la dirección técnica de las unidades montadas en los servicios y actos de protocolo o representación en los que participen.",
+  "subrayado": "la dirección técnica de las unidades montadas",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "7",
+  "referencia": "Art. 7 · Orden INT/859/2023",
+  "ley_larga": "Artículo 7 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "cientifica",
+  "unidad": "Policía Científica · Escena",
+  "gancho": "¿Quién analiza la escena de un crimen?",
+  "explicacion": "En Policía Científica, la Unidad Central de Investigación en la Escena del Delito realiza las inspecciones oculares técnico policiales en la escena del crimen y coordina esa labor en toda España. También se ocupa de la reseña fotográfica y elabora informes periciales.",
+  "datos": [
+   "Depende de la Comisaría General de Policía Científica",
+   "Hace las inspecciones oculares en la escena del crimen",
+   "Elabora informes periciales de interés policial y judicial"
+  ],
+  "cita": "Le corresponde la realización de inspecciones oculares técnico policiales en la escena del crimen y su coordinación nacional, la reseña fotográfica, la tecnología y tratamiento de la imagen.",
+  "subrayado": "inspecciones oculares técnico policiales en la escena del crimen",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "9",
+  "referencia": "Art. 9 · Orden INT/859/2023",
+  "ley_larga": "Artículo 9 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "ufam",
+  "unidad": "UFAM · Familia y Mujer",
+  "gancho": "¿Quién atiende la violencia de género?",
+  "explicacion": "La Unidad Central de Atención a la Familia y Mujer investiga los delitos de violencia de género, doméstica y sexual, sea cual sea la relación entre la víctima y el autor. Coordina la protección de las víctimas y es el referente policial en materia de menores.",
+  "datos": [
+   "Depende de la Comisaría General de Policía Judicial",
+   "Violencia de género, doméstica y sexual",
+   "Referente policial en materia de menores"
+  ],
+  "cita": "Le corresponde la investigación y persecución de las infracciones penales en el ámbito de la violencia de género y doméstica, así como de la sexual, con independencia de la relación entre la víctima y autor.",
+  "subrayado": "la violencia de género y doméstica, así como de la sexual",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "6",
+  "referencia": "Art. 6 · Orden INT/859/2023",
+  "ley_larga": "Artículo 6 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "udyco",
+  "unidad": "UDYCO · Droga y Crimen Organizado",
+  "gancho": "¿Quién persigue el narcotráfico?",
+  "explicacion": "La Unidad Central de Droga y Crimen Organizado investiga y persigue los delitos de tráfico de drogas y de crimen organizado, de ámbito nacional e internacional. Coordina a las unidades territoriales y les da apoyo técnico.",
+  "datos": [
+   "Depende de la Comisaría General de Policía Judicial",
+   "Brigada Central de Estupefacientes",
+   "Brigada Central de Crimen Organizado"
+  ],
+  "cita": "Le corresponde la investigación y persecución de las actividades delictivas, de ámbito nacional e internacional, relacionadas con el tráfico de drogas y el crimen organizado",
+  "subrayado": "el tráfico de drogas y el crimen organizado",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "6",
+  "referencia": "Art. 6 · Orden INT/859/2023",
+  "ley_larga": "Artículo 6 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "proteccion",
+  "unidad": "Unidad Central de Protección",
+  "gancho": "¿Quién protege a las altas personalidades?",
+  "explicacion": "La Unidad Central de Protección organiza y ejecuta la protección de las altas personalidades nacionales y extranjeras, y de otras personas que se determinen. También protege edificios e instalaciones que lo requieran.",
+  "datos": [
+   "Depende de la Comisaría General de Seguridad Ciudadana",
+   "Incluye la Brigada Central de Escoltas",
+   "Protege a testigos protegidos y delegaciones extranjeras"
+  ],
+  "cita": "Le compete la organización y ejecución de los servicios de protección de las altas personalidades nacionales y extranjeras y de aquellas otras personas que se determinen",
+  "subrayado": "la organización y ejecución de los servicios de protección de las altas personalidades",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "7",
+  "referencia": "Art. 7 · Orden INT/859/2023",
+  "ley_larga": "Artículo 7 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "fronteras",
+  "unidad": "Unidad Central de Fronteras",
+  "gancho": "¿Quién controla quién entra en España?",
+  "explicacion": "La Unidad Central de Fronteras gestiona, coordina y controla la entrada y salida de españoles y extranjeros del territorio nacional y el régimen de fronteras. Coordina las funciones de la Policía Nacional en los puestos fronterizos.",
+  "datos": [
+   "Depende de la Comisaría General de Extranjería y Fronteras",
+   "Controla la entrada y salida del territorio nacional",
+   "Coordina las funciones en los puestos fronterizos"
+  ],
+  "cita": "Le corresponde realizar las funciones de gestión, coordinación y control relativas a la entrada y salida de españoles y extranjeros del territorio nacional y el régimen de fronteras",
+  "subrayado": "la entrada y salida de españoles y extranjeros del territorio nacional",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "8",
+  "referencia": "Art. 8 · Orden INT/859/2023",
+  "ley_larga": "Artículo 8 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "upr",
+  "unidad": "UPR · Prevención y Reacción",
+  "gancho": "¿Qué es la UPR de la Policía Nacional?",
+  "explicacion": "Las Unidades de Prevención y Reacción previenen la delincuencia. También mantienen y restablecen el orden y la seguridad ciudadana, según sus capacidades operativas, en las situaciones que se determinen. Dependen de la Jefatura de Unidades Especiales.",
+  "datos": [
+   "Dependen de la Jefatura de Unidades Especiales",
+   "Misión: prevenir la delincuencia",
+   "Mantienen y restablecen el orden y la seguridad ciudadana"
+  ],
+  "cita": "Unidades de Prevención y Reacción. Le compete la prevención de la delincuencia, así como el mantenimiento y restablecimiento del orden y la seguridad ciudadana, de acuerdo con sus capacidades operativas",
+  "subrayado": "la prevención de la delincuencia",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "7",
+  "referencia": "Art. 7 · Orden INT/859/2023",
+  "ley_larga": "Artículo 7 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "brigada-movil",
+  "unidad": "Brigada Móvil · Transporte",
+  "gancho": "¿Quién vigila trenes y autobuses?",
+  "explicacion": "La Brigada Móvil, Policía en el Transporte, ejerce las competencias propias de la Policía Nacional en los medios de transporte colectivo de viajeros. Forma parte de la Jefatura de Unidades Especiales.",
+  "datos": [
+   "Depende de la Jefatura de Unidades Especiales",
+   "Actúa en el transporte colectivo de viajeros",
+   "Ejerce las competencias de la Policía Nacional"
+  ],
+  "cita": "Brigada Móvil-Policía en el Transporte. Desempeña las competencias propias de la Policía Nacional en los medios de transporte colectivo de viajeros.",
+  "subrayado": "los medios de transporte colectivo de viajeros",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "7",
+  "referencia": "Art. 7 · Orden INT/859/2023",
+  "ley_larga": "Artículo 7 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "subsuelo",
+  "unidad": "Subsuelo y Protección Ambiental",
+  "gancho": "¿Quién trabaja bajo tierra en la Policía?",
+  "explicacion": "Subsuelo y Protección Ambiental dirige los servicios de sus unidades y elabora informes y estudios de seguridad. Colabora con otras unidades en trabajos en espacios confinados o en altura. También se implica en la protección ambiental de ese entorno.",
+  "datos": [
+   "Depende de la Jefatura de Unidades Especiales",
+   "Elabora informes y estudios de seguridad",
+   "Trabajos en espacios confinados o en altura"
+  ],
+  "cita": "Subsuelo y Protección Ambiental. Le corresponde la dirección técnica de los servicios en los que participen dichas unidades. Elabora informes y estudios de seguridad.",
+  "subrayado": "Elabora informes y estudios de seguridad",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "7",
+  "referencia": "Art. 7 · Orden INT/859/2023",
+  "ley_larga": "Artículo 7 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "udev",
+  "unidad": "UDEV · Delincuencia Especializada",
+  "gancho": "¿Quién investiga los delitos más graves?",
+  "explicacion": "La Unidad Central de Delincuencia Especializada y Violenta investiga delitos contra las personas y contra el patrimonio, en España y fuera de ella. Se ocupa también del patrimonio histórico artístico, el medio ambiente y la vigilancia del juego.",
+  "datos": [
+   "Depende de la Comisaría General de Policía Judicial",
+   "Delitos contra las personas y el patrimonio",
+   "Vigila e inspecciona el juego"
+  ],
+  "cita": "Le corresponde la investigación y persecución de las actividades delictivas, tanto de ámbito nacional como internacional, en lo concerniente a los delitos contra las personas y contra el patrimonio",
+  "subrayado": "los delitos contra las personas y contra el patrimonio",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "6",
+  "referencia": "Art. 6 · Orden INT/859/2023",
+  "ley_larga": "Artículo 6 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ },
+ {
+  "id": "asuntos-internos",
+  "unidad": "Unidad de Asuntos Internos",
+  "gancho": "¿Quién investiga a los propios policías?",
+  "explicacion": "La Unidad de Asuntos Internos investiga y persigue las conductas que puedan ser delito y también las contrarias a la ética profesional. Se trata de las del personal al servicio de la Policía Nacional.",
+  "datos": [
+   "Investiga posibles infracciones penales",
+   "Investiga conductas contrarias a la ética profesional",
+   "Afecta al personal al servicio de la Policía Nacional"
+  ],
+  "cita": "Le compete la investigación y persecución de aquellas conductas susceptibles de constituir infracción penal y aquellas otras contrarias a la ética profesional del personal al servicio de la Policía Nacional.",
+  "subrayado": "contrarias a la ética profesional del personal al servicio de la Policía Nacional",
+  "ley_id": "orden_int_859_2023",
+  "articulo_num": "4",
+  "referencia": "Art. 4 · Orden INT/859/2023",
+  "ley_larga": "Artículo 4 de la Orden INT/859/2023, de estructura orgánica de la Dirección General de la Policía"
+ }
+]

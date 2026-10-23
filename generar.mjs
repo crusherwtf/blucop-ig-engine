@@ -24,7 +24,7 @@ import * as T from './plantillas.mjs';
 import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_TRAMPA,
   reelDuelo, lineaDeTiempoDuelo, textosVozDuelo, reelDato, lineaDeTiempoDato, prepararDato,
   reelNumero, lineaDeTiempoNumero, textoVozPreguntaVF, textoVozRevelacionVF,
-  reelConcepto, lineaDeTiempoConcepto, reelQueEs, lineaDeTiempoQueEs, reelDuda, lineaDeTiempoDuda } from './plantillas-reel.mjs';
+  reelConcepto, lineaDeTiempoConcepto, reelQueEs, lineaDeTiempoQueEs, reelDuda, lineaDeTiempoDuda, reelDentro, lineaDeTiempoDentro } from './plantillas-reel.mjs';
 import { DUELOS } from './duelos.mjs';
 // Banco de «El concepto del día»: citas LITERALES de ley_articulos (BOE), validadas con
 // `node validar-conceptos.mjs` antes de entrar en el repo.
@@ -33,6 +33,9 @@ const CONCEPTOS = JSON.parse(readFileSync(new URL('./conceptos.json', import.met
 const QUE_ES = JSON.parse(readFileSync(new URL('./que-es.json', import.meta.url), 'utf8'));
 // Banco de «La duda del opositor»: dudas reales con respuesta y cita LITERAL (validar-dudas.mjs).
 const DUDAS = JSON.parse(readFileSync(new URL('./dudas.json', import.meta.url), 'utf8'));
+// Banco de «La policía por dentro»: una unidad por pieza, citas de la Orden INT/859/2023
+// (validar-dentro.mjs) e ilustraciones en marca/policia-dentro/<id>.webp.
+const DENTRO = JSON.parse(readFileSync(new URL('./dentro.json', import.meta.url), 'utf8'));
 import { DATOS_OPOSICION } from './datos_oposicion.mjs';
 import { sintetizarVoz, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
 import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO, FRASES_MOTIVACION } from './copys.mjs';
@@ -53,7 +56,7 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 //   J  reel_psico  psicotécnico contrarreloj (pasó aquí el 2026-10-10 desde la tarde)
 //   V  reel_duda   «La duda del opositor» (desde 2026-10-23)
 //   S  reel_que_es «¿Sabrías decir qué…?» (desde 2026-10-23; antes repaso_tema)
-//   D  reel        pregunta oficial animada (sin anuncios desde 2026-10-23)
+//   D  reel_dentro «La policía por dentro» (desde 2026-10-23; antes reel de pregunta)
 //
 // 2026-10-10 (decisión del usuario): la TARDE es DIARIA y alterna dos reels, ver `tarde` más
 // abajo: «NO LO CONFUNDAS» (reel_duelo, banco: duelos.mjs) y «EL NÚMERO» (reel_numero, una cifra
@@ -69,7 +72,8 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 // Laboratorio; sustituye al reel_trampa del miércoles (24-40 de alcance), que sigue forzable.
 // Martes y viernes: «La duda del opositor» (reel_duda), el formato que más se ve en TikTok en el
 // nicho (análisis de cuentas ajenas del 23-oct: dudas reales respondidas, 130K-800K).
-const TIPO_POR_DIA = { 1: 'reel', 2: 'reel_duda', 3: 'reel_que_es', 4: 'reel_psico', 5: 'reel_duda', 6: 'reel_que_es', 0: 'reel' };
+// Domingo: «La policía por dentro» (reel_dentro), unidades y la Escuela de Ávila (mismo análisis).
+const TIPO_POR_DIA = { 1: 'reel', 2: 'reel_duda', 3: 'reel_que_es', 4: 'reel_psico', 5: 'reel_duda', 6: 'reel_que_es', 0: 'reel_dentro' };
 
 // Los tipos antiguos (sabias, psico, esquema, concepto, tres_claves, motivacion, reto…)
 // siguen existiendo y se pueden forzar a mano (`node generar.mjs sabias`), pero ya no
@@ -752,6 +756,42 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
     portada_ms: Math.round(tl.tPortada * 1000),
     respuesta_correcta: tx.letraOk, con_voz: !!vozIntro, duelo: d.id, tema: d.tema, izquierda: swap ? 'b' : 'a',
     caption: montarCaption(elegir(GANCHOS.reel_duelo, rng), `🧠 Tema ${d.tema} · ${d.norma}`) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'reel_dentro') {
+  // «LA POLICÍA POR DENTRO»: una unidad o centro por reel (ver plantillas-reel.mjs).
+  let libres = DENTRO.filter(x => !(estado.usados_dentro ?? []).includes(x.id));
+  if (!libres.length) { estado.usados_dentro = []; libres = [...DENTRO]; }   // agotado: se reinicia
+  const p = DENTRO.find(x => x.id === process.env.IG_DENTRO_ID) ?? libres[0];
+  if (!process.env.IG_DENTRO_ID) estado.usados_dentro = [...(estado.usados_dentro ?? []), p.id];
+  const img = 'data:image/webp;base64,' + readFileSync(path.join(RAIZ, 'marca', 'policia-dentro', `${p.id}.webp`)).toString('base64');
+  const OPC_VOZ = { rate: '+12%' };
+  const voz1 = sintetizarVoz(p.gancho, path.join(dir, 'voz-gancho.mp3'), OPC_VOZ);
+  const voz2 = voz1 ? sintetizarVoz(p.explicacion, path.join(dir, 'voz-explicacion.mp3'), OPC_VOZ) : null;
+  const dur = f => (f ? duracionAudio(f) : 0);
+  const tl = lineaDeTiempoDentro({ d1: dur(voz1), d2: dur(voz2), p });
+  const frames = await capturarFotogramas(reelDentro({ ...p, img }, tl), { duracion: tl.duracion, fps: 24, dir });
+  const pistas = [
+    { fichero: audio('whoosh.mp3'), t: tl.tTitulo, volumen: 0.5 },
+    ...tl.tDatos.map(t => ({ fichero: audio('pop.mp3'), t, volumen: 0.7 })),
+    { fichero: audio('whoosh.mp3'), t: tl.tCita, volumen: 0.4 },
+  ];
+  if (voz1) pistas.push({ fichero: voz1, t: tl.tVoz1, volumen: 1 });
+  if (voz2) pistas.push({ fichero: voz2, t: tl.tVoz2, volumen: 1 });
+  const musica = estado.reel_idx % 2 === 0
+    ? { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.14 }
+    : { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.14 };
+  montarReel({ dirFrames: frames, fps: 24, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica, pistas,
+    vozRango: voz1 ? [tl.tVoz1, tl.tCita] : null });
+  const caption = [
+    `${p.gancho} 👮`,
+    p.explicacion,
+    p.datos.map((d, k) => `${k + 1}️⃣ ${d}`).join('\n'),
+    `📖 ${p.ley_larga}.`,
+    '💬 ¿Qué unidad quieres que te enseñemos la próxima vez? Dínoslo en comentarios.',
+    bloqueFinal,
+  ].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000),
+    con_voz: !!voz1, dentro: p.id, caption });
 
 } else if (tipo === 'reel_duda') {
   // «LA DUDA DEL OPOSITOR»: el formato que más se ve en TikTok en el nicho (ver plantillas-reel.mjs).

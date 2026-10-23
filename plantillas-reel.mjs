@@ -967,3 +967,90 @@ ${JS_UTIL}
   window.__setT(0);
 </script></body></html>`;
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Reel «LA POLICÍA POR DENTRO» (desde 2026-10-23). También sale de lo que más se ve en TikTok
+// en el nicho: «Descubre los vehículos de la UIP», «el GOIT y su furgón», «así es la Escuela de
+// Ávila» (124K-360K). Una unidad o centro por reel: ilustración a sangre con un zoom lento, el
+// gancho leído, el nombre de la unidad, tres datos que se clavan sobre la imagen mientras la voz
+// explica (con subtítulos) y la cita literal de la Orden al final. Banco: dentro.json; imágenes
+// en marca/policia-dentro/ (tools/policia-dentro/generar.sh, gratis en local).
+// ═══════════════════════════════════════════════════════════════════════════
+export function lineaDeTiempoDentro({ d1 = 0, d2 = 0, p }) {
+  const tVoz1 = 0.5;
+  const dur1 = d1 || Math.max(2, p.gancho.length / 14);
+  const tTitulo = tVoz1 + dur1 + 0.1;
+  const tVoz2 = tTitulo + 0.6;
+  const dur2 = d2 || Math.max(9, p.explicacion.length / 15);
+  const trozos = trocearSubtitulos(p.explicacion);
+  const total = trozos.reduce((s, t) => s + t.length + 1, 0);
+  let acum = 0;
+  const tTrozos = trozos.map(t => { const ti = tVoz2 + (acum / total) * dur2; acum += t.length + 1; return Math.round(ti * 100) / 100; });
+  const tDatos = [0.12, 0.42, 0.72].map(f => Math.round((tVoz2 + f * dur2) * 100) / 100);
+  const tCita = tVoz2 + dur2 + 0.35;
+  return { tVoz1, tTitulo, tVoz2, tTrozos, tDatos, tCita, duracion: Math.round((tCita + 4.8) * 10) / 10, tPortada: tTitulo + 0.6 };
+}
+
+export function reelDentro(p, tl) {
+  const trozos = trocearSubtitulos(p.explicacion);
+  const i = p.cita.indexOf(p.subrayado);
+  const cita = escaparHtml(p.cita.slice(0, i)) + `<mark>${escaparHtml(p.subrayado)}</mark>` + escaparHtml(p.cita.slice(i + p.subrayado.length));
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  @font-face { font-family:"Playfair Display"; src:url(${SERIF}) format("truetype"); font-weight:400 900; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; }
+  body { font-family:"Inter", -apple-system, "Helvetica Neue", "Noto Sans", sans-serif; color:#fff; background:#060B16; position:relative; }
+  .anim { opacity:0; will-change:transform, opacity; }
+  .foto { position:absolute; left:0; top:0; width:1080px; height:1240px; overflow:hidden; }
+  .foto img { position:absolute; left:0; top:0; width:1080px; height:1350px; object-fit:cover; transform-origin:50% 40%; }
+  .foto:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,11,22,.55) 0%, rgba(6,11,22,0) 22%, rgba(6,11,22,0) 58%, #060B16 100%); }
+  .kicker { position:absolute; left:72px; top:190px; display:flex; align-items:center; gap:12px; font-size:27px; font-weight:800; letter-spacing:3px; color:#DCE7FF; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+  .kicker img { width:38px; height:38px; object-fit:contain; }
+  .gancho { position:absolute; left:72px; right:72px; top:270px; font-size:76px; font-weight:900; line-height:1.08; letter-spacing:-1px; text-shadow:0 4px 24px rgba(0,0,0,.75); }
+  .titulo { position:absolute; left:72px; right:72px; top:1010px; font-size:74px; font-weight:900; line-height:1.05; letter-spacing:-1.5px; }
+  .titulo span { display:block; width:120px; height:8px; border-radius:4px; background:#3B82F6; margin-bottom:22px; }
+  .dato { position:absolute; left:72px; max-width:820px; padding:18px 26px; border-radius:20px; background:rgba(8,16,34,.86); border:2px solid rgba(96,165,250,.55);
+    font-size:34px; font-weight:800; line-height:1.2; box-shadow:0 14px 40px rgba(0,0,0,.45); }
+  .dato b { color:#60A5FA; margin-right:10px; }
+  #dt0 { top:440px; } #dt1 { top:580px; } #dt2 { top:720px; }
+  .subs { position:absolute; left:70px; right:70px; top:1250px; height:250px; }
+  .sub { position:absolute; left:0; right:0; text-align:center; font-size:62px; font-weight:900; line-height:1.15; text-shadow:0 4px 0 rgba(0,0,0,.55); }
+  .cita { position:absolute; left:72px; right:72px; top:1180px; background:#121A28; border:2px solid #1E2838; border-radius:34px; padding:40px 46px; }
+  .cita .k { font-size:24px; font-weight:800; letter-spacing:4px; color:#60A5FA; margin-bottom:16px; }
+  .cita .t { font-family:"Playfair Display", Georgia, serif; font-size:42px; line-height:1.3; color:#F5F7FB; max-height:290px; overflow:hidden; }
+  .cita mark { background:none; color:inherit; box-shadow: inset 0 -8px 0 rgba(59,130,246,.75); }
+  .cita .r { margin-top:16px; font-size:24px; color:#8A93A6; font-weight:600; }
+  .cta { position:absolute; left:0; right:0; top:1560px; text-align:center; font-size:36px; font-weight:800; color:#AFC6F5; }
+</style></head><body>
+  <div class="foto"><img id="img" src="${p.img}"></div>
+  <div class="kicker anim" id="kick"><img src="${LOGO}">LA POLICÍA POR DENTRO</div>
+  <div class="gancho anim" id="gan">${escaparHtml(p.gancho)}</div>
+  ${p.datos.map((d, k) => `<div class="dato anim" id="dt${k}"><b>${k + 1}</b>${escaparHtml(d)}</div>`).join('')}
+  <div class="titulo anim" id="tit"><span></span>${escaparHtml(p.unidad)}</div>
+  <div class="subs">${trozos.map((t, k) => `<div class="sub anim" id="s${k}">${escaparHtml(t)}</div>`).join('')}</div>
+  <div class="cita anim" id="cita"><div class="k">LO QUE DICE LA NORMA</div><div class="t" id="ct">${cita}</div><div class="r">${escaparHtml(p.referencia)}</div></div>
+  <div class="cta anim" id="cta">¿Qué unidad quieres ver? Comenta 👇</div>
+<script>
+${JS_UTIL}
+  ajustar($('gan'), 76, 54); ajustar($('ct'), 42, 30);
+  document.querySelectorAll('.dato').forEach(d => ajustarAncho(d, 936, 34, 26));
+  const TL = ${JSON.stringify(tl)}, N = ${trozos.length};
+  window.__setT = t => {
+    // Zoom lento de 1 a 1,12 en todo el reel (tipo «Ken Burns»): la imagen nunca está quieta.
+    $('img').style.transform = 'scale(' + (1 + 0.12 * clamp(t / TL.duracion, 0, 1)) + ')';
+    entra($('kick'), t, 0.1, 0.5, 0, -16);
+    // El gancho se va cuando entra el nombre de la unidad; los datos ocupan su sitio.
+    const g = $('gan'); entra(g, t, 0.25, 0.5, 0, 30); if (t > TL.tTitulo) g.style.opacity = 1 - prog(t, TL.tTitulo, 0.35);
+    entra($('tit'), t, TL.tTitulo, 0.55, 0, 40);
+    for (let k = 0; k < 3; k++) entra($('dt' + k), t, TL.tDatos[k], 0.45, -80, 0);
+    for (let k = 0; k < N; k++) {
+      const el = $('s' + k); const ini = TL.tTrozos[k], fin = k < N - 1 ? TL.tTrozos[k + 1] : TL.tCita;
+      const p = prog(t, ini, 0.16); el.style.opacity = t >= ini && t < fin ? p : 0; el.style.transform = 'translateY(' + ((1 - p) * 20) + 'px)';
+    }
+    const pc = prog(t, TL.tCita, 0.5); $('cita').style.opacity = pc; $('cita').style.transform = 'translateY(' + ((1 - pc) * 50) + 'px)';
+    if (t > TL.tCita) $('tit').style.opacity = 1 - pc;
+    entra($('cta'), t, TL.tCita + 0.8, 0.5, 0, 20);
+  };
+  window.__setT(0);
+</script></body></html>`;
+}
