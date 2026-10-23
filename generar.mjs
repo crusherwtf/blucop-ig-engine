@@ -2,8 +2,9 @@
 // real de Supabase, renderiza las imágenes (Playwright) y deja todo en cola/.
 //
 //   node generar.mjs                → tipo automático para hoy
-//   node generar.mjs pregunta       → fuerza un tipo. Calendario actual: reel, reel_trampa,
-//                                     reel_psico, test_5, repaso_tema, reel_anuncio y, por la tarde,
+//   node generar.mjs pregunta       → fuerza un tipo. Calendario actual: reel, reel_que_es,
+//                                     reel_psico y, en su franja, reel_concepto. Forzables:
+//                                     reel_trampa, test_5, repaso_tema, reel_anuncio y, por la tarde,
 //                                     reel_duelo / reel_numero. Forzables: reel_dato (fuera del
 //                                     calendario desde 2026-10-10) y datos (carrusel antiguo).
 //   node generar.mjs tarde          → pseudo-tipo de la franja de tarde: reel_duelo (día par) o
@@ -23,11 +24,13 @@ import * as T from './plantillas.mjs';
 import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_TRAMPA,
   reelDuelo, lineaDeTiempoDuelo, textosVozDuelo, reelDato, lineaDeTiempoDato, prepararDato,
   reelNumero, lineaDeTiempoNumero, textoVozPreguntaVF, textoVozRevelacionVF,
-  reelConcepto, lineaDeTiempoConcepto } from './plantillas-reel.mjs';
+  reelConcepto, lineaDeTiempoConcepto, reelQueEs, lineaDeTiempoQueEs } from './plantillas-reel.mjs';
 import { DUELOS } from './duelos.mjs';
 // Banco de «El concepto del día»: citas LITERALES de ley_articulos (BOE), validadas con
 // `node validar-conceptos.mjs` antes de entrar en el repo.
 const CONCEPTOS = JSON.parse(readFileSync(new URL('./conceptos.json', import.meta.url), 'utf8'));
+// Banco de «¿Sabrías decir qué…?»: sale del Laboratorio de la web con tools/extraer-que-es.mts.
+const QUE_ES = JSON.parse(readFileSync(new URL('./que-es.json', import.meta.url), 'utf8'));
 import { DATOS_OPOSICION } from './datos_oposicion.mjs';
 import { sintetizarVoz, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
 import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO, FRASES_MOTIVACION } from './copys.mjs';
@@ -43,12 +46,11 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 // DM y guardados; los hashtags ya casi no reparten.
 //
 //   L  reel        pregunta oficial ANIMADA: cronómetro, voz, música, respuesta y por qué
-//   M  test_5      carrusel "¿Aprobarías hoy?": 5 oficiales + soluciones (8 slides)
-//   X  reel_trampa pregunta oficial con la palabra trampa (NO/EXCEPTO) marcada
-//   X  reel_trampa pregunta oficial con la palabra trampa (NO/EXCEPTO) marcada
+//   M  reel        pregunta oficial animada (desde 2026-10-23; antes el carrusel test_5)
+//   X  reel_que_es «¿Sabrías decir qué…?» (desde 2026-10-23; antes reel_trampa)
 //   J  reel_psico  psicotécnico contrarreloj (pasó aquí el 2026-10-10 desde la tarde)
 //   V  reel        pregunta oficial animada
-//   S  repaso_tema carrusel "Tema X en 6 claves" (8 slides, una clave por slide)
+//   S  reel_que_es «¿Sabrías decir qué…?» (desde 2026-10-23; antes repaso_tema)
 //   D  reel        pregunta oficial animada (1 de cada 5 reels de pregunta sigue siendo un anuncio)
 //
 // 2026-10-10 (decisión del usuario): la TARDE es DIARIA y alterna dos reels, ver `tarde` más
@@ -61,7 +63,9 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 // 2026-10-23 (análisis de 30 días): los carruseles test_5 y repaso_tema se quedaban en 6-22 de
 // alcance con 0 guardados, frente a 50-160 del reel de pregunta → martes y sábado pasan a reel.
 // Siguen siendo forzables a mano. «El concepto del día» va en su propia franja (serie-concepto.mjs).
-const TIPO_POR_DIA = { 1: 'reel', 2: 'reel', 3: 'reel_trampa', 4: 'reel_psico', 5: 'reel', 6: 'reel', 0: 'reel' };
+// Miércoles y sábado: «¿Sabrías decir qué…?» (reel_que_es), quiz visual con las ilustraciones del
+// Laboratorio; sustituye al reel_trampa del miércoles (24-40 de alcance), que sigue forzable.
+const TIPO_POR_DIA = { 1: 'reel', 2: 'reel', 3: 'reel_que_es', 4: 'reel_psico', 5: 'reel', 6: 'reel_que_es', 0: 'reel' };
 
 // Los tipos antiguos (sabias, psico, esquema, concepto, tres_claves, motivacion, reto…)
 // siguen existiendo y se pueden forzar a mano (`node generar.mjs sabias`), pero ya no
@@ -744,6 +748,38 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
     portada_ms: Math.round(tl.tPortada * 1000),
     respuesta_correcta: tx.letraOk, con_voz: !!vozIntro, duelo: d.id, tema: d.tema, izquierda: swap ? 'b' : 'a',
     caption: montarCaption(elegir(GANCHOS.reel_duelo, rng), `🧠 Tema ${d.tema} · ${d.norma}`) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'reel_que_es') {
+  // «¿SABRÍAS DECIR QUÉ…?»: quiz visual con las ilustraciones del Laboratorio (ver plantillas-reel.mjs).
+  let libres = QUE_ES.filter(x => !(estado.usados_que_es ?? []).includes(x.id));
+  if (!libres.length) { estado.usados_que_es = []; libres = [...QUE_ES]; }   // agotado: se reinicia
+  const q = QUE_ES.find(x => x.id === process.env.IG_QUE_ES_ID) ?? libres[0];
+  if (!process.env.IG_QUE_ES_ID) estado.usados_que_es = [...(estado.usados_que_es ?? []), q.id];
+  const res = await fetch(q.imagen);
+  if (!res.ok) throw new Error(`imagen ${q.imagen}: ${res.status}`);
+  const img = 'data:image/webp;base64,' + Buffer.from(await res.arrayBuffer()).toString('base64');
+  const tl = lineaDeTiempoQueEs({ cronometro: 5, revelacion: q.revelacion });
+  const frames = await capturarFotogramas(reelQueEs({ ...q, img }, tl), { duracion: tl.duracion, fps: 24, dir });
+  const pistas = [
+    { fichero: audio('whoosh.mp3'), t: tl.tImagen, volumen: 0.4 },
+    ...tl.tOpciones.map(t => ({ fichero: audio('pop.mp3'), t, volumen: 0.8 })),
+    ...Array.from({ length: tl.cronometro }, (_, k) => ({ fichero: audio('tap.mp3'), t: tl.tCrono + k, volumen: k >= tl.cronometro - 3 ? 1 : 0.45 })),
+    { fichero: audio('correct_answer.mp3'), t: tl.tRespuesta, volumen: 0.8 },
+  ];
+  const musica = estado.reel_idx % 2 === 0
+    ? { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.15 }
+    : { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.15 };
+  montarReel({ dirFrames: frames, fps: 24, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica, pistas });
+  const caption = [
+    q.titular,
+    // En los autores la pista ES el titular de la idea: no se repite.
+    ...(q.titular.includes(q.pista.replace(/[«»]/g, '')) ? [] : [`🔎 ${q.pista}`]),
+    '💬 Comenta tu letra (A, B o C) y mándaselo a quien esté opositando contigo.',
+    `📚 Esta y más, ilustradas, en el Laboratorio de BluCop (${q.kicker.split(' · ')[0].toLowerCase().replace('tema', 'Tema')}).`,
+    bloqueFinal,
+  ].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000),
+    con_voz: false, que_es: q.id, serie: q.serie, respuesta_correcta: 'ABC'[q.correcta], caption });
 
 } else if (tipo === 'reel_concepto') {
   // «EL CONCEPTO DEL DÍA»: la pieza que más reparte de la cuenta (ver plantillas-reel.mjs).

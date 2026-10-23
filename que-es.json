@@ -1,0 +1,2093 @@
+[
+ {
+  "id": "armas-pistola9",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/pistola9.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Pistola semiautomática. Calibre 9 milímetros, cañón de 11 centímetros.",
+  "opciones": [
+   "2.ª · Largas de vigilancia y largas rayadas",
+   "1.ª · Armas de fuego cortas",
+   "3.ª · Deportivas .22, escopetas y aire comprimido potente"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 1.ª: «Armas de fuego cortas: Comprende las pistolas y revólveres.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: pistola semiautomática?"
+ },
+ {
+  "id": "ciber-virus",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/virus.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Con huésped y con interacción. Dañar y replicarse adhiriéndose a otros ficheros o programas.",
+  "opciones": [
+   "Gusano (worm)",
+   "Virus",
+   "Troyano (trojan)"
+  ],
+  "correcta": 1,
+  "revelacion": "Altera el funcionamiento del equipo sin permiso del usuario, se propaga con interacción humana (ejecutar un archivo, abrir un adjunto, conectar una memoria) y necesita un huésped al que adherirse para activarse.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-aldea-global",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/aldea-global.webp",
+  "kicker": "TEMA 28 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La aldea global",
+  "opciones": [
+   "Marshall McLuhan",
+   "Saskia Sassen",
+   "Vladímir Vernadski"
+  ],
+  "correcta": 0,
+  "revelacion": "El teórico canadiense de la comunicación Marshall McLuhan acuñó la expresión «aldea global» en 1961 y la desarrolló en su obra «La Galaxia Gutenberg» (1962).",
+  "fuente": "Marshall McLuhan · La Galaxia Gutenberg (1962)",
+  "titular": "¿De quién es «La aldea global»?"
+ },
+ {
+  "id": "armas-revolver38",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/revolver38.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Revólver. Calibre .38, tambor de seis recámaras.",
+  "opciones": [
+   "3.ª · Deportivas .22, escopetas y aire comprimido potente",
+   "2.ª · Largas de vigilancia y largas rayadas",
+   "1.ª · Armas de fuego cortas"
+  ],
+  "correcta": 2,
+  "revelacion": "Categoría 1.ª: «Armas de fuego cortas: Comprende las pistolas y revólveres.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: revólver?"
+ },
+ {
+  "id": "ciber-gusano",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/gusano.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Solo por la red, sin huésped ni interacción. Propagarse y saturar el ancho de banda, capaz de tumbar redes corporativas enteras en minutos.",
+  "opciones": [
+   "Gusano (worm)",
+   "Virus",
+   "Red de robots (botnet)"
+  ],
+  "correcta": 0,
+  "revelacion": "Se autorreplica y se propaga por las redes de forma activa, sin interacción humana y sin huésped: aprovecha vulnerabilidades o cuentas mal configuradas para saltar de un equipo a otro.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-noosfera-acunar",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/noosfera-acunar.webp",
+  "kicker": "TEMA 28 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Acuña el término «noosfera»",
+  "opciones": [
+   "Pierre Teilhard de Chardin",
+   "Vladímir Vernadski",
+   "Marshall McLuhan"
+  ],
+  "correcta": 1,
+  "revelacion": "El geoquímico ruso Vladímir Vernadski acuñó el término «noosfera» («la esfera del pensamiento»).",
+  "fuente": "Tema 28",
+  "titular": "¿De quién es «Acuña el término noosfera»?"
+ },
+ {
+  "id": "armas-rifle-caza",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/rifle-caza.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Rifle de caza mayor. Arma larga de ánima rayada, calibre .308.",
+  "opciones": [
+   "2.ª · Largas de vigilancia y largas rayadas",
+   "3.ª · Deportivas .22, escopetas y aire comprimido potente",
+   "1.ª · Armas de fuego cortas"
+  ],
+  "correcta": 0,
+  "revelacion": "Categoría 2.ª 2: «Armas de fuego largas rayadas: Se comprenden aquellas armas utilizables para caza mayor. También comprende los cañones estriados adaptables a escopetas de caza, con recámara para cartuchos metálicos»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: rifle de caza mayor?"
+ },
+ {
+  "id": "ciber-troyano",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/troyano.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Lo ejecuta la víctima engañada. Abrir una puerta trasera, instalar otros componentes maliciosos o robar credenciales.",
+  "opciones": [
+   "Programa espía (spyware)",
+   "Virus",
+   "Troyano (trojan)"
+  ],
+  "correcta": 2,
+  "revelacion": "Se disfraza de programa legítimo (un instalador, una utilidad, un juego) para ocultar su intención. No se propaga ni infecta por sí solo: lo ejecuta voluntariamente la víctima.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-noosfera-difundir",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/noosfera-difundir.webp",
+  "kicker": "TEMA 28 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Difunde la noosfera",
+  "opciones": [
+   "Vladímir Vernadski",
+   "Marshall McLuhan",
+   "Pierre Teilhard de Chardin"
+  ],
+  "correcta": 2,
+  "revelacion": "El jesuita y paleontólogo francés Pierre Teilhard de Chardin difundió la noosfera y le dio proyección filosófica y teológica.",
+  "fuente": "Tema 28",
+  "titular": "¿De quién es «Difunde la noosfera»?"
+ },
+ {
+  "id": "armas-guarda",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/guarda.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Arma larga de un guarda rural. Determinada por Orden del Ministerio del Interior para vigilancia.",
+  "opciones": [
+   "3.ª · Deportivas .22, escopetas y aire comprimido potente",
+   "2.ª · Largas de vigilancia y largas rayadas",
+   "1.ª · Armas de fuego cortas"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 2.ª 1: «Armas de fuego largas para vigilancia y guardería: Son las armas largas que reglamentariamente se determinen por Orden del Ministerio del Interior […] como específicas para desempeñar funciones de vigilancia y guardería.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: arma larga de un guarda rural?"
+ },
+ {
+  "id": "ciber-espia",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/espia.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Oculto en el equipo, a menudo junto a programas aparentemente legítimos. Robo de información: recopilarla y enviarla a un servidor controlado por el atacante.",
+  "opciones": [
+   "Registrador de teclas (keylogger)",
+   "Programa espía (spyware)",
+   "Troyano (trojan)"
+  ],
+  "correcta": 1,
+  "revelacion": "Recopila información del equipo (hábitos de navegación, contactos, credenciales, datos bancarios, documentos abiertos) y la envía a un tercero sin conocimiento del propietario. Puede mantenerse activo semanas o meses.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-tasa-tobin",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/tasa-tobin.webp",
+  "kicker": "TEMA 28 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La tasa a las transacciones financieras",
+  "opciones": [
+   "Marshall McLuhan",
+   "Vladímir Vernadski",
+   "Tobin"
+  ],
+  "correcta": 2,
+  "revelacion": "La «Tasa Tobin» es el nombre con que se conoce la Tasa a las Transacciones Financieras, en homenaje al economista que la propuso: un pequeño gravamen sobre las operaciones especulativas de cambio de divisas.",
+  "fuente": "Tema 28",
+  "titular": "¿De quién es «La tasa a las transacciones financieras»?"
+ },
+ {
+  "id": "armas-carabina22",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/carabina22.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Carabina deportiva .22. Calibre 5,6 milímetros, percusión anular, de repetición.",
+  "opciones": [
+   "3.ª · Deportivas .22, escopetas y aire comprimido potente",
+   "2.ª · Largas de vigilancia y largas rayadas",
+   "4.ª · Aire comprimido no asimilado"
+  ],
+  "correcta": 0,
+  "revelacion": "Categoría 3.ª 1: «Armas de fuego largas rayadas para tipo deportivo, de calibre 5,6 milímetros (.22 americano), de percusión anular, bien sean de un disparo, bien de repetición o semiautomáticas.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: carabina deportiva .22?"
+ },
+ {
+  "id": "ciber-keylogger",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/keylogger.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Oculto: es un subtipo del programa espía. Capturar contraseñas y datos bancarios tal y como se escriben.",
+  "opciones": [
+   "Troyano (trojan)",
+   "Programa espía (spyware)",
+   "Registrador de teclas (keylogger)"
+  ],
+  "correcta": 2,
+  "revelacion": "Subtipo de programa espía: captura todo lo que se teclea (contraseñas, números de tarjeta, mensajes privados, búsquedas) y lo envía al atacante. Algunos hacen capturas de pantalla, lo que hace inútil el teclado virtual.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-malestar-globalizacion",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/malestar-globalizacion.webp",
+  "kicker": "TEMA 28 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El malestar en la globalización",
+  "opciones": [
+   "Marshall McLuhan",
+   "Joseph Stiglitz",
+   "Vladímir Vernadski"
+  ],
+  "correcta": 1,
+  "revelacion": "Joseph Stiglitz, premio Nobel de Economía, es uno de los referentes intelectuales del movimiento antiglobalización por su obra «El malestar en la globalización» (2002).",
+  "fuente": "Joseph Stiglitz · El malestar en la globalización",
+  "titular": "¿De quién es «El malestar en la globalización»?"
+ },
+ {
+  "id": "armas-escopeta",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/escopeta.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Escopeta de caza menor. Arma larga de ánima lisa, dos cañones.",
+  "opciones": [
+   "4.ª · Aire comprimido no asimilado",
+   "2.ª · Largas de vigilancia y largas rayadas",
+   "3.ª · Deportivas .22, escopetas y aire comprimido potente"
+  ],
+  "correcta": 2,
+  "revelacion": "Categoría 3.ª 2: «Escopetas y demás armas de fuego largas de ánima lisa, o que tengan cañón con rayas para facilitar el plomeo»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: escopeta de caza menor?"
+ },
+ {
+  "id": "ciber-ransomware",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/ransomware.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Adjunto, descarga o vulnerabilidad. Cifrar o bloquear y extorsionar. Recomendación oficial: no pagar, tener copias aisladas (regla del tres-dos-uno) y denunciar.",
+  "opciones": [
+   "Falso antivirus (rogue)",
+   "Programa de secuestro (ransomware)",
+   "Virus"
+  ],
+  "correcta": 1,
+  "revelacion": "Cifra los archivos del equipo o bloquea el sistema completo y exige un pago (normalmente en criptomoneda) para devolver el acceso.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-no-logo",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/no-logo.webp",
+  "kicker": "TEMA 28 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "No Logo: el poder de las marcas",
+  "opciones": [
+   "Vladímir Vernadski",
+   "Naomi Klein",
+   "Marshall McLuhan"
+  ],
+  "correcta": 1,
+  "revelacion": "La ensayista canadiense Naomi Klein es un referente del movimiento antiglobalización por sus obras «No Logo» (1999), que critica el poder de las marcas y las multinacionales, y «La doctrina del shock» (2007).",
+  "fuente": "Naomi Klein · No Logo; La doctrina del shock",
+  "titular": "¿De quién es «No Logo: el poder de las marcas»?"
+ },
+ {
+  "id": "armas-aire30",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/aire30.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Carabina de aire comprimido. Energía en boca: 30 julios.",
+  "opciones": [
+   "3.ª · Deportivas .22, escopetas y aire comprimido potente",
+   "4.ª · Aire comprimido no asimilado",
+   "2.ª · Largas de vigilancia y largas rayadas"
+  ],
+  "correcta": 0,
+  "revelacion": "Categoría 3.ª 3: «Armas accionadas por aire u otro gas comprimido, sean lisas o rayadas, siempre que la energía cinética del proyectil en boca exceda de 24,2 julios.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: carabina de aire comprimido?"
+ },
+ {
+  "id": "ciber-adware",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/adware.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Se define por su finalidad: la publicidad invasiva. Mostrar anuncios invasivos; el equipo se vuelve cada vez más lento.",
+  "opciones": [
+   "Falso antivirus (rogue)",
+   "Minería oculta (cryptojacking)",
+   "Publicidad no deseada (adware)"
+  ],
+  "correcta": 2,
+  "revelacion": "Muestra anuncios invasivos y degrada el rendimiento del equipo.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-foro-social-mundial",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/foro-social-mundial.webp",
+  "kicker": "TEMA 28 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El sociólogo del altermundismo",
+  "opciones": [
+   "Boaventura de Sousa Santos",
+   "Marshall McLuhan",
+   "Vladímir Vernadski"
+  ],
+  "correcta": 0,
+  "revelacion": "El sociólogo portugués Boaventura de Sousa Santos figura en el temario entre los referentes intelectuales del movimiento antiglobalización, junto a Joseph Stiglitz y Naomi Klein. El temario no cita ninguna obra suya.",
+  "fuente": "Tema 28",
+  "titular": "¿De quién es «El sociólogo del altermundismo»?"
+ },
+ {
+  "id": "armas-aire-semi",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/aire-semi.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Pistola de aire comprimido semiautomática. Energía en boca: 8 julios.",
+  "opciones": [
+   "5.ª · Armas blancas",
+   "3.ª · Deportivas .22, escopetas y aire comprimido potente",
+   "4.ª · Aire comprimido no asimilado"
+  ],
+  "correcta": 2,
+  "revelacion": "Categoría 4.ª 1: «Carabinas y pistolas, de tiro semiautomático y de repetición; y revólveres de doble acción, accionadas por aire u otro gas comprimido no asimiladas a escopetas.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: pistola de aire comprimido semiautomática?"
+ },
+ {
+  "id": "ciber-rogue",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/rogue.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Se disfraza de alerta: la víctima decide instalar o pagar. Asustar para que se instale algo dañino o se pague una licencia falsa.",
+  "opciones": [
+   "Falso antivirus (rogue)",
+   "Troyano (trojan)",
+   "Programa de secuestro (ransomware)"
+  ],
+  "correcta": 0,
+  "revelacion": "Simula alertas de infección para que el usuario instale algo en realidad dañino o pague una falsa licencia.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-ciudad-global",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/ciudad-global.webp",
+  "kicker": "TEMA 28 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La ciudad global",
+  "opciones": [
+   "Vladímir Vernadski",
+   "Marshall McLuhan",
+   "Saskia Sassen"
+  ],
+  "correcta": 2,
+  "revelacion": "Saskia Sassen introdujo el término «ciudad global» para describir los nodos urbanos donde se concentran los servicios avanzados que hacen funcionar la economía mundial.",
+  "fuente": "Tema 28",
+  "titular": "¿De quién es «La ciudad global»?"
+ },
+ {
+  "id": "armas-aire-1tiro",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/aire-1tiro.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Carabina de aire comprimido de un solo tiro. Energía en boca: 16 julios.",
+  "opciones": [
+   "4.ª · Aire comprimido no asimilado",
+   "3.ª · Deportivas .22, escopetas y aire comprimido potente",
+   "5.ª · Armas blancas"
+  ],
+  "correcta": 0,
+  "revelacion": "Categoría 4.ª 2: «Carabinas y pistolas, de ánima lisa o rayada, y de un solo tiro, y revólveres de acción simple, accionadas por aire u otro gas comprimido no asimiladas a escopetas.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: carabina de aire comprimido de un solo tiro?"
+ },
+ {
+  "id": "ciber-bomba",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/bomba.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Latente hasta que se cumple una condición. Sabotaje diferido: destruir datos o interrumpir el servicio cuando salta la condición.",
+  "opciones": [
+   "Bomba lógica (logic bomb)",
+   "Virus",
+   "Programa de secuestro (ransomware)"
+  ],
+  "correcta": 0,
+  "revelacion": "Código que permanece inactivo hasta que se cumple una condición desencadenante: una fecha concreta, el despido del autor, un número de ejecuciones o la ausencia de una clave; entonces se activa y destruye datos o sabotea",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-actitud-nexo",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/actitud-nexo.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La actitud, concepto central de la psicología social",
+  "opciones": [
+   "Gordon Allport",
+   "Rosenberg y Hovland",
+   "Petty y Cacioppo"
+  ],
+  "correcta": 0,
+  "revelacion": "Gordon Allport definió en 1935 la actitud como «el concepto más distintivo e indispensable de la psicología social contemporánea».",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La actitud, concepto central de la psicología social»?"
+ },
+ {
+  "id": "armas-machete",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/machete.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Machete militar. Imitación del que usa una unidad militar.",
+  "opciones": [
+   "4.ª · Aire comprimido no asimilado",
+   "6.ª · Antiguas, históricas y de avancarga",
+   "5.ª · Armas blancas"
+  ],
+  "correcta": 2,
+  "revelacion": "Categoría 5.ª 2: «Los cuchillos o machetes usados por unidades militares o que sean imitación de los mismos.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: machete militar?"
+ },
+ {
+  "id": "ciber-botnet",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/botnet.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Equipos infectados controlados a distancia. Denegación de servicio distribuida y correo basura; también minería y alquiler en el mercado clandestino.",
+  "opciones": [
+   "Red de robots (botnet)",
+   "Gusano (worm)",
+   "Minería oculta (cryptojacking)"
+  ],
+  "correcta": 0,
+  "revelacion": "Conjunto de máquinas infectadas controladas a distancia por un atacante a través de un servidor de mando y control.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-tripartito",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/tripartito.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El modelo tripartito de la actitud",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Petty y Cacioppo",
+   "Gordon Allport"
+  ],
+  "correcta": 0,
+  "revelacion": "El modelo multidimensional o tripartito, heredado de Rosenberg y Hovland y consolidado por Zanna y Rempel en 1988, distingue tres componentes de la actitud que operan coordinados: el cognitivo (creencias), el afectivo (e",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El modelo tripartito de la actitud»?"
+ },
+ {
+  "id": "armas-navaja",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/navaja.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Navaja de hoja fija. Hoja cortante, no prohibida.",
+  "opciones": [
+   "4.ª · Aire comprimido no asimilado",
+   "6.ª · Antiguas, históricas y de avancarga",
+   "5.ª · Armas blancas"
+  ],
+  "correcta": 2,
+  "revelacion": "Categoría 5.ª 1: «Las armas blancas y en general las de hoja cortante o punzante no prohibidas.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: navaja de hoja fija?"
+ },
+ {
+  "id": "ciber-rootkit",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/rootkit.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Se define por su finalidad: esconder a otros bichos. Ocultar el resto del software malicioso y el acceso del atacante.",
+  "opciones": [
+   "Troyano (trojan)",
+   "Encubridor (rootkit)",
+   "Programa espía (spyware)"
+  ],
+  "correcta": 1,
+  "revelacion": "Encubridor de procesos a bajo nivel: oculta otros componentes maliciosos al sistema operativo y a los antivirus.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-unidimensional",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/unidimensional.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El modelo unidimensional",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Petty y Cacioppo",
+   "Gordon Allport"
+  ],
+  "correcta": 1,
+  "revelacion": "Frente al modelo tripartito, Petty y Cacioppo defienden que la actitud es, en esencia, un sentimiento general favorable o desfavorable hacia el objeto.",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El modelo unidimensional»?"
+ },
+ {
+  "id": "armas-antigua",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/antigua.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Revólver fabricado en 1885. Modelo anterior al 1 de enero de 1890.",
+  "opciones": [
+   "7.ª · Uso especial",
+   "6.ª · Antiguas, históricas y de avancarga",
+   "5.ª · Armas blancas"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 6.ª 2: «Las armas de fuego cuyo modelo o cuyo año de fabricación sean anteriores al 1 de enero de 1890, y las reproducciones y réplicas de las mismas»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: revólver fabricado en 1885?"
+ },
+ {
+  "id": "ciber-cripto",
+  "serie": "ciber",
+  "imagen": "https://blucop.es/laboratorio/ciber/cripto.webp",
+  "kicker": "TEMA 41 · CIBERDELINCUENCIA",
+  "pregunta": "¿Qué malware es?",
+  "pista": "Se define por su finalidad: minar a costa de la víctima. Generar criptomoneda para el atacante a costa del procesador y la factura de la luz de la víctima.",
+  "opciones": [
+   "Red de robots (botnet)",
+   "Publicidad no deseada (adware)",
+   "Minería oculta (cryptojacking)"
+  ],
+  "correcta": 2,
+  "revelacion": "Mina criptomoneda con el procesador y la electricidad del equipo víctima, sin que su dueño lo sepa.",
+  "fuente": "Tema 41 · El software malicioso",
+  "titular": "¿Sabrías decir qué malware es?"
+ },
+ {
+  "id": "autores-figura-fondo",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/figura-fondo.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La teoría figura-fondo",
+  "opciones": [
+   "Gordon Allport",
+   "Guy Rocher",
+   "Milton Rokeach"
+  ],
+  "correcta": 2,
+  "revelacion": "Milton Rokeach, dentro de su teoría figura-fondo, concibe la actitud como una organización aprendida y relativamente duradera de creencias acerca de un objeto o situación, que predispone a responder de manera preferente.",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La teoría figura-fondo»?"
+ },
+ {
+  "id": "armas-avancarga",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/avancarga.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Pistola de avancarga. Se carga pólvora y bala por la boca del cañón.",
+  "opciones": [
+   "7.ª · Uso especial",
+   "6.ª · Antiguas, históricas y de avancarga",
+   "5.ª · Armas blancas"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 6.ª 4: «En general, las armas de avancarga.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: pistola de avancarga?"
+ },
+ {
+  "id": "autores-escala-likert",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/escala-likert.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La escala de grado de acuerdo",
+  "opciones": [
+   "Gordon Allport",
+   "Rensis Likert",
+   "Rosenberg y Hovland"
+  ],
+  "correcta": 1,
+  "revelacion": "La escala de Likert, formulada en 1932, es la más utilizada: el sujeto manifiesta su grado de acuerdo o desacuerdo con una serie de afirmaciones, normalmente en cinco categorías, y la puntuación total se obtiene sumando",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La escala de grado de acuerdo»?"
+ },
+ {
+  "id": "armas-anestesia",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/anestesia.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Fusil de inyección anestésica. Para capturar animales a distancia.",
+  "opciones": [
+   "8.ª · Acústicas y de salvas",
+   "7.ª · Uso especial",
+   "6.ª · Antiguas, históricas y de avancarga"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 7.ª 1: «Armas de inyección anestésica capaces de lanzar proyectiles que faciliten la captura o control de animales»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: fusil de inyección anestésica?"
+ },
+ {
+  "id": "autores-lapiere-hoteles",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/lapiere-hoteles.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La actitud no predice la conducta",
+  "opciones": [
+   "Richard La Piere",
+   "Gordon Allport",
+   "Rosenberg y Hovland"
+  ],
+  "correcta": 0,
+  "revelacion": "En 1934 Richard La Piere recorrió Estados Unidos con una pareja de origen chino: la inmensa mayoría de los hoteles y restaurantes la atendió sin incidentes, pero después casi todos respondieron por escrito que no recibir",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La actitud no predice la conducta»?"
+ },
+ {
+  "id": "armas-ballesta",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/ballesta.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Ballesta. Asimilada a arma de fuego.",
+  "opciones": [
+   "8.ª · Acústicas y de salvas",
+   "7.ª · Uso especial",
+   "6.ª · Antiguas, históricas y de avancarga"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 7.ª 2: «Las ballestas.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: ballesta?"
+ },
+ {
+  "id": "autores-compatibilidad",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/compatibilidad.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El principio de compatibilidad",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Gordon Allport",
+   "Fishbein y Ajzen"
+  ],
+  "correcta": 2,
+  "revelacion": "Martin Fishbein e Icek Ajzen formularon el principio de compatibilidad: la actitud predice tanto mejor la conducta cuanto mayor es la coincidencia de especificidad entre ambas en cuatro elementos: el objeto, la acción, e",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El principio de compatibilidad»?"
+ },
+ {
+  "id": "armas-lanzacabos",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/lanzacabos.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Lanzacabos. Arma para lanzar cabos, asimilada a arma de fuego.",
+  "opciones": [
+   "6.ª · Antiguas, históricas y de avancarga",
+   "7.ª · Uso especial",
+   "8.ª · Acústicas y de salvas"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 7.ª 3: «Las armas para lanzar cabos.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: lanzacabos?"
+ },
+ {
+  "id": "autores-aprendizaje-vicario",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/aprendizaje-vicario.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El aprendizaje social o vicario",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Gordon Allport",
+   "Albert Bandura"
+  ],
+  "correcta": 2,
+  "revelacion": "Albert Bandura, con su teoría del aprendizaje social o vicario, subraya que adquirimos actitudes observando a los demás y las consecuencias de su conducta, sin necesidad de experimentarlo en primera persona (imitación o",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El aprendizaje social o vicario»?"
+ },
+ {
+  "id": "armas-flobert",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/flobert.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Arma Flobert. Percusión anular, no supera los 100 julios en boca.",
+  "opciones": [
+   "6.ª · Antiguas, históricas y de avancarga",
+   "7.ª · Uso especial",
+   "8.ª · Acústicas y de salvas"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 7.ª 4: «Las armas de sistema «Flobert».»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: arma flobert?"
+ },
+ {
+  "id": "autores-pigmalion",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/pigmalion.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El efecto Pigmalión",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Gordon Allport",
+   "Robert Merton"
+  ],
+  "correcta": 2,
+  "revelacion": "Robert Merton formuló el efecto Pigmalión o profecía autocumplida: las expectativas proyectadas sobre alguien acaban provocando, mediante el trato diario, que esa persona se comporte como se esperaba.",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El efecto Pigmalión»?"
+ },
+ {
+  "id": "armas-arco",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/arco.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Arco de caza. Dispara flechas.",
+  "opciones": [
+   "6.ª · Antiguas, históricas y de avancarga",
+   "8.ª · Acústicas y de salvas",
+   "7.ª · Uso especial"
+  ],
+  "correcta": 2,
+  "revelacion": "Categoría 7.ª 5: «Los arcos, las armas para lanzar líneas de pesca y los fusiles de pesca submarina que sirvan para disparar flechas o arpones»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: arco de caza?"
+ },
+ {
+  "id": "autores-asociacion-implicita",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/asociacion-implicita.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El test de asociación implícita",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Anthony Greenwald",
+   "Gordon Allport"
+  ],
+  "correcta": 1,
+  "revelacion": "Anthony Greenwald desarrolló, a finales de los años noventa, el test de asociación implícita, la medida indirecta de referencia: el sujeto clasifica palabras y caras en categorías combinadas y el tiempo de reacción revel",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El test de asociación implícita»?"
+ },
+ {
+  "id": "armas-bengalas",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/bengalas.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Pistola lanzabengalas. Arma de señales.",
+  "opciones": [
+   "6.ª · Antiguas, históricas y de avancarga",
+   "7.ª · Uso especial",
+   "8.ª · Acústicas y de salvas"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 7.ª 6: «Armas de alarma y señales y pistolas lanzabengalas.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: pistola lanzabengalas?"
+ },
+ {
+  "id": "autores-estereotipo",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/estereotipo.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Acuña «estereotipo»",
+  "opciones": [
+   "Gordon Allport",
+   "Walter Lippmann",
+   "Rosenberg y Hovland"
+  ],
+  "correcta": 1,
+  "revelacion": "Walter Lippmann acuñó el término «estereotipo» en «Public Opinion» (1922), tomándolo de la imprenta, donde era el molde rígido que reproducía siempre la misma imagen.",
+  "fuente": "Walter Lippmann · Public Opinion",
+  "titular": "¿De quién es «Acuña estereotipo»?"
+ },
+ {
+  "id": "armas-salvas",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/salvas.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Pistola de salvas. Transformada para cartuchos de fogueo en una filmación.",
+  "opciones": [
+   "9.ª · Inutilizadas",
+   "8.ª · Acústicas y de salvas",
+   "7.ª · Uso especial"
+  ],
+  "correcta": 1,
+  "revelacion": "Categoría 8.ª: «Armas acústicas y de salvas.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: pistola de salvas?"
+ },
+ {
+  "id": "autores-identidad-social",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/identidad-social.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La teoría de la identidad social",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Gordon Allport",
+   "Henri Tajfel"
+  ],
+  "correcta": 2,
+  "revelacion": "Henri Tajfel, con John Turner, formuló en 1979 la teoría de la identidad social: el prejuicio no requiere conflicto previo, surge del simple hecho de categorizar el mundo social en «nosotros» y «ellos».",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La teoría de la identidad social»?"
+ },
+ {
+  "id": "armas-inutilizada",
+  "serie": "armas",
+  "imagen": "https://blucop.es/laboratorio/armas/inutilizada.webp",
+  "kicker": "TEMA 42 · ARMAS",
+  "pregunta": "¿Qué categoría de arma es?",
+  "pista": "Fusil inutilizado. Componentes esenciales permanentemente inservibles.",
+  "opciones": [
+   "7.ª · Uso especial",
+   "8.ª · Acústicas y de salvas",
+   "9.ª · Inutilizadas"
+  ],
+  "correcta": 2,
+  "revelacion": "Categoría 9.ª: «Armas inutilizadas.»",
+  "fuente": "Art. 3 · Reglamento de Armas (Real Decreto 137/1993)",
+  "titular": "¿Qué categoría es: fusil inutilizado?"
+ },
+ {
+  "id": "autores-conflicto-realista",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/conflicto-realista.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El conflicto realista",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Gordon Allport",
+   "Sherif y Campbell"
+  ],
+  "correcta": 2,
+  "revelacion": "Con el experimento de Robbers Cave, Muzafer Sherif mostró que la competición por recursos limitados genera hostilidad entre grupos, estereotipos negativos y conductas prejuiciosas.",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El conflicto realista»?"
+ },
+ {
+  "id": "autores-etnocentrismo",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/etnocentrismo.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El etnocentrismo",
+  "opciones": [
+   "William Graham Sumner",
+   "Rosenberg y Hovland",
+   "Gordon Allport"
+  ],
+  "correcta": 0,
+  "revelacion": "William Graham Sumner dio nombre al etnocentrismo: la tendencia a tomar el propio grupo como medida de todas las cosas, sobrevalorando lo propio (endogrupo) y desvalorizando lo ajeno (exogrupo).",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El etnocentrismo»?"
+ },
+ {
+  "id": "autores-aporofobia",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/aporofobia.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Acuña «aporofobia»",
+  "opciones": [
+   "Gordon Allport",
+   "Adela Cortina",
+   "Rosenberg y Hovland"
+  ],
+  "correcta": 1,
+  "revelacion": "Adela Cortina acuñó el término aporofobia: el rechazo, aversión o miedo hacia la persona pobre o desfavorecida. El temario lo clasifica como un prejuicio afectivo dirigido a la persona pobre.",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «Acuña aporofobia»?"
+ },
+ {
+  "id": "autores-prejuicio-sutil",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/prejuicio-sutil.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Prejuicio sutil frente a manifiesto",
+  "opciones": [
+   "Thomas Pettigrew",
+   "Gordon Allport",
+   "Rosenberg y Hovland"
+  ],
+  "correcta": 0,
+  "revelacion": "Thomas Pettigrew, con Roel Meertens, distingue en las sociedades democráticas modernas dos formas de prejuicio: el manifiesto (hostilidad abierta y declarada, socialmente reprobada) y el sutil (encubierto: defensa de val",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «Prejuicio sutil frente a manifiesto»?"
+ },
+ {
+  "id": "autores-personalidad-autoritaria",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/personalidad-autoritaria.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La personalidad autoritaria y la escala F",
+  "opciones": [
+   "Adorno y Horkheimer",
+   "Bob Altemeyer",
+   "Theodor Adorno"
+  ],
+  "correcta": 2,
+  "revelacion": "Un equipo dirigido por Theodor Adorno, vinculado a la Escuela de Fráncfort, publicó en 1950 «La personalidad autoritaria» para explicar por qué amplias capas de la población alemana habían apoyado la propaganda del nacio",
+  "fuente": "Theodor Adorno · La personalidad autoritaria",
+  "titular": "¿De quién es «La personalidad autoritaria y la escala F»?"
+ },
+ {
+  "id": "autores-autoritarismo-derechas",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/autoritarismo-derechas.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El autoritarismo de derechas",
+  "opciones": [
+   "Sidanius y Pratto",
+   "Bob Altemeyer",
+   "Theodor Adorno"
+  ],
+  "correcta": 1,
+  "revelacion": "Bob Altemeyer depuró la línea de Adorno con el autoritarismo de derechas (Right-Wing Authoritarianism), que define por tres rasgos tomados de la escala F: sumisión a la autoridad establecida, agresividad autoritaria y co",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El autoritarismo de derechas»?"
+ },
+ {
+  "id": "autores-dominancia-social",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/dominancia-social.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La orientación a la dominancia social",
+  "opciones": [
+   "Gordon Allport",
+   "Bob Altemeyer",
+   "Sidanius y Pratto"
+  ],
+  "correcta": 2,
+  "revelacion": "Jim Sidanius y Felicia Pratto añadieron, en los años noventa, la orientación a la dominancia social: la preferencia por que existan jerarquías estables entre los grupos sociales y por que el propio grupo domine a los dem",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La orientación a la dominancia social»?"
+ },
+ {
+  "id": "autores-prision-stanford",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/prision-stanford.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La prisión de Stanford",
+  "opciones": [
+   "Gordon Allport",
+   "Philip Zimbardo",
+   "Stanley Milgram"
+  ],
+  "correcta": 1,
+  "revelacion": "El experimento de la prisión de Stanford, dirigido por Philip Zimbardo en 1971, repartió al azar a estudiantes como «guardias» y «presos»: en pocos días asumieron conductas brutales o sumisas, hasta el punto de suspender",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La prisión de Stanford»?"
+ },
+ {
+  "id": "autores-obediencia-milgram",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/obediencia-milgram.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La obediencia a la autoridad",
+  "opciones": [
+   "Stanley Milgram",
+   "Philip Zimbardo",
+   "Gordon Allport"
+  ],
+  "correcta": 0,
+  "revelacion": "Stanley Milgram estudió la obediencia a la autoridad con sus experimentos de las descargas eléctricas: cumplir una orden de quien se percibe como autoridad legítima, aun causando daño a un tercero.",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La obediencia a la autoridad»?"
+ },
+ {
+  "id": "autores-disonancia-cognitiva",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/disonancia-cognitiva.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La disonancia cognitiva",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Leon Festinger",
+   "Gordon Allport"
+  ],
+  "correcta": 1,
+  "revelacion": "Leon Festinger formuló en 1957 la disonancia cognitiva: cuando una persona sostiene a la vez dos cogniciones incongruentes, experimenta una tensión desagradable que la motiva a reducirla (cambiando, añadiendo o restando",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La disonancia cognitiva»?"
+ },
+ {
+  "id": "autores-publico-vs-masa",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/publico-vs-masa.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El público frente a la masa",
+  "opciones": [
+   "Gabriel Tarde",
+   "Gordon Allport",
+   "Rosenberg y Hovland"
+  ],
+  "correcta": 0,
+  "revelacion": "En la masa (Le Bon, «Psicología de las masas», 1895) el individuo pierde conciencia y responsabilidad.",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «El público frente a la masa»?"
+ },
+ {
+  "id": "autores-piramide-maslow",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/piramide-maslow.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La pirámide de necesidades",
+  "opciones": [
+   "Gordon Allport",
+   "Abraham Maslow",
+   "Rosenberg y Hovland"
+  ],
+  "correcta": 1,
+  "revelacion": "En la pirámide de Maslow, la seguridad figura entre las necesidades fundamentales de la persona: por encima de las fisiológicas y por debajo de las de afecto y reconocimiento.",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La pirámide de necesidades»?"
+ },
+ {
+  "id": "autores-valores-rocher",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/valores-rocher.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La definición de los valores",
+  "opciones": [
+   "Guy Rocher",
+   "Gordon Allport",
+   "Milton Rokeach"
+  ],
+  "correcta": 0,
+  "revelacion": "Guy Rocher define los valores como «la manera de ser o de obrar que una persona o colectividad juzgan ideales y que hacen deseables o estimables a los seres o a las conductas a los que se atribuye dicho valor».",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La definición de los valores»?"
+ },
+ {
+  "id": "autores-sectas-wilson",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/sectas-wilson.webp",
+  "kicker": "TEMA 29 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La clasificación de las sectas",
+  "opciones": [
+   "Rosenberg y Hovland",
+   "Bryan Wilson",
+   "Gordon Allport"
+  ],
+  "correcta": 1,
+  "revelacion": "El sociólogo Bryan Wilson clasificó las sectas.",
+  "fuente": "Tema 29",
+  "titular": "¿De quién es «La clasificación de las sectas»?"
+ },
+ {
+  "id": "autores-escalera-intolerancia",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/escalera-intolerancia.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La escalera de la intolerancia",
+  "opciones": [
+   "Gordon Allport",
+   "Émile Durkheim",
+   "Aristóteles"
+  ],
+  "correcta": 0,
+  "revelacion": "Gordon Allport describió cinco peldaños en el ascenso del prejuicio a la violencia, cada uno de los cuales facilita el siguiente: antilocución, evitación, discriminación, ataque físico y exterminio.",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «La escalera de la intolerancia»?"
+ },
+ {
+  "id": "autores-solidaridad-mecanica-organica",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/solidaridad-mecanica-organica.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Solidaridad mecánica y orgánica",
+  "opciones": [
+   "Émile Durkheim",
+   "Gordon Allport",
+   "Aristóteles"
+  ],
+  "correcta": 0,
+  "revelacion": "Émile Durkheim distingue la solidaridad mecánica, propia de las sociedades primitivas y tradicionales, basada en la semejanza entre sus miembros y en una conciencia colectiva fuerte, de la solidaridad orgánica, propia de",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «Solidaridad mecánica y orgánica»?"
+ },
+ {
+  "id": "autores-termino-medio",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/termino-medio.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La virtud como término medio",
+  "opciones": [
+   "Aristóteles",
+   "Gordon Allport",
+   "Émile Durkheim"
+  ],
+  "correcta": 0,
+  "revelacion": "En la «Ética a Nicómaco», Aristóteles sitúa la virtud en el término medio entre dos vicios, uno por exceso y otro por defecto: la valentía entre la temeridad y la cobardía, la generosidad entre el derroche y la avaricia.",
+  "fuente": "Aristóteles · Ética a Nicómaco",
+  "titular": "¿De quién es «La virtud como término medio»?"
+ },
+ {
+  "id": "autores-eudaimonia",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/eudaimonia.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La eudaimonía",
+  "opciones": [
+   "Émile Durkheim",
+   "Aristóteles",
+   "Gordon Allport"
+  ],
+  "correcta": 1,
+  "revelacion": "En la «Ética a Nicómaco», Aristóteles concibe la ética como el camino hacia la felicidad (eudaimonía), que se alcanza mediante la virtud.",
+  "fuente": "Aristóteles · Ética a Nicómaco",
+  "titular": "¿De quién es «La eudaimonía»?"
+ },
+ {
+  "id": "autores-imperativo-kant",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/imperativo-kant.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La persona como fin, nunca solo como medio",
+  "opciones": [
+   "Immanuel Kant",
+   "Gordon Allport",
+   "Émile Durkheim"
+  ],
+  "correcta": 0,
+  "revelacion": "Immanuel Kant formuló la dignidad como el imperativo de tratar a la humanidad, tanto en la propia persona como en la de cualquier otro, siempre como un fin y nunca solo como un medio.",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «La persona como fin, nunca solo como medio»?"
+ },
+ {
+  "id": "autores-utilitarismo",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/utilitarismo.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El utilitarismo clásico",
+  "opciones": [
+   "Bentham y Stuart Mill",
+   "Gordon Allport",
+   "Jeremy Bentham"
+  ],
+  "correcta": 0,
+  "revelacion": "El utilitarismo clásico de Jeremy Bentham y John Stuart Mill es una ética consecuencialista: lo correcto se mide exclusivamente por las consecuencias del acto, con el criterio de la mayor felicidad para el mayor número (",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «El utilitarismo clásico»?"
+ },
+ {
+  "id": "autores-etica-discurso",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/etica-discurso.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La ética del discurso",
+  "opciones": [
+   "Jürgen Habermas",
+   "Gordon Allport",
+   "Émile Durkheim"
+  ],
+  "correcta": 0,
+  "revelacion": "Jürgen Habermas, junto con Adela Cortina, sostiene desde la ética del discurso que las normas morales son válidas cuando podrían ser aceptadas por todos los afectados en un diálogo libre de coacción.",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «La ética del discurso»?"
+ },
+ {
+  "id": "autores-minimos-maximos",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/minimos-maximos.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Ética de mínimos y de máximos",
+  "opciones": [
+   "Gordon Allport",
+   "Adela Cortina",
+   "Émile Durkheim"
+  ],
+  "correcta": 1,
+  "revelacion": "Adela Cortina distingue entre una ética de mínimos (los valores y derechos que toda persona puede exigir: justicia, libertad, igualdad, dignidad) y una ética de máximos (los proyectos de vida buena que cada cual abraza l",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «Ética de mínimos y de máximos»?"
+ },
+ {
+  "id": "autores-libertad-negativa-positiva",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/libertad-negativa-positiva.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Libertad negativa y positiva",
+  "opciones": [
+   "Émile Durkheim",
+   "Isaiah Berlin",
+   "Gordon Allport"
+  ],
+  "correcta": 1,
+  "revelacion": "Isaiah Berlin distinguió la libertad negativa (ausencia de interferencia externa, «libertad de», la clásica del liberalismo) de la libertad positiva (capacidad de autogobierno y autorrealización, «libertad para»).",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «Libertad negativa y positiva»?"
+ },
+ {
+  "id": "autores-libre-albedrio",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/libre-albedrio.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Introduce el libre albedrío",
+  "opciones": [
+   "Santo Tomás de Aquino",
+   "San Agustín",
+   "Gordon Allport"
+  ],
+  "correcta": 1,
+  "revelacion": "San Agustín introduce el libre albedrío, que continúa Santo Tomás de Aquino.",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «Introduce el libre albedrío»?"
+ },
+ {
+  "id": "autores-ley-natural",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/ley-natural.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Los derechos naturales y la ley natural",
+  "opciones": [
+   "Santo Tomás de Aquino",
+   "Kelsen y Hart",
+   "San Agustín"
+  ],
+  "correcta": 0,
+  "revelacion": "Santo Tomás de Aquino sostiene que existen derechos naturales, anteriores y superiores al Estado, fundados en la ley natural: la participación de la ley eterna (divina) en la criatura racional.",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «Los derechos naturales y la ley natural»?"
+ },
+ {
+  "id": "autores-estado-etico",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/estado-etico.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La libertad como autodeterminación racional",
+  "opciones": [
+   "Gordon Allport",
+   "Émile Durkheim",
+   "Hegel"
+  ],
+  "correcta": 2,
+  "revelacion": "Hegel entiende la libertad como autodeterminación racional, no como mero libre albedrío de la voluntad subjetiva.",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «La libertad como autodeterminación racional»?"
+ },
+ {
+  "id": "autores-libertad-colectiva",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/libertad-colectiva.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La libertad colectiva",
+  "opciones": [
+   "Gordon Allport",
+   "Émile Durkheim",
+   "Karl Marx"
+  ],
+  "correcta": 2,
+  "revelacion": "Karl Marx, desde el determinismo materialista histórico, sostiene que la libertad real es el control colectivo sobre las fuerzas sociales y económicas que en el capitalismo aparecen como ajenas y opresoras.",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «La libertad colectiva»?"
+ },
+ {
+  "id": "autores-condenados-libres",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/condenados-libres.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "«Condenados a ser libres»",
+  "opciones": [
+   "Émile Durkheim",
+   "Jean-Paul Sartre",
+   "Gordon Allport"
+  ],
+  "correcta": 1,
+  "revelacion": "Jean-Paul Sartre, desde el existencialismo, afirma que estamos «condenados a ser libres»: no elegimos ser libres, pero una vez que existimos somos responsables absolutos de lo que hacemos de nosotros mismos.",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «Condenados a ser libres»?"
+ },
+ {
+  "id": "autores-principio-responsabilidad",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/principio-responsabilidad.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El principio de responsabilidad",
+  "opciones": [
+   "Gordon Allport",
+   "Hans Jonas",
+   "Émile Durkheim"
+  ],
+  "correcta": 1,
+  "revelacion": "Hans Jonas, considerado padre de la bioética, formuló en «El principio de responsabilidad» (1979) un nuevo imperativo ético adaptado al poder tecnológico: obrar de modo que los efectos de la acción sean compatibles con l",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «El principio de responsabilidad»?"
+ },
+ {
+  "id": "autores-iuspositivismo",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/iuspositivismo.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El iuspositivismo",
+  "opciones": [
+   "Santo Tomás de Aquino",
+   "Kelsen y Hart",
+   "Gordon Allport"
+  ],
+  "correcta": 1,
+  "revelacion": "Frente al iusnaturalismo, el iuspositivismo de Hans Kelsen y Herbert Hart sostiene que el Derecho es solo lo que la autoridad competente decide conforme al procedimiento previsto; la justicia o injusticia de una norma se",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «El iuspositivismo»?"
+ },
+ {
+  "id": "autores-velo-ignorancia",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/velo-ignorancia.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La justicia como equidad",
+  "opciones": [
+   "Gordon Allport",
+   "John Rawls",
+   "Émile Durkheim"
+  ],
+  "correcta": 1,
+  "revelacion": "John Rawls, en «Teoría de la justicia» (1971), entiende la justicia como equidad e igualdad de oportunidades.",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «La justicia como equidad»?"
+ },
+ {
+  "id": "autores-igualdad-recursos",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/igualdad-recursos.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La igualdad de recursos",
+  "opciones": [
+   "Ronald Dworkin",
+   "Gordon Allport",
+   "Michael Walzer"
+  ],
+  "correcta": 0,
+  "revelacion": "Ronald Dworkin defiende la igualdad de recursos: el reparto justo debe atender tanto a los recursos personales (salud física y mental, talentos) como a los recursos impersonales (derechos y propiedades).",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «La igualdad de recursos»?"
+ },
+ {
+  "id": "autores-igualdad-compleja",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/igualdad-compleja.webp",
+  "kicker": "TEMA 30 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La igualdad compleja",
+  "opciones": [
+   "Gordon Allport",
+   "Ronald Dworkin",
+   "Michael Walzer"
+  ],
+  "correcta": 2,
+  "revelacion": "Michael Walzer plantea la igualdad compleja: existen distintas esferas de justicia (la económica, la política, la educativa, la sanitaria) y cada bien social debe repartirse según su propio criterio, sin que el dinero o",
+  "fuente": "Tema 30",
+  "titular": "¿De quién es «La igualdad compleja»?"
+ },
+ {
+  "id": "autores-leyes-ravenstein",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/leyes-ravenstein.webp",
+  "kicker": "TEMA 31 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Las leyes de las migraciones",
+  "opciones": [
+   "Ernest George Ravenstein",
+   "Everett Lee",
+   "George Zipf"
+  ],
+  "correcta": 0,
+  "revelacion": "El geógrafo y cartógrafo británico Ernest George Ravenstein publicó en 1885 «Las leyes de la migración», considerado el primer estudio sistemático del fenómeno migratorio.",
+  "fuente": "Tema 31",
+  "titular": "¿De quién es «Las leyes de las migraciones»?"
+ },
+ {
+  "id": "autores-push-pull",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/push-pull.webp",
+  "kicker": "TEMA 31 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El modelo de expulsión-atracción",
+  "opciones": [
+   "George Zipf",
+   "Ernest George Ravenstein",
+   "Everett Lee"
+  ],
+  "correcta": 2,
+  "revelacion": "El sociólogo estadounidense Everett Spurgeon Lee publicó en 1966 «Una teoría de la migración», que reformula y amplía a Ravenstein.",
+  "fuente": "Tema 31",
+  "titular": "¿De quién es «El modelo de expulsión-atracción»?"
+ },
+ {
+  "id": "autores-zipf-gravitacion",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/zipf-gravitacion.webp",
+  "kicker": "TEMA 31 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La formulación gravitatoria",
+  "opciones": [
+   "Ernest George Ravenstein",
+   "Everett Lee",
+   "George Zipf"
+  ],
+  "correcta": 2,
+  "revelacion": "George Kingsley Zipf formuló en 1946 una teoría inspirada en la ley de la gravitación universal: la intensidad migratoria entre dos lugares es directamente proporcional al producto de sus poblaciones e inversamente propo",
+  "fuente": "Tema 31",
+  "titular": "¿De quién es «La formulación gravitatoria»?"
+ },
+ {
+  "id": "autores-neoclasica-todaro",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/neoclasica-todaro.webp",
+  "kicker": "TEMA 31 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La teoría neoclásica",
+  "opciones": [
+   "Ernest George Ravenstein",
+   "Michael Piore",
+   "Michael Todaro"
+  ],
+  "correcta": 2,
+  "revelacion": "La teoría neoclásica explica la migración como una decisión racional del individuo a partir del diferencial salarial esperado entre origen y destino: se migra si la renta esperada en el destino, descontada la probabilida",
+  "fuente": "Tema 31",
+  "titular": "¿De quién es «La teoría neoclásica»?"
+ },
+ {
+  "id": "autores-mercado-dual",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/mercado-dual.webp",
+  "kicker": "TEMA 31 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El mercado de trabajo dual",
+  "opciones": [
+   "Michael Piore",
+   "Ernest George Ravenstein",
+   "Michael Todaro"
+  ],
+  "correcta": 0,
+  "revelacion": "Michael Joseph Piore propuso la teoría del mercado de trabajo dual o segmentado: la causa última de la migración no está en la oferta del origen, sino en una demanda estructural del país receptor, cuyas economías avanzad",
+  "fuente": "Tema 31",
+  "titular": "¿De quién es «El mercado de trabajo dual»?"
+ },
+ {
+  "id": "autores-redes-massey",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/redes-massey.webp",
+  "kicker": "TEMA 31 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La teoría de las redes",
+  "opciones": [
+   "Everett Lee",
+   "Douglas Massey",
+   "Ernest George Ravenstein"
+  ],
+  "correcta": 1,
+  "revelacion": "Douglas S.",
+  "fuente": "Tema 31",
+  "titular": "¿De quién es «La teoría de las redes»?"
+ },
+ {
+  "id": "autores-sistema-mundo",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/sistema-mundo.webp",
+  "kicker": "TEMA 31 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El sistema-mundo",
+  "opciones": [
+   "Everett Lee",
+   "Ernest George Ravenstein",
+   "Immanuel Wallerstein"
+  ],
+  "correcta": 2,
+  "revelacion": "Immanuel Wallerstein, con la teoría del sistema-mundo, enmarca la migración en la desigualdad global centro-periferia, fruto del capitalismo histórico.",
+  "fuente": "Tema 31",
+  "titular": "¿De quién es «El sistema-mundo»?"
+ },
+ {
+  "id": "autores-escuela-chicago",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/escuela-chicago.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La Escuela de Chicago: la ecología urbana",
+  "opciones": [
+   "Louis Wirth",
+   "Park, Burgess y Wirth",
+   "Ernest Burgess"
+  ],
+  "correcta": 1,
+  "revelacion": "La Escuela de Chicago, desarrollada en el primer tercio del siglo XX por Robert Park, Ernest Burgess y Louis Wirth, fue la primera corriente sistemática de estudio sociológico de la ciudad.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «La Escuela de Chicago: la ecología urbana»?"
+ },
+ {
+  "id": "autores-urbanismo-modo-vida",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/urbanismo-modo-vida.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Tamaño, densidad y heterogeneidad",
+  "opciones": [
+   "Louis Wirth",
+   "Ernest Burgess",
+   "Park, Burgess y Wirth"
+  ],
+  "correcta": 0,
+  "revelacion": "Louis Wirth, en el ensayo «El urbanismo como modo de vida» (1938), definió la ciudad por tres rasgos: el tamaño de su población, la densidad y la heterogeneidad.",
+  "fuente": "Louis Wirth · El urbanismo como modo de vida",
+  "titular": "¿De quién es «Tamaño, densidad y heterogeneidad»?"
+ },
+ {
+  "id": "autores-modelo-concentrico",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/modelo-concentrico.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El modelo concéntrico",
+  "opciones": [
+   "Harris y Ullman",
+   "Homer Hoyt",
+   "Ernest Burgess"
+  ],
+  "correcta": 2,
+  "revelacion": "Ernest Burgess, de la Escuela de Chicago, propuso en 1925 el modelo concéntrico: la ciudad crece en anillos en torno al centro de negocios y cada anillo es un uso del suelo distinto.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «El modelo concéntrico»?"
+ },
+ {
+  "id": "autores-modelo-sectorial",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/modelo-sectorial.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El modelo sectorial",
+  "opciones": [
+   "Harris y Ullman",
+   "Homer Hoyt",
+   "Ernest Burgess"
+  ],
+  "correcta": 1,
+  "revelacion": "Homer Hoyt propuso en 1939 el modelo sectorial (de cuñas): el crecimiento de la ciudad se da en sectores radiales, según los ejes de transporte y el nivel de renta.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «El modelo sectorial»?"
+ },
+ {
+  "id": "autores-nucleos-multiples",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/nucleos-multiples.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El modelo de núcleos múltiples",
+  "opciones": [
+   "Harris y Ullman",
+   "Ernest Burgess",
+   "Homer Hoyt"
+  ],
+  "correcta": 0,
+  "revelacion": "Chauncy Harris y Edward Ullman propusieron en 1945 el modelo de núcleos múltiples: la ciudad tiene varios centros especializados, no uno solo.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «El modelo de núcleos múltiples»?"
+ },
+ {
+  "id": "autores-lugares-centrales",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/lugares-centrales.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La teoría de los lugares centrales",
+  "opciones": [
+   "Walter Christaller",
+   "Park, Burgess y Wirth",
+   "George Zipf"
+  ],
+  "correcta": 0,
+  "revelacion": "Walter Christaller formuló en 1933 la teoría de los lugares centrales, que explica la jerarquía urbana: cada ciudad ejerce de centro de servicios para un área de influencia según el rango de los bienes que ofrece.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «La teoría de los lugares centrales»?"
+ },
+ {
+  "id": "autores-rango-tamano",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/rango-tamano.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La regla rango-tamaño",
+  "opciones": [
+   "Park, Burgess y Wirth",
+   "George Zipf",
+   "Walter Christaller"
+  ],
+  "correcta": 1,
+  "revelacion": "El tamaño de las ciudades de un país suele ajustarse a la regla rango-tamaño de George Zipf: la población de una ciudad es aproximadamente igual a la de la mayor dividida por su puesto en el ranking.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «La regla rango-tamaño»?"
+ },
+ {
+  "id": "autores-marxismo-urbano",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/marxismo-urbano.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El marxismo urbano",
+  "opciones": [
+   "Yi-Fu Tuan",
+   "Park, Burgess y Wirth",
+   "Lefebvre, Harvey y Castells"
+  ],
+  "correcta": 2,
+  "revelacion": "A partir de 1960 surgen enfoques críticos frente a la Escuela de Chicago, como el marxismo urbano de Henri Lefebvre, David Harvey y Manuel Castells, que ve la ciudad como espacio de conflicto.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «El marxismo urbano»?"
+ },
+ {
+  "id": "autores-geografia-humanista",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/geografia-humanista.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La geografía humanista",
+  "opciones": [
+   "Yi-Fu Tuan",
+   "Lefebvre, Harvey y Castells",
+   "Park, Burgess y Wirth"
+  ],
+  "correcta": 0,
+  "revelacion": "Yi-Fu Tuan representa la geografía humanista, centrada en la experiencia subjetiva del lugar. Surge a partir de 1960 como enfoque crítico frente a la Escuela de Chicago, junto al marxismo urbano.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «La geografía humanista»?"
+ },
+ {
+  "id": "autores-estratificacion-marx",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/estratificacion-marx.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La clase social por los medios de producción",
+  "opciones": [
+   "Park, Burgess y Wirth",
+   "Max Weber",
+   "Karl Marx"
+  ],
+  "correcta": 2,
+  "revelacion": "Karl Marx explica la estratificación social por la posición en los medios de producción y formula la noción de clase social: burguesía frente a proletariado.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «La clase social por los medios de producción»?"
+ },
+ {
+  "id": "autores-estratificacion-weber",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/estratificacion-weber.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Clase, estatus y poder",
+  "opciones": [
+   "Karl Marx",
+   "Max Weber",
+   "Park, Burgess y Wirth"
+  ],
+  "correcta": 1,
+  "revelacion": "Max Weber añade a la clase social de Marx dos dimensiones más: el estatus o prestigio social y el poder político o partido.",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «Clase, estatus y poder»?"
+ },
+ {
+  "id": "autores-industria-cultural",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/industria-cultural.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La industria cultural",
+  "opciones": [
+   "Adorno y Horkheimer",
+   "Theodor Adorno",
+   "Park, Burgess y Wirth"
+  ],
+  "correcta": 0,
+  "revelacion": "La Escuela de Fráncfort (Theodor Adorno y Max Horkheimer, en «Dialéctica de la Ilustración», 1947) acuñó el término industria cultural: fomenta la pasividad y el conformismo, integrando al individuo en el sistema product",
+  "fuente": "Adorno y Horkheimer · Dialéctica de la Ilustración",
+  "titular": "¿De quién es «La industria cultural»?"
+ },
+ {
+  "id": "autores-grupos-referencia",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/grupos-referencia.webp",
+  "kicker": "TEMA 32 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Grupos de pertenencia y de referencia",
+  "opciones": [
+   "Robert Merton",
+   "Louis Wirth",
+   "Park, Burgess y Wirth"
+  ],
+  "correcta": 0,
+  "revelacion": "Robert Merton añadió la distinción entre grupos de pertenencia (a los que se pertenece de hecho) y grupos de referencia (cuyos valores se toman como modelo, aunque no se pertenezca a ellos).",
+  "fuente": "Tema 32",
+  "titular": "¿De quién es «Grupos de pertenencia y de referencia»?"
+ },
+ {
+  "id": "autores-delitos-penas",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/delitos-penas.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "De los delitos y de las penas",
+  "opciones": [
+   "Cesare Lombroso",
+   "Cesare Beccaria",
+   "Jeremy Bentham"
+  ],
+  "correcta": 1,
+  "revelacion": "Cesare Beccaria, en «De los delitos y de las penas» (1764), sienta las bases del Derecho penal moderno: el delincuente es un ser libre y racional que calcula el placer del delito frente al castigo.",
+  "fuente": "Cesare Beccaria · De los delitos y de las penas",
+  "titular": "¿De quién es «De los delitos y de las penas»?"
+ },
+ {
+  "id": "autores-calculo-utilitario",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/calculo-utilitario.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El cálculo utilitario del delito",
+  "opciones": [
+   "Jeremy Bentham",
+   "Cesare Beccaria",
+   "Bentham y Stuart Mill"
+  ],
+  "correcta": 0,
+  "revelacion": "Jeremy Bentham aporta a la Escuela clásica el cálculo utilitario: el ser humano busca el placer y huye del dolor (hedonismo), por lo que basta con que el castigo supere el beneficio esperado para que no delinca.",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «El cálculo utilitario del delito»?"
+ },
+ {
+  "id": "autores-hombre-delincuente",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/hombre-delincuente.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El criminal nato",
+  "opciones": [
+   "Enrico Ferri",
+   "Rafael Garofalo",
+   "Cesare Lombroso"
+  ],
+  "correcta": 2,
+  "revelacion": "Cesare Lombroso, en «El hombre delincuente» (1876), formula la teoría del criminal nato: hay individuos predestinados al delito, identificables por rasgos físicos atávicos (asimetrías craneales, mandíbula prominente, ore",
+  "fuente": "Cesare Lombroso · El hombre delincuente",
+  "titular": "¿De quién es «El criminal nato»?"
+ },
+ {
+  "id": "autores-sociologia-criminal",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/sociologia-criminal.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Padre de la sociología criminal",
+  "opciones": [
+   "Rafael Garofalo",
+   "Enrico Ferri",
+   "Cesare Lombroso"
+  ],
+  "correcta": 1,
+  "revelacion": "Enrico Ferri, de la Escuela positivista, defiende la causa social y múltiple del delito: factores antropológicos, físicos y sociales se combinan.",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «Padre de la sociología criminal»?"
+ },
+ {
+  "id": "autores-delito-natural",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/delito-natural.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El delito natural y la peligrosidad",
+  "opciones": [
+   "Rafael Garofalo",
+   "Cesare Lombroso",
+   "Enrico Ferri"
+  ],
+  "correcta": 0,
+  "revelacion": "Rafael Garofalo, jurista del positivismo, formuló el concepto de delito natural (ofensa a los sentimientos altruistas básicos) y propuso la peligrosidad como criterio para imponer la pena.",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «El delito natural y la peligrosidad»?"
+ },
+ {
+  "id": "autores-desorganizacion-social",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/desorganizacion-social.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La desorganización social",
+  "opciones": [
+   "Shaw y McKay",
+   "Wilson y Kelling",
+   "Cesare Beccaria"
+  ],
+  "correcta": 0,
+  "revelacion": "Clifford Shaw y Henry McKay, de la Escuela de Chicago, observaron que el delito se concentra en ciertas zonas (las áreas en transición: deterioradas, con alta movilidad y pobreza), con independencia de quién las habite.",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «La desorganización social»?"
+ },
+ {
+  "id": "autores-asociacion-diferencial",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/asociacion-diferencial.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La asociación diferencial",
+  "opciones": [
+   "Cesare Beccaria",
+   "Edwin Sutherland",
+   "Albert Bandura"
+  ],
+  "correcta": 1,
+  "revelacion": "Edwin Sutherland sostiene que la conducta delictiva se aprende en la interacción con otras personas, dentro de grupos íntimos, mediante comunicación verbal y no verbal (técnicas, actitudes, motivos y racionalizaciones).",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «La asociación diferencial»?"
+ },
+ {
+  "id": "autores-anomia-merton",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/anomia-merton.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La anomia: metas y medios",
+  "opciones": [
+   "Émile Durkheim",
+   "Cesare Beccaria",
+   "Robert Merton"
+  ],
+  "correcta": 2,
+  "revelacion": "Robert Merton explica la anomia como el desajuste entre las metas culturales (el éxito económico) y los medios legítimos para alcanzarlas, escasos para algunos.",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «La anomia: metas y medios»?"
+ },
+ {
+  "id": "autores-delito-normal",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/delito-normal.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El delito es normal y funcional",
+  "opciones": [
+   "Émile Durkheim",
+   "Robert Merton",
+   "Cesare Beccaria"
+  ],
+  "correcta": 0,
+  "revelacion": "Para Émile Durkheim, la anomia es la ausencia o el debilitamiento de normas que orientan la conducta, típica de sociedades en cambio rápido.",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «El delito es normal y funcional»?"
+ },
+ {
+  "id": "autores-subcultura-cohen",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/subcultura-cohen.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La frustración de estatus",
+  "opciones": [
+   "Cloward y Ohlin",
+   "Albert Cohen",
+   "Cohen y Felson"
+  ],
+  "correcta": 1,
+  "revelacion": "Albert Cohen explica la delincuencia juvenil de grupo: los jóvenes de clase baja, frustrados por no alcanzar el estatus que mide la cultura dominante (escolar, de clase media), reaccionan creando una subcultura con valor",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «La frustración de estatus»?"
+ },
+ {
+  "id": "autores-oportunidades-ilegitimas",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/oportunidades-ilegitimas.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Las oportunidades ilegítimas",
+  "opciones": [
+   "Albert Cohen",
+   "Cesare Beccaria",
+   "Cloward y Ohlin"
+  ],
+  "correcta": 2,
+  "revelacion": "Cloward y Ohlin completan la teoría de las subculturas: estas son criminales (organizadas, con fin económico), conflictivas (violencia y disputa de estatus) o retraídas (consumo de drogas y aislamiento), según las oportu",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «Las oportunidades ilegítimas»?"
+ },
+ {
+  "id": "autores-etiquetado-becker",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/etiquetado-becker.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "La desviación es una etiqueta",
+  "opciones": [
+   "Cesare Beccaria",
+   "Edwin Lemert",
+   "Howard Becker"
+  ],
+  "correcta": 2,
+  "revelacion": "Howard Becker afirma que la desviación no es una cualidad del acto, sino la consecuencia de aplicar a una persona la etiqueta de desviado por parte del control social.",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «La desviación es una etiqueta»?"
+ },
+ {
+  "id": "autores-desviacion-secundaria",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/desviacion-secundaria.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Desviación primaria y secundaria",
+  "opciones": [
+   "Cesare Beccaria",
+   "Howard Becker",
+   "Edwin Lemert"
+  ],
+  "correcta": 2,
+  "revelacion": "Edwin Lemert distingue la desviación primaria (el acto inicial, a menudo episódico y sin consecuencias identitarias) de la secundaria: cuando la persona asume la etiqueta impuesta y reorganiza su identidad en torno a ell",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «Desviación primaria y secundaria»?"
+ },
+ {
+  "id": "autores-vinculos-hirschi",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/vinculos-hirschi.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "¿Por qué la mayoría no delinque?",
+  "opciones": [
+   "Travis Hirschi",
+   "Gottfredson y Hirschi",
+   "Cesare Beccaria"
+  ],
+  "correcta": 0,
+  "revelacion": "Travis Hirschi invierte el problema clásico: la pregunta no es por qué delinquen algunos, sino por qué la mayoría no lo hace.",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «¿Por qué la mayoría no delinque?»?"
+ },
+ {
+  "id": "autores-autocontrol",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/autocontrol.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "El bajo autocontrol",
+  "opciones": [
+   "Gottfredson y Hirschi",
+   "Travis Hirschi",
+   "Cesare Beccaria"
+  ],
+  "correcta": 0,
+  "revelacion": "Gottfredson y Hirschi añadieron después la teoría del autocontrol: el delito es resultado de un bajo autocontrol forjado en la infancia. La socialización familiar temprana es decisiva para la conducta futura.",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «El bajo autocontrol»?"
+ },
+ {
+  "id": "autores-ventanas-rotas",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/ventanas-rotas.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Las ventanas rotas",
+  "opciones": [
+   "Cohen y Felson",
+   "Shaw y McKay",
+   "Wilson y Kelling"
+  ],
+  "correcta": 2,
+  "revelacion": "James Wilson y George Kelling sostienen que el desorden y los signos visibles de abandono (una ventana rota sin reparar, grafitis, basura, mendicidad agresiva) transmiten que a nadie le importa el lugar, debilitan el con",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «Las ventanas rotas»?"
+ },
+ {
+  "id": "autores-triangulo-delito",
+  "serie": "autores",
+  "imagen": "https://blucop.es/laboratorio/autores/triangulo-delito.webp",
+  "kicker": "TEMA 33 · SOCIALES",
+  "pregunta": "¿De quién es esta idea?",
+  "pista": "Las actividades rutinarias: el triángulo del delito",
+  "opciones": [
+   "Albert Cohen",
+   "Wilson y Kelling",
+   "Cohen y Felson"
+  ],
+  "correcta": 2,
+  "revelacion": "Lawrence Cohen y Marcus Felson dejan de preguntarse por las causas del delincuente y se centran en la situación: el delito ocurre cuando convergen en el tiempo y el espacio un delincuente motivado, un objetivo atractivo",
+  "fuente": "Tema 33",
+  "titular": "¿De quién es «Las actividades rutinarias: el triángulo del delito»?"
+ }
+]

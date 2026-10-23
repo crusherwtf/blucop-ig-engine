@@ -781,3 +781,82 @@ ${JS_UTIL}
   };
 </script></body></html>`;
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Reel «¿SABRÍAS DECIR QUÉ…?» (desde 2026-10-23). Nace del reel de armas del 18-oct («¿Sabrías
+// decir qué pieza es?», 657 de alcance y 18 interacciones, la mejor interacción orgánica de la
+// cuenta). Quiz VISUAL: la ilustración del Laboratorio de la web en una ficha clara, una pista,
+// tres opciones, cronómetro y la respuesta con su base (literal o temario). Sin voz.
+// Banco: que-es.json (tools/extraer-que-es.mts). Las imágenes llegan ya en base64 (`img`).
+// ═══════════════════════════════════════════════════════════════════════════
+export function lineaDeTiempoQueEs({ cronometro = 5, revelacion = '' } = {}) {
+  const tChip = 0.1, tImagen = 0.35, tPista = 0.9, tOpciones = [1.4, 1.7, 2.0];
+  const tCrono = 2.5, tRespuesta = tCrono + cronometro, tRevela = tRespuesta + 0.5;
+  // La revelación necesita tiempo de lectura: ~14 caracteres por segundo, mínimo 3,5 s.
+  const duracion = Math.round((tRevela + Math.max(3.5, revelacion.length / 14) + 0.6) * 10) / 10;
+  return { tChip, tImagen, tPista, tOpciones, tCrono, cronometro, tRespuesta, tRevela, duracion, tPortada: tCrono + 0.3 };
+}
+
+export function reelQueEs(q, tl) {
+  const ops = q.opciones.map((o, k) => `<div class="op anim" id="op${k}"><span class="l">${LETRAS[k]}</span><span class="t">${escaparHtml(o)}</span></div>`).join('');
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+${CSS_BASE}${CSS_CHIP}
+  .cab { position:absolute; left:72px; right:230px; top:215px; display:flex; flex-direction:column; gap:22px; }
+  .cab h1 { font-size:64px; font-weight:800; letter-spacing:-1.5px; line-height:1.05; }
+  .cab h1 span { color:#60A5FA; }
+  .ficha { position:absolute; left:50%; top:440px; width:700px; height:540px; margin-left:-350px; border-radius:36px; background:#FBFAF6;
+    box-shadow:0 30px 90px rgba(0,0,0,.55), 0 0 0 8px rgba(96,165,250,.18); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .ficha img { width:92%; height:92%; object-fit:contain; }
+  .pista { position:absolute; left:80px; right:80px; top:1005px; height:120px; text-align:center; font-size:36px; font-weight:600; line-height:1.3; color:#C9D6F2; display:flex; align-items:center; justify-content:center; }
+  .ops { position:absolute; left:72px; right:72px; top:1145px; display:flex; flex-direction:column; gap:20px; }
+  .op { display:flex; align-items:center; gap:24px; padding:22px 28px; border-radius:24px; background:rgba(255,255,255,.06); border:2px solid rgba(148,180,255,.22); min-height:104px; }
+  .op .l { flex:0 0 60px; height:60px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; background:rgba(96,165,250,.18); color:#93C5FD; }
+  .op .t { font-size:34px; font-weight:700; line-height:1.2; }
+  .op.ok { background:linear-gradient(90deg,rgba(4,120,87,.55),rgba(16,185,129,.28)); border-color:#10B981; }
+  .op.ok .l { background:#10B981; color:#04130D; }
+  .crono { position:absolute; right:72px; top:228px; width:120px; height:120px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:58px; font-weight:800; background:conic-gradient(#F59E0B var(--p), rgba(255,255,255,.08) 0); }
+  .crono b { width:96px; height:96px; border-radius:50%; background:#0A1430; display:flex; align-items:center; justify-content:center; }
+  .revela { position:absolute; left:72px; right:72px; top:1145px; padding:34px 38px; border-radius:28px; background:rgba(16,185,129,.10); border:2px solid rgba(16,185,129,.45); }
+  .revela .r { font-size:34px; font-weight:600; line-height:1.35; color:#E6FFF5; max-height:250px; overflow:hidden; }
+  .revela .f { margin-top:18px; font-size:24px; font-weight:600; color:#7DD3B0; }
+  .pie { position:absolute; left:0; right:0; top:1530px; text-align:center; font-size:32px; font-weight:800; color:#AFC6F5; }
+</style></head><body>
+  <div class="orb" id="orb1"></div><div class="orb" id="orb2"></div><div class="rejilla"></div>
+  <div class="cab"><div><span class="chip anim" id="chip">${escaparHtml(q.kicker)}</span></div>
+    <h1 class="anim" id="h1">¿Sabrías decir <span>${escaparHtml(q.pregunta.replace(/^¿/, '').replace(/^Qué /, 'qué ').replace(/^De quién/, 'de quién'))}</span></h1></div>
+  <div class="crono anim" id="crono"><b id="cn">${tl.cronometro}</b></div>
+  <div class="ficha anim" id="ficha"><img src="${q.img}"></div>
+  <div class="pista anim" id="pista">${escaparHtml(q.pista)}</div>
+  <div class="ops" id="ops">${ops}</div>
+  <div class="revela anim" id="revela"><div class="r" id="rtxt">${escaparHtml(q.revelacion)}</div><div class="f">${escaparHtml(q.fuente)}</div></div>
+  <div class="pie anim" id="pie">¿La sabías? Comenta tu letra 👇</div>
+<script>
+${JS_UTIL}
+  ajustar($('pista'), 36, 26); document.querySelectorAll('.op .t').forEach(t => ajustar(t, 34, 26)); ajustar($('rtxt'), 34, 26);
+  const TL = ${JSON.stringify(tl)}, OK = ${q.correcta};
+  window.__setT = t => {
+    orbes(t);
+    entra($('chip'), t, TL.tChip, 0.5, -60, 0);
+    entra($('h1'), t, TL.tChip + 0.1, 0.55, -60, 0);
+    entra($('ficha'), t, TL.tImagen, 0.6, 0, 50);
+    entra($('pista'), t, TL.tPista, 0.5, 0, 20);
+    const resp = t >= TL.tRespuesta, sale = prog(t, TL.tRespuesta + 0.2, 0.4);
+    for (let k = 0; k < 3; k++) {
+      const el = $('op' + k); entra(el, t, TL.tOpciones[k], 0.45, 70, 0);
+      el.classList.toggle('ok', resp && k === OK);
+      // Tras la respuesta, solo queda la correcta: sube al primer hueco y las otras se van.
+      if (resp) { el.style.opacity = k === OK ? 1 : 1 - sale; el.style.transform = k === OK ? 'translateY(' + (-k * 124 * sale) + 'px)' : 'translateX(' + (60 * sale) + 'px)'; }
+    }
+    const rv = $('revela'); const pr = prog(t, TL.tRevela, 0.5); rv.style.opacity = pr; rv.style.transform = 'translateY(' + (130 + (1 - pr) * 40) + 'px)';
+    const c = $('crono'); const enCrono = t >= TL.tCrono && t < TL.tRespuesta;
+    c.style.opacity = t < TL.tCrono ? prog(t, TL.tCrono - 0.4, 0.4) : (t < TL.tRespuesta ? 1 : 1 - prog(t, TL.tRespuesta, 0.3));
+    const resto = Math.max(0, TL.cronometro - (t - TL.tCrono));
+    $('cn').textContent = enCrono ? Math.ceil(resto) : (t < TL.tCrono ? TL.cronometro : 0);
+    c.style.setProperty('--p', (enCrono ? (resto / TL.cronometro) * 100 : (t < TL.tCrono ? 100 : 0)) + '%');
+    entra($('pie'), t, TL.tOpciones[2] + 0.3, 0.5, 0, 20);
+    if (t >= TL.tRevela) $('pie').style.opacity = 1 - pr;   // la revelación ocupa su sitio
+  };
+  window.__setT(0);
+</script></body></html>`;
+}
