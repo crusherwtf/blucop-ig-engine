@@ -713,3 +713,71 @@ ${CSS_CHIP}${CSS_MARCA_FINAL}
   window.__setT(0);
   </script></body></html>`;
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Reel «EL CONCEPTO DEL DÍA» (desde 2026-10-23). Copia del outlier de la cuenta (mediana
+// de alcance ~130 y variantes de 416-483 del 18 al 22-oct, frente a 30-60 del resto): una
+// tarjeta oscura con UNA cita literal de la ley, la frase clave subrayada y nada más. Sin
+// voz, sin cronómetro, sin orbes: se lee de un vistazo y por eso se ve entera (y se repite).
+// La cita sale de concepto.json (literal del BOE, validada contra ley_articulos).
+// ═══════════════════════════════════════════════════════════════════════════
+const SERIF = 'data:font/ttf;base64,' + readFileSync(path.join(RAIZ, 'marca', 'fuentes', 'PlayfairDisplay.ttf')).toString('base64');
+const MASCOTA = 'data:image/png;base64,' + readFileSync(path.join(RAIZ, 'marca', 'mascota.png')).toString('base64');
+
+// 8 s como el original para citas cortas; las largas ganan tiempo de lectura (máx. 11 s).
+export function lineaDeTiempoConcepto(cita) {
+  const tTarjeta = 0.15, tTexto = 0.35, tSubrayado = 1.1, durSubrayado = 0.9;
+  const duracion = Math.min(11, Math.max(8, 4 + cita.length / 30));
+  return { tTarjeta, tTexto, tSubrayado, durSubrayado, duracion, tPortada: tSubrayado + durSubrayado + 0.3 };
+}
+
+export function reelConcepto(c, tl) {
+  const i = c.cita.indexOf(c.subrayado);
+  const cuerpo = escaparHtml(c.cita.slice(0, i))
+    + `<span class="sub-ok"><span id="txt-sub">${escaparHtml(c.subrayado)}</span></span>`
+    + escaparHtml(c.cita.slice(i + c.subrayado.length));
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  @font-face { font-family:"Playfair Display"; src:url(${SERIF}) format("truetype"); font-weight:400 900; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; }
+  body { font-family:"Inter", -apple-system, "Helvetica Neue", "Noto Sans", sans-serif; color:#F2F6FF; background:#070B14; position:relative; }
+  .etiqueta { position:absolute; left:72px; top:372px; font-size:27px; font-weight:600; letter-spacing:4px; color:#8A93A6; }
+  .tarjeta { position:absolute; left:72px; right:72px; top:668px; padding:64px 64px 56px; border-radius:40px;
+    background:#121A28; border:2px solid #1E2838; box-shadow:0 30px 80px rgba(0,0,0,.45); }
+  .tarjeta .kicker { font-size:25px; font-weight:800; letter-spacing:4px; color:#3B82F6; margin-bottom:30px; }
+  .tarjeta .cita { font-family:"Playfair Display", Georgia, serif; font-weight:400; font-size:66px; line-height:1.3; color:#F5F7FB; max-height:620px; overflow:hidden; }
+  .sub-ok { position:relative; white-space:normal; }
+  #txt-sub { background-image:linear-gradient(#3B82F6,#3B82F6); background-repeat:no-repeat; background-position:0 92%; background-size:0% 5px;
+    -webkit-box-decoration-break:clone; box-decoration-break:clone; padding-bottom:4px; }
+  .tarjeta .ref { margin-top:34px; font-size:25px; font-weight:500; color:#8A93A6; }
+  .mascota { position:absolute; right:84px; top:560px; width:140px; height:140px; object-fit:contain; filter:drop-shadow(0 10px 30px rgba(59,130,246,.35)); }
+  .pie { position:absolute; left:0; right:0; top:1480px; display:flex; justify-content:center; align-items:center; gap:14px; font-size:32px; color:#8A93A6; }
+  .pie img { width:38px; height:38px; object-fit:contain; }
+  .pie b { color:#F2F6FF; font-weight:800; } .pie b span { color:#3B82F6; }
+  .anim { opacity:0; will-change:transform, opacity; }
+</style></head><body>
+  <div class="etiqueta anim" id="etq">CONCEPTOS CLAVE</div>
+  <div class="tarjeta anim" id="tarjeta">
+    <div class="kicker">EL CONCEPTO</div>
+    <div class="cita" id="cita">${cuerpo}</div>
+    <div class="ref">${escaparHtml(c.referencia)}</div>
+  </div>
+  <img class="mascota anim" id="masc" src="${MASCOTA}">
+  <div class="pie anim" id="pie"><img src="${LOGO}"><b>Blu<span>Cop</span></b> · blucop.es</div>
+<script>
+${JS_UTIL}
+  ajustar($('cita'), 66, 46);
+  // La tarjeta crece con la cita: se centra en la zona segura y el resto se coloca a su alrededor.
+  { const h = $('tarjeta').offsetHeight, top = Math.round(940 - h / 2);
+    $('tarjeta').style.top = top + 'px'; $('masc').style.top = (top - 108) + 'px';
+    $('etq').style.top = Math.max(250, top - 290) + 'px'; $('pie').style.top = Math.min(1560, top + h + 150) + 'px'; }
+  const TL = ${JSON.stringify(tl)};
+  window.__setT = t => {
+    entra($('etq'), t, 0, 0.5, 0, 16);
+    entra($('tarjeta'), t, TL.tTarjeta, 0.6, 0, 40);
+    entra($('masc'), t, TL.tTexto, 0.6, 0, 24);
+    entra($('pie'), t, TL.tTexto, 0.6, 0, 0);
+    $('txt-sub').style.backgroundSize = (prog(t, TL.tSubrayado, TL.durSubrayado) * 100) + '% 5px';
+  };
+</script></body></html>`;
+}

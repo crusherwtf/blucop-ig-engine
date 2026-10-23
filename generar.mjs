@@ -22,8 +22,12 @@ import {
 import * as T from './plantillas.mjs';
 import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_TRAMPA,
   reelDuelo, lineaDeTiempoDuelo, textosVozDuelo, reelDato, lineaDeTiempoDato, prepararDato,
-  reelNumero, lineaDeTiempoNumero, textoVozPreguntaVF, textoVozRevelacionVF } from './plantillas-reel.mjs';
+  reelNumero, lineaDeTiempoNumero, textoVozPreguntaVF, textoVozRevelacionVF,
+  reelConcepto, lineaDeTiempoConcepto } from './plantillas-reel.mjs';
 import { DUELOS } from './duelos.mjs';
+// Banco de «El concepto del día»: citas LITERALES de ley_articulos (BOE), validadas con
+// `node validar-conceptos.mjs` antes de entrar en el repo.
+const CONCEPTOS = JSON.parse(readFileSync(new URL('./conceptos.json', import.meta.url), 'utf8'));
 import { DATOS_OPOSICION } from './datos_oposicion.mjs';
 import { sintetizarVoz, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
 import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO, FRASES_MOTIVACION } from './copys.mjs';
@@ -53,7 +57,11 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 // de la oposición) sale del calendario porque no es sostenible de mantener; el tipo y el
 // carrusel `datos` siguen existiendo y se pueden forzar a mano. reel_psico, que era la tarde
 // de días alternos, pasa al mediodía del jueves; el domingo vuelve a ser un reel de pregunta.
-const TIPO_POR_DIA = { 1: 'reel', 2: 'test_5', 3: 'reel_trampa', 4: 'reel_psico', 5: 'reel', 6: 'repaso_tema', 0: 'reel' };
+//
+// 2026-10-23 (análisis de 30 días): los carruseles test_5 y repaso_tema se quedaban en 6-22 de
+// alcance con 0 guardados, frente a 50-160 del reel de pregunta → martes y sábado pasan a reel.
+// Siguen siendo forzables a mano. «El concepto del día» va en su propia franja (serie-concepto.mjs).
+const TIPO_POR_DIA = { 1: 'reel', 2: 'reel', 3: 'reel_trampa', 4: 'reel_psico', 5: 'reel', 6: 'reel', 0: 'reel' };
 
 // Los tipos antiguos (sabias, psico, esquema, concepto, tres_claves, motivacion, reto…)
 // siguen existiendo y se pueden forzar a mano (`node generar.mjs sabias`), pero ya no
@@ -121,14 +129,16 @@ const estado = await leerEstado();
 // La proporción importa: solo hay 4 anuncios (ANUNCIOS), así que al 50% se repetirían cada
 // dos semanas. Las preguntas en vídeo salen de un pozo de decenas de miles y no se agotan.
 // En campaña no hay anuncios enlatados: el gancho del 26-S ya hace de anuncio.
-if (tipo === 'reel' && !campania) {
-  tipo = estado.reel_idx % 5 === 4 ? 'reel_anuncio' : 'reel';
-  estado.reel_idx++;
-}
+// 2026-10-23: FUERA. Los anuncios en el feed orgánico (11-40 de alcance, los peores de la
+// cuenta) no los reparte Instagram; un anuncio solo funciona promocionado. `reel_anuncio` sigue
+// forzable a mano. reel_idx se sigue contando porque alterna la música.
+if (tipo === 'reel' && !campania) estado.reel_idx++;
 
 // IG_SUFIJO (p. ej. `-tiktok`): carpeta aparte para las piezas solo de TikTok, para que no
 // choquen con la de Instagram del mismo tipo y día.
-const dir = asegurarDir(path.join(RAIZ, 'cola', `${fecha}-${tipo}${process.env.IG_SUFIJO ?? ''}`));
+// IG_CARPETA fuerza el nombre entero: la franja del concepto usa `concepto-<fecha>` (sin la fecha
+// delante) para que el candado de mediodía no la confunda con el post del día.
+const dir = asegurarDir(path.join(RAIZ, 'cola', process.env.IG_CARPETA || `${fecha}-${tipo}${process.env.IG_SUFIJO ?? ''}`));
 
 // ── Contenido ──────────────────────────────────────────────────────────────
 // Expresión de Postgres equivalente a RE_TRAMPA (palabras que hacen fallar una pregunta).
@@ -734,6 +744,32 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
     portada_ms: Math.round(tl.tPortada * 1000),
     respuesta_correcta: tx.letraOk, con_voz: !!vozIntro, duelo: d.id, tema: d.tema, izquierda: swap ? 'b' : 'a',
     caption: montarCaption(elegir(GANCHOS.reel_duelo, rng), `🧠 Tema ${d.tema} · ${d.norma}`) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'reel_concepto') {
+  // «EL CONCEPTO DEL DÍA»: la pieza que más reparte de la cuenta (ver plantillas-reel.mjs).
+  // Sin voz a propósito, como el original: música suave y un pop cuando se dibuja el subrayado.
+  let libres = CONCEPTOS.filter(x => !(estado.usados_conceptos_dia ?? []).includes(x.id));
+  if (!libres.length) { estado.usados_conceptos_dia = []; libres = [...CONCEPTOS]; }   // agotado: se reinicia
+  // IG_CONCEPTO_ID: la otra máquina ya eligió el de hoy y aquí solo se vuelve a renderizar.
+  const c = CONCEPTOS.find(x => x.id === process.env.IG_CONCEPTO_ID) ?? libres[0];   // en orden: el banco alterna leyes
+  if (!process.env.IG_CONCEPTO_ID) estado.usados_conceptos_dia = [...(estado.usados_conceptos_dia ?? []), c.id];
+  const tl = lineaDeTiempoConcepto(c.cita);
+  const frames = await capturarFotogramas(reelConcepto(c, tl), { duracion: tl.duracion, fps: 24, dir });
+  const musica = estado.reel_idx % 2 === 0
+    ? { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.18 }
+    : { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.18 };
+  montarReel({ dirFrames: frames, fps: 24, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica,
+    pistas: [{ fichero: audio('pop.mp3'), t: tl.tSubrayado, volumen: 0.5 }] });
+  const caption = [
+    `🧠 El concepto del día: ${c.titular}`,
+    `«${c.cita}»\n— ${c.ley_larga}`,
+    c.contexto,
+    `💬 ${c.pregunta}`,
+    `📚 Lo tienes en BluCop, en el bloque de ${c.bloque}.`,
+    bloqueFinal,
+  ].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: Math.round(tl.duracion * 10) / 10,
+    portada_ms: Math.round(tl.tPortada * 1000), con_voz: false, concepto: c.id, ley: c.ley_id, articulo: c.articulo_num, caption });
 
 } else if (tipo === 'reel_dato') {
   // «EL DATO» (jueves): una cifra REAL contada del banco de exámenes oficiales (o, cuando
