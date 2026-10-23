@@ -24,13 +24,15 @@ import * as T from './plantillas.mjs';
 import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_TRAMPA,
   reelDuelo, lineaDeTiempoDuelo, textosVozDuelo, reelDato, lineaDeTiempoDato, prepararDato,
   reelNumero, lineaDeTiempoNumero, textoVozPreguntaVF, textoVozRevelacionVF,
-  reelConcepto, lineaDeTiempoConcepto, reelQueEs, lineaDeTiempoQueEs } from './plantillas-reel.mjs';
+  reelConcepto, lineaDeTiempoConcepto, reelQueEs, lineaDeTiempoQueEs, reelDuda, lineaDeTiempoDuda } from './plantillas-reel.mjs';
 import { DUELOS } from './duelos.mjs';
 // Banco de «El concepto del día»: citas LITERALES de ley_articulos (BOE), validadas con
 // `node validar-conceptos.mjs` antes de entrar en el repo.
 const CONCEPTOS = JSON.parse(readFileSync(new URL('./conceptos.json', import.meta.url), 'utf8'));
 // Banco de «¿Sabrías decir qué…?»: sale del Laboratorio de la web con tools/extraer-que-es.mts.
 const QUE_ES = JSON.parse(readFileSync(new URL('./que-es.json', import.meta.url), 'utf8'));
+// Banco de «La duda del opositor»: dudas reales con respuesta y cita LITERAL (validar-dudas.mjs).
+const DUDAS = JSON.parse(readFileSync(new URL('./dudas.json', import.meta.url), 'utf8'));
 import { DATOS_OPOSICION } from './datos_oposicion.mjs';
 import { sintetizarVoz, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
 import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO, FRASES_MOTIVACION } from './copys.mjs';
@@ -46,12 +48,12 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 // DM y guardados; los hashtags ya casi no reparten.
 //
 //   L  reel        pregunta oficial ANIMADA: cronómetro, voz, música, respuesta y por qué
-//   M  reel        pregunta oficial animada (desde 2026-10-23; antes el carrusel test_5)
+//   M  reel_duda   «La duda del opositor» (desde 2026-10-23; antes el carrusel test_5)
 //   X  reel_que_es «¿Sabrías decir qué…?» (desde 2026-10-23; antes reel_trampa)
 //   J  reel_psico  psicotécnico contrarreloj (pasó aquí el 2026-10-10 desde la tarde)
-//   V  reel        pregunta oficial animada
+//   V  reel_duda   «La duda del opositor» (desde 2026-10-23)
 //   S  reel_que_es «¿Sabrías decir qué…?» (desde 2026-10-23; antes repaso_tema)
-//   D  reel        pregunta oficial animada (1 de cada 5 reels de pregunta sigue siendo un anuncio)
+//   D  reel        pregunta oficial animada (sin anuncios desde 2026-10-23)
 //
 // 2026-10-10 (decisión del usuario): la TARDE es DIARIA y alterna dos reels, ver `tarde` más
 // abajo: «NO LO CONFUNDAS» (reel_duelo, banco: duelos.mjs) y «EL NÚMERO» (reel_numero, una cifra
@@ -65,7 +67,9 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 // Siguen siendo forzables a mano. «El concepto del día» va en su propia franja (serie-concepto.mjs).
 // Miércoles y sábado: «¿Sabrías decir qué…?» (reel_que_es), quiz visual con las ilustraciones del
 // Laboratorio; sustituye al reel_trampa del miércoles (24-40 de alcance), que sigue forzable.
-const TIPO_POR_DIA = { 1: 'reel', 2: 'reel', 3: 'reel_que_es', 4: 'reel_psico', 5: 'reel', 6: 'reel_que_es', 0: 'reel' };
+// Martes y viernes: «La duda del opositor» (reel_duda), el formato que más se ve en TikTok en el
+// nicho (análisis de cuentas ajenas del 23-oct: dudas reales respondidas, 130K-800K).
+const TIPO_POR_DIA = { 1: 'reel', 2: 'reel_duda', 3: 'reel_que_es', 4: 'reel_psico', 5: 'reel_duda', 6: 'reel_que_es', 0: 'reel' };
 
 // Los tipos antiguos (sabias, psico, esquema, concepto, tres_claves, motivacion, reto…)
 // siguen existiendo y se pueden forzar a mano (`node generar.mjs sabias`), pero ya no
@@ -748,6 +752,41 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
     portada_ms: Math.round(tl.tPortada * 1000),
     respuesta_correcta: tx.letraOk, con_voz: !!vozIntro, duelo: d.id, tema: d.tema, izquierda: swap ? 'b' : 'a',
     caption: montarCaption(elegir(GANCHOS.reel_duelo, rng), `🧠 Tema ${d.tema} · ${d.norma}`) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'reel_duda') {
+  // «LA DUDA DEL OPOSITOR»: el formato que más se ve en TikTok en el nicho (ver plantillas-reel.mjs).
+  let libres = DUDAS.filter(x => !(estado.usadas_dudas ?? []).includes(x.id));
+  if (!libres.length) { estado.usadas_dudas = []; libres = [...DUDAS]; }   // agotado: se reinicia
+  const d = DUDAS.find(x => x.id === process.env.IG_DUDA_ID) ?? libres[0];
+  if (!process.env.IG_DUDA_ID) estado.usadas_dudas = [...(estado.usadas_dudas ?? []), d.id];
+  const OPC_VOZ = { rate: '+12%' };
+  const voz1 = sintetizarVoz(d.pregunta, path.join(dir, 'voz-pregunta.mp3'), OPC_VOZ);
+  const voz2 = voz1 ? sintetizarVoz(d.explicacion, path.join(dir, 'voz-explicacion.mp3'), OPC_VOZ) : null;
+  const dur = f => (f ? duracionAudio(f) : 0);
+  const tl = lineaDeTiempoDuda({ d1: dur(voz1), d2: dur(voz2), d });
+  const frames = await capturarFotogramas(reelDuda(d, tl), { duracion: tl.duracion, fps: 24, dir });
+  const pistas = [
+    { fichero: audio('pop.mp3'), t: tl.tBocadillo, volumen: 0.8 },
+    { fichero: audio('boom.mp3'), t: tl.tSello, volumen: 0.7 },
+    { fichero: audio('whoosh.mp3'), t: tl.tCita, volumen: 0.4 },
+  ];
+  if (voz1) pistas.push({ fichero: voz1, t: tl.tVoz1, volumen: 1 });
+  if (voz2) pistas.push({ fichero: voz2, t: tl.tVoz2, volumen: 1 });
+  const musica = estado.reel_idx % 2 === 0
+    ? { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.14 }
+    : { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.14 };
+  montarReel({ dirFrames: frames, fps: 24, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica, pistas,
+    vozRango: voz1 ? [tl.tVoz1, tl.tCita] : null });
+  const caption = [
+    d.pregunta,
+    `Respuesta corta: ${d.veredicto.toLowerCase().replace(/…$/, '…')}`,
+    d.explicacion,
+    `📖 ${d.ley_larga}.`,
+    '💬 ¿Tienes otra duda sobre la policía o la oposición? Déjala en comentarios y la respondemos en otro vídeo.',
+    bloqueFinal,
+  ].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000),
+    con_voz: !!voz1, duda: d.id, ley: d.ley_id, articulo: d.articulo_num, caption });
 
 } else if (tipo === 'reel_que_es') {
   // «¿SABRÍAS DECIR QUÉ…?»: quiz visual con las ilustraciones del Laboratorio (ver plantillas-reel.mjs).

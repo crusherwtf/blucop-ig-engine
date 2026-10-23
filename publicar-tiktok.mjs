@@ -41,7 +41,7 @@ if (!['reel', 'carrusel', 'imagen'].includes(meta.formato)) {
 // Desde el 2026-10-16 (decisión del usuario) a TikTok solo van los reels de preguntas y
 // psicotécnicos: nada de carruseles ni anuncios. Sale con 4 para que motor.sh genere un reel
 // de los buenos en su lugar. TIKTOK_FORZAR=1 se salta el filtro (piezas especiales a mano).
-const TIPOS_TIKTOK = new Set(['reel', 'reel_trampa', 'reel_psico', 'reel_duelo', 'reel_numero', 'reel_concepto', 'reel_que_es']);
+const TIPOS_TIKTOK = new Set(['reel', 'reel_trampa', 'reel_psico', 'reel_duelo', 'reel_numero', 'reel_concepto', 'reel_que_es', 'reel_duda']);
 if (!process.env.TIKTOK_FORZAR && !TIPOS_TIKTOK.has(meta.tipo)) {
   console.log(`TikTok: «${meta.tipo}» no es un reel de preguntas ni de psicos; no se sube.`);
   process.exit(4);

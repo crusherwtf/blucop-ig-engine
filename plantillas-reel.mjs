@@ -860,3 +860,110 @@ ${JS_UTIL}
   window.__setT(0);
 </script></body></html>`;
 }
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Reel «LA DUDA DEL OPOSITOR» (desde 2026-10-23). Sale de mirar lo que más se ve en TikTok en
+// este nicho (no de nuestros reels): los vídeos de 130K-800K responden dudas reales sobre la
+// policía y la oposición («¿se puede grabar a la policía?», «¿Policía Nacional o Guardia Civil?»,
+// «¿cobran todos lo mismo?»). Estética de TikTok, no de plantilla: la duda en un bocadillo de
+// comentario, un sello con el veredicto y la explicación en subtítulos grandes al ritmo de la
+// voz. Cierra con la cita literal (la voz no la lee) y pide la siguiente duda en comentarios.
+// Banco: dudas.json (validado contra ley_articulos con validar-dudas.mjs).
+// ═══════════════════════════════════════════════════════════════════════════
+
+// Trozos de subtítulo de 3-7 palabras, cortando en la puntuación cuando se puede.
+export function trocearSubtitulos(texto) {
+  const palabras = texto.split(/\s+/).filter(Boolean);
+  const trozos = []; let act = [];
+  for (const p of palabras) {
+    act.push(p);
+    const cierra = /[.,;:?!]$/.test(p);
+    if ((cierra && act.length >= 3) || act.length >= 7) { trozos.push(act.join(' ')); act = []; }
+  }
+  if (act.length) { if (act.length < 3 && trozos.length) trozos[trozos.length - 1] += ' ' + act.join(' '); else trozos.push(act.join(' ')); }
+  return trozos;
+}
+
+export function lineaDeTiempoDuda({ d1 = 0, d2 = 0, d = {} } = {}) {
+  const tBocadillo = 0.15, tVoz1 = 0.45;
+  const dur1 = d1 || Math.max(2.2, d.pregunta.length / 14);
+  const tSello = tVoz1 + dur1 + 0.15;
+  const tVoz2 = tSello + 0.75;
+  const dur2 = d2 || Math.max(8, d.explicacion.length / 15);
+  // Cada trozo de subtítulo entra en el instante proporcional a los caracteres ya leídos.
+  const trozos = trocearSubtitulos(d.explicacion);
+  const total = trozos.reduce((s, t) => s + t.length + 1, 0);
+  let acum = 0;
+  const tTrozos = trozos.map(t => { const ti = tVoz2 + (acum / total) * dur2; acum += t.length + 1; return Math.round(ti * 100) / 100; });
+  const tCita = tVoz2 + dur2 + 0.35;
+  const duracion = Math.round((tCita + 4.6) * 10) / 10;
+  return { tBocadillo, tVoz1, tSello, tVoz2, tTrozos, tCita, duracion, tPortada: tSello + 0.5 };
+}
+
+const COLOR_VEREDICTO = v => /^NO|NUNCA/.test(v) ? ['#EF4444', '#FEE2E2'] : /^SÍ$|^SI$|^SIEMPRE/.test(v) ? ['#10B981', '#D1FAE5'] : ['#F59E0B', '#FEF3C7'];
+
+export function reelDuda(d, tl) {
+  const trozos = trocearSubtitulos(d.explicacion);
+  const [col] = COLOR_VEREDICTO(d.veredicto);
+  const i = d.cita.indexOf(d.subrayado);
+  const cita = escaparHtml(d.cita.slice(0, i)) + `<mark>${escaparHtml(d.subrayado)}</mark>` + escaparHtml(d.cita.slice(i + d.subrayado.length));
+  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  @font-face { font-family:"Playfair Display"; src:url(${SERIF}) format("truetype"); font-weight:400 900; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; }
+  body { font-family:"Inter", -apple-system, "Helvetica Neue", "Noto Sans", sans-serif; color:#fff;
+    background: radial-gradient(1200px 900px at 50% 30%, #13254D 0%, #08101F 60%, #050A14 100%); position:relative; }
+  .anim { opacity:0; will-change:transform, opacity; }
+  .bocadillo { position:absolute; left:80px; right:80px; top:300px; background:#fff; color:#0B1220; border-radius:44px; padding:34px 40px 40px;
+    box-shadow:0 24px 70px rgba(0,0,0,.45); transform-origin:20% 100%; }
+  .bocadillo:after { content:""; position:absolute; left:70px; bottom:-26px; border:28px solid transparent; border-top-color:#fff; border-bottom:0; }
+  .bocadillo .quien { display:flex; align-items:center; gap:16px; font-size:27px; font-weight:700; color:#5B6475; margin-bottom:16px; }
+  .bocadillo .quien i { width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#60A5FA,#1D4ED8); display:block; }
+  .bocadillo .q { font-size:62px; font-weight:800; line-height:1.12; letter-spacing:-1px; }
+  .sello { position:absolute; left:50%; top:760px; transform-origin:center; padding:18px 54px; border:10px solid ${col}; color:${col}; border-radius:26px;
+    font-size:120px; font-weight:900; letter-spacing:2px; white-space:nowrap; background:rgba(5,10,20,.55); }
+  .subs { position:absolute; left:70px; right:70px; top:1060px; height:420px; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .sub { position:absolute; left:0; right:0; font-size:80px; font-weight:900; line-height:1.15; letter-spacing:-.5px;
+    text-shadow:0 4px 0 rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.6); }
+  .sub b { color:#FDE047; }
+  .cita { position:absolute; left:72px; right:72px; top:1010px; background:#121A28; border:2px solid #1E2838; border-radius:36px; padding:44px 48px; }
+  .cita .k { font-size:24px; font-weight:800; letter-spacing:4px; color:#60A5FA; margin-bottom:18px; }
+  .cita .t { font-family:"Playfair Display", Georgia, serif; font-size:46px; line-height:1.3; color:#F5F7FB; max-height:360px; overflow:hidden; }
+  .cita mark { background:none; color:inherit; box-shadow: inset 0 -8px 0 rgba(59,130,246,.75); }
+  .cita .r { margin-top:20px; font-size:24px; color:#8A93A6; font-weight:600; }
+  .cta { position:absolute; left:0; right:0; top:1500px; text-align:center; font-size:38px; font-weight:800; color:#AFC6F5; }
+  .marca { position:absolute; left:0; right:0; top:200px; display:flex; justify-content:center; align-items:center; gap:12px; font-size:28px; font-weight:800; color:#AFC6F5; letter-spacing:1px; }
+  .marca img { width:40px; height:40px; object-fit:contain; }
+</style></head><body>
+  <div class="marca anim" id="marca"><img src="${LOGO}">LA DUDA DEL OPOSITOR</div>
+  <div class="bocadillo anim" id="boc"><div class="quien"><i></i>Pregunta de un opositor</div><div class="q" id="q">${escaparHtml(d.pregunta)}</div></div>
+  <div class="sello anim" id="sello">${escaparHtml(d.veredicto)}</div>
+  <div class="subs">${trozos.map((t, k) => `<div class="sub anim" id="s${k}">${escaparHtml(t)}</div>`).join('')}</div>
+  <div class="cita anim" id="cita"><div class="k">LO QUE DICE LA LEY</div><div class="t" id="ct">${cita}</div><div class="r">${escaparHtml(d.referencia)}</div></div>
+  <div class="cta anim" id="cta">¿Tienes otra duda? Déjala en comentarios 👇</div>
+<script>
+${JS_UTIL}
+  ajustar($('q'), 62, 44); ajustar($('ct'), 46, 32);
+  const TL = ${JSON.stringify(tl)}, N = ${trozos.length};
+  window.__setT = t => {
+    entra($('marca'), t, 0, 0.5, 0, -20);
+    // El bocadillo entra con un pequeño «pop» y sube a la cabecera cuando llega el sello.
+    const pb = prog(t, TL.tBocadillo, 0.35); const b = $('boc');
+    const sube = prog(t, TL.tSello + 0.25, 0.5);
+    b.style.opacity = pb; b.style.transform = 'scale(' + (0.86 + 0.14 * pb) + ') translateY(' + (-sube * 10) + 'px)';
+    // Sello: cae grande, golpea y se queda torcido.
+    const s = $('sello'); const ps = clamp((t - TL.tSello) / 0.22, 0, 1);
+    s.style.opacity = ps; s.style.transform = 'translateX(-50%) rotate(-7deg) scale(' + (2.2 - 1.2 * easeOut(ps)) + ')';
+    // Subtítulos: uno cada vez; el que entra sube un poco y desaparece el anterior.
+    for (let k = 0; k < N; k++) {
+      const el = $('s' + k); const ini = TL.tTrozos[k], fin = k < N - 1 ? TL.tTrozos[k + 1] : TL.tCita;
+      const vis = t >= ini && t < fin; const p = prog(t, ini, 0.16);
+      el.style.opacity = vis ? p : 0; el.style.transform = 'translateY(' + ((1 - p) * 24) + 'px) scale(' + (0.94 + 0.06 * p) + ')';
+    }
+    // Cita literal al final: los subtítulos ceden el sitio.
+    const pc = prog(t, TL.tCita, 0.5); $('cita').style.opacity = pc; $('cita').style.transform = 'translateY(' + ((1 - pc) * 50) + 'px)';
+    entra($('cta'), t, TL.tCita + 0.8, 0.5, 0, 20);
+  };
+  window.__setT(0);
+</script></body></html>`;
+}
