@@ -66,7 +66,10 @@ const n0 = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
 export const redondear = (v, d = 2) => (Number.isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null);
 
 // Mercado: cuánto supera la pieza a su propia base.
-export const puntuacionMercado = p => n0(p.vistas) / Math.max(n0(p.seguidores_cuenta), 500);
+// Si la fuente no da los seguidores (los hashtags de Instagram no los traen), se asume una cuenta
+// mediana del nicho (20.000): si no, 900K vistas sin base darían 1.800 puntos y taparían todo.
+const SEGUIDORES_DESCONOCIDOS = 20000;
+export const puntuacionMercado = p => n0(p.vistas) / Math.max(n0(p.seguidores_cuenta) || SEGUIDORES_DESCONOCIDOS, 500);
 // Propia: lo que reparte Instagram (no las vistas). En TikTok, sin alcance: vistas/50.
 export function puntuacionPropia(p, seguidoresPropios) {
   const base = 5 * n0(p.compartidos) + 3 * n0(p.guardados) + 2 * n0(p.comentarios);

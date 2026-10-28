@@ -48,7 +48,7 @@ function puntuar(f, segPropiosIG) {
   const v = f.vistas ?? null;
   if (!f.propia) {
     if (v === null) return null;
-    return redondea(v / Math.max(f.seguidores_cuenta ?? 0, 500));
+    return redondea(v / Math.max(f.seguidores_cuenta || 20000, 500));   // sin seguidores conocidos: cuenta mediana del nicho (igual que radar/lib/comun.mjs)
   }
   const base = 5 * (f.compartidos ?? 0) + 3 * (f.guardados ?? 0) + 2 * (f.comentarios ?? 0);
   if (f.plataforma === 'tiktok') return redondea(base + (v ?? 0) / 50);

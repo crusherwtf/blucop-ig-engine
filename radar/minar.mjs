@@ -16,7 +16,10 @@ import * as ia from './lib/ia.mjs';
 
 const args = new Set(process.argv.slice(2));
 const DEMO = args.has('--demo');
-const DIAS = 14;
+// Mercado: 90 días (las cuentas del nicho publican poco y sus grandes éxitos son de meses atrás;
+// con 14 días el primer barrido real dejó 7 piezas). Propias: 14 días (lo que mide la Graph API).
+const DIAS = 90;
+const DIAS_PROPIAS = 14;
 const usarIA = !DEMO && !args.has('--sin-ia') && ia.disponible();
 
 // Ejecuta `fn` sobre `items` con concurrencia limitada.
@@ -25,8 +28,10 @@ async function enParalelo(items, fn, n = 6) {
   await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const it = items[i++]; await fn(it); } }));
 }
 
-let piezas = (await leerPiezas({ dias: DIAS })).filter(p => (p.fuente === 'demo') === DEMO);
-console.log(`Radar · minar${DEMO ? ' (DEMO)' : ''}: ${piezas.length} piezas de los últimos ${DIAS} días · clasificación: ${usarIA ? 'IA (Haiku)' : 'palabras clave'}`);
+const limitePropias = Date.now() - DIAS_PROPIAS * 86400000;
+let piezas = (await leerPiezas({ dias: DIAS })).filter(p => (p.fuente === 'demo') === DEMO)
+  .filter(p => !p.propia || !p.publicado_en || Date.parse(p.publicado_en) >= limitePropias);
+console.log(`Radar · minar${DEMO ? ' (DEMO)' : ''}: ${piezas.length} piezas (mercado ${DIAS} d, propias ${DIAS_PROPIAS} d) · clasificación: ${usarIA ? 'IA (Haiku)' : 'palabras clave'}`);
 if (!piezas.length) { console.log('Nada que minar (¿ha corrido explorar?). No toco radar_patrones.'); process.exit(0); }
 
 // Seguidores propios: la captura más reciente de cada plataforma.

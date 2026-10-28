@@ -1,6 +1,6 @@
 # Radar BluCop · 2026-10-28
 
-> Generado por `radar/informe.mjs` el 2026-10-28 07:28 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
+> Generado por `radar/informe.mjs` el 2026-10-28 07:29 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
 
 ## Tablero
 
@@ -21,12 +21,12 @@ Decisión para **2026-10-29**:
 
 | Franja | Tipo | Id elegido | Gancho | Motivo |
 |---|---|---|---|---|
-| Mañana · TikTok | `reel_dentro` | (orden del banco) | — (primera línea propia del tipo) | sin tema caliente específico; lo nuestro rinde 3 pts de media (×1.29); ningún elemento del banco encaja con lo caliente: sigue el orden del banco |
-| Mediodía | `reel_dato` | (orden del banco) | Esta cifra cambia tu orden de repaso 📊 | sin tema caliente específico; sin medición propia (×1) |
+| Mañana · TikTok | `reel_dentro` | (orden del banco) | — (primera línea propia del tipo) | tema policia_por_dentro 10 % en el mercado; lo nuestro rinde 3 pts de media (×1.29); ningún elemento del banco encaja con lo caliente: sigue el orden del banco |
+| Mediodía | `reel_dato` | (orden del banco) | Esta cifra cambia tu orden de repaso 📊 | tema convocatoria 2 % en el mercado; sin medición propia (×1) |
 | Concepto del día | `reel_concepto` | (orden del banco) | — (primera línea propia del tipo) | sin tema caliente específico; lo nuestro rinde 10.37 pts de media (×2); sin ganadoras de su tema: sigue el orden del banco |
 | Tarde | `reel_duelo` | (orden del banco) | La confusión clásica del temario 🧠 | sin tema caliente específico; lo nuestro rinde 1 pts de media (×0.86) |
 
-Hashtags: #oposiciones #policianacional #cnp #opositores #opositor
+Hashtags: #policianacional #oposiciones #cnp #opositores #opositor
 
 ## Mercado: top 10 de los últimos 7 días
 
@@ -44,21 +44,21 @@ Hashtags: #oposiciones #policianacional #cnp #opositores #opositor
 
 ## Patrones
 
-- **Mercado (14 d):** 7 piezas vigiladas, 6 ganadoras (1 ⭐).
-- **Tema caliente:** historia_personal (34 %), policia_por_dentro (0 %).
-- **Gancho que gana:** dato_cifra (56 %), historia (44 %).
-- **Duración mediana de las ganadoras:** 48 s.
+- **Mercado (90 d):** 15 piezas vigiladas, 13 ganadoras (8 ⭐).
+- **Tema caliente:** test (22 %), policia_por_dentro (10 %), historia_personal (4 %).
+- **Gancho que gana:** historia (67 %), error_comun (24 %).
+- **Duración mediana de las ganadoras:** 50 s.
 - **Lo nuestro que mejor reparte:** reel_concepto (10.37 puntos de media en 9 pieza/s).
 
-**Temas:** otro 66 % (3) · historia_personal 34 % (2) · policia_por_dentro 0 % (1)
+**Temas:** otro 60 % (5) · test 22 % (1) · policia_por_dentro 10 % (3) · historia_personal 4 % (2) · convocatoria 2 % (1) · psico 1 % (1)
 
-**Ganchos:** dato_cifra 56 % (1) · historia 44 % (4) · pregunta_directa 0 % (1)
+**Ganchos:** historia 67 % (8) · error_comun 24 % (2) · dato_cifra 7 % (1) · noticia 2 % (1) · pregunta_directa 0 % (1)
 
-**Formatos:** texto_sobre_video 56 % (1) · cara 34 % (3) · otro 10 % (2)
+**Formatos:** otro 54 % (4) · texto_sobre_video 40 % (5) · cara 7 % (4)
 
-**CTA:** guardar 56 % (1) · ninguna 44 % (5)
+**CTA:** ninguna 82 % (9) · guardar 9 % (2) · enlace 7 % (1) · comentar 1 % (1)
 
-Ejemplos del gancho que gana (dato_cifra): «8 horas en la biblioteca no te acercan más a la plaza.»
+Ejemplos del gancho que gana (historia): «Un porquito de mi día 💙» · «Dispersan con gas pimienta la movilización de Cibeles ¿QUÉ PAÍS DEFIENDE ESTA P…» · «Ayer celebramos en Lloret de Mar el Día de la Policía Nacional, en honor a sus …»
 
 ## Lo nuestro por tipo
 
