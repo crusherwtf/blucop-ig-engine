@@ -1,6 +1,6 @@
 # Radar BluCop · 2026-10-28
 
-> Generado por `radar/informe.mjs` el 2026-10-28 07:42 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
+> Generado por `radar/informe.mjs` el 2026-10-28 07:47 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
 
 ## Tablero
 
@@ -21,46 +21,47 @@ Decisión para **2026-10-29**:
 
 | Franja | Tipo | Id elegido | Gancho | Motivo |
 |---|---|---|---|---|
-| Mañana · TikTok | `reel_dentro` | (orden del banco) | — (primera línea propia del tipo) | tema policia_por_dentro 7 % en el mercado; lo nuestro rinde 3 pts de media (×1.29); ningún elemento del banco encaja con lo caliente: sigue el orden del banco |
-| Mediodía | `reel_dato` | (orden del banco) | La convocatoria no avisa dos veces: el dato que debes mirar… | tema convocatoria 16 % en el mercado; sin medición propia (×1) |
+| Mañana · TikTok | `reel_dato` | (orden del banco) | Contado pregunta a pregunta, no a ojo 📊 | tema convocatoria 34 % en el mercado; sin medición propia (×1) |
+| Mediodía | `reel_dentro` | (orden del banco) | — (primera línea propia del tipo) | tema policia_por_dentro 2 % en el mercado; lo nuestro rinde 3 pts de media (×1.29); ningún elemento del banco encaja con lo caliente: sigue el orden del banco |
 | Concepto del día | `reel_concepto` | (orden del banco) | — (primera línea propia del tipo) | sin tema caliente específico; lo nuestro rinde 10.37 pts de media (×2); sin ganadoras de su tema: sigue el orden del banco |
-| Tarde | `reel_duelo` | (orden del banco) | Ayer pensé en dejarlo todo a mitad de tema, y esto fue lo q… | sin tema caliente específico; lo nuestro rinde 1 pts de media (×0.86) |
+| Tarde | `reel_duelo` | (orden del banco) | La confusión clásica del temario 🧠 | sin tema caliente específico; lo nuestro rinde 1 pts de media (×0.86) |
 
-Hashtags: #policianacional #oposiciones #cnp #opositor #escalabasica
+Hashtags: #policianacional #oposiciones #escalabasica #cnp #opositores
 
 ## Mercado: top 10 de los últimos 7 días
 
 | # | Cuenta | Vistas | Puntos | Tema | Pieza |
 |---|---|---:|---:|---|---|
-| 1 | TT @blueprojectcnp | 7208 ⭐ | 14.4 | otro | [8 horas en la biblioteca no te acercan más a la plaza.](https://www.tiktok.com/@blueprojectcnp/video/7701327676082113814) |
-| 2 | TT @carlaaafdez__ | 4799 | 5 | historia_personal | [vlogggggg día 14 de una opositora totalmente nueva en esto 💙🧋🌟🌟](https://www.tiktok.com/@carlaaafdez__/video/7701318767506148641) |
-| 3 | TT @maikoljiordan | 4638 | 3.8 | historia_personal | [Oct Vlog \| day in my life estudiando y entrenado para ser Policía Na…](https://www.tiktok.com/@maikoljiordan/video/7701410381310266646) |
-| 4 | TT @honorispol | 4600 | 3.6 | motivacion | [Prueba de 1000 metros, acceso Policía Nacional.](https://www.tiktok.com/@honorispol/video/7701343237880941846) |
-| 5 | TT @academiaufpsevilla | 5362 | 2.7 | otro | [Ya es OFICIAL!!🚨 Primera semana de NOVIEMBRE, realización de pruebas…](https://www.tiktok.com/@academiaufpsevilla/video/7699361302757608726) |
-| 6 | TT @angelnavarra_ | 2966 | 0.3 | — | [Ánimo que podéis! 💙#pruebas #opositor #motivacion #esfuerzo #policia…](https://www.tiktok.com/@angelnavarra_/video/7701101081715133718) |
-| 7 | TT @policia | 18.300 | 0 | otro | [👮🏻‍♂️👮🏻‍♀️Solo podemos sentir orgullo de nuestros agentes César y…](https://www.tiktok.com/@policia/video/7701343567469481249) |
-| 8 | TT @policia | 14.700 | 0 | policia_por_dentro | [Y tú, ¿cómo querrías que fuese el primer día de Sara?](https://www.tiktok.com/@policia/video/7700568153729912086) |
-| 9 | TT @policia | 5812 | 0 | — | [Se quedaron sin #merienda 😋 Intervenidos 1.000 kilos de "chocolate" …](https://www.tiktok.com/@policia/video/7700967126609202464) |
+| 1 | TT @blueprojectcnp | 7208 ⭐ | 14.4 | motivacion | [8 horas en la biblioteca no te acercan más a la plaza.](https://www.tiktok.com/@blueprojectcnp/video/7701327676082113814) |
+| 2 | TT @carlaaafdez__ | 4799 | 5 | historia_personal | [vlogggggg día 14 de una opositora totalmente nueva en esto](https://www.tiktok.com/@carlaaafdez__/video/7701318767506148641) |
+| 3 | TT @maikoljiordan | 4647 | 3.8 | historia_personal | [Oct Vlog \| day in my life estudiando y entrenado para ser Policía Na…](https://www.tiktok.com/@maikoljiordan/video/7701410381310266646) |
+| 4 | TT @honorispol | 4604 | 3.6 | motivacion | [Prueba de 1000 metros, acceso Policía Nacional.](https://www.tiktok.com/@honorispol/video/7701343237880941846) |
+| 5 | TT @academiaufpsevilla | 5362 | 2.7 | convocatoria | [Ya es OFICIAL!! Primera semana de NOVIEMBRE, realización de pruebas f…](https://www.tiktok.com/@academiaufpsevilla/video/7699361302757608726) |
+| 6 | TT @angelnavarra_ | 2967 | 0.3 | — | [Ánimo que podéis! 💙#pruebas #opositor #motivacion #esfuerzo #policia…](https://www.tiktok.com/@angelnavarra_/video/7701101081715133718) |
+| 7 | TT @policia_prime | 3383 | 0.2 | — | [¿Estás preparando las oposiciones a Policía Nacional? 👮‍♂️ ¡Este con…](https://www.tiktok.com/@policia_prime/video/7701038335975836960) |
+| 8 | TT @policia | 18.300 | 0 | policia_por_dentro | [Solo podemos sentir orgullo de nuestros agentes César y Francisco Jav…](https://www.tiktok.com/@policia/video/7701343567469481249) |
+| 9 | TT @policia | 14.700 | 0 | otro | [Y tú, ¿cómo querrías que fuese el primer día de Sara?](https://www.tiktok.com/@policia/video/7700568153729912086) |
+| 10 | TT @policia | 5814 | 0 | — | [Se quedaron sin #merienda 😋 Intervenidos 1.000 kilos de "chocolate" …](https://www.tiktok.com/@policia/video/7700967126609202464) |
 
 ⭐ = estrella (≥ 50.000 vistas o ≥ 10 puntos). Puntos = vistas / seguidores de la cuenta (mín. 500).
 
 ## Patrones
 
-- **Mercado (90 d):** 19 piezas vigiladas, 16 ganadoras (10 ⭐).
-- **Tema caliente:** test (25 %), convocatoria (16 %), policia_por_dentro (7 %).
-- **Gancho que gana:** historia (53 %), dato_cifra (19 %).
-- **Duración mediana de las ganadoras:** 48 s.
+- **Mercado (90 d):** 21 piezas vigiladas, 17 ganadoras (11 ⭐).
+- **Tema caliente:** historia_personal (42 %), convocatoria (34 %), test (8 %).
+- **Gancho que gana:** historia (45 %), noticia (26 %).
+- **Duración mediana de las ganadoras:** 46 s.
 - **Lo nuestro que mejor reparte:** reel_concepto (10.37 puntos de media en 9 pieza/s).
 
-**Temas:** otro 46 % (5) · test 25 % (2) · convocatoria 16 % (2) · policia_por_dentro 7 % (3) · historia_personal 3 % (2) · motivacion 1 % (1)
+**Temas:** historia_personal 42 % (4) · convocatoria 34 % (5) · test 8 % (1) · otro 8 % (3) · motivacion 7 % (2) · policia_por_dentro 2 % (2)
 
-**Ganchos:** historia 53 % (9) · dato_cifra 19 % (2) · error_comun 18 % (2) · lista 8 % (1) · noticia 2 % (1) · pregunta_directa 0 % (1)
+**Ganchos:** historia 45 % (7) · noticia 26 % (4) · dato_cifra 14 % (1) · lista 9 % (3) · error_comun 5 % (1) · pregunta_directa 0 % (1)
 
-**Formatos:** texto_sobre_video 45 % (6) · otro 41 % (4) · captura_pantalla 8 % (1) · cara 6 % (5)
+**Formatos:** cara 67 % (8) · texto_sobre_video 33 % (8) · animacion 0 % (1)
 
-**CTA:** ninguna 86 % (12) · guardar 7 % (2) · enlace 6 % (1) · comentar 1 % (1)
+**CTA:** ninguna 70 % (13) · comentar 24 % (2) · seguir 5 % (1) · enlace 2 % (1)
 
-Ejemplos del gancho que gana (historia): «Un porquito de mi día 💙» · «Dispersan con gas pimienta la movilización de Cibeles ¿QUÉ PAÍS DEFIENDE ESTA P…» · «Ayer celebramos en Lloret de Mar el Día de la Policía Nacional, en honor a sus …»
+Ejemplos del gancho que gana (historia): «Un porquito de mi día 💙» · «Ayer celebramos en Lloret de Mar el Día de la Policía Nacional, en honor a sus …» · «Bienvenidos, 42»
 
 ## Lo nuestro por tipo
 
@@ -87,7 +88,7 @@ Peor: `reel_duelo` (0 pts, alcance 68) · `?` (0 pts, alcance 56) · `reel_psico
 ## Presupuesto del explorador
 
 - demo: false
-- cuando: 2026-10-28T07:42:31.738Z
+- cuando: 2026-10-28T07:46:18.206Z
 - porFuente.apify_perfil: 25
 - porFuente.apify_hashtag: 6
 - porFuente.apify_busqueda: 6
