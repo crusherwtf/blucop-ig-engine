@@ -192,14 +192,25 @@ export async function clasificarPiezas(piezas, { lote = 25 } = {}) {
 const EMOJIS = /\p{Extended_Pictographic}/gu;
 
 // Una primera línea de caption (≤ 90 caracteres), sin cifras, en español de España. null si no valida.
+// Qué enseña de verdad cada tipo de reel: el gancho tiene que hablar de ESO, no de otra cosa.
+const QUE_ES_LA_PIEZA = {
+  reel: 'una pregunta oficial de examen animada, con cronómetro y la respuesta explicada',
+  reel_trampa: 'una pregunta oficial de examen con palabra trampa (NO, EXCEPTO, SALVO) marcada',
+  reel_psico: 'un psicotécnico contrarreloj (series, analogías, lógica)',
+  reel_duelo: 'dos conceptos del temario que se confunden, puestos frente a frente («No lo confundas»)',
+  reel_numero: 'un verdadero o falso sobre una cifra del temario',
+  reel_dato: 'datos reales de qué cae en el examen, sacados del banco de preguntas oficiales',
+};
+// Un gancho que cuenta una anécdota en primera persona es inventado: BluCop es una app, no una persona.
+const RE_ANECDOTA = /\b(ayer|anoche|hoy me|me pasó|lo que pasó|pensé|mi historia|mi primer|cuando yo|yo me|me presenté|aprobé|suspendí)\b/i;
 export async function redactarGancho({ gancho_tipo, tema, tipo_motor, ejemplos = [] }) {
-  const sistema = `Eres el redactor de BluCop, una app de preparación para la oposición a Policía Nacional (Escala Básica). Escribes la PRIMERA LÍNEA de un caption de Instagram/TikTok: el gancho. Reglas: español de España, tuteo, máximo 90 caracteres, una sola línea, como mucho un emoji, sin hashtags, SIN NINGUNA CIFRA ni porcentaje ni dato inventado (ni dígitos ni números escritos como dato), sin prometer resultados. No copies los ejemplos: inspírate en su mecánica.`;
-  const usuario = `Tipo de gancho que está ganando: ${gancho_tipo}\nTema: ${tema}\nTipo de pieza que vamos a publicar: ${tipo_motor}\nEjemplos de ganchos que funcionan en el nicho:\n${ejemplos.slice(0, 5).map(e => `- ${e}`).join('\n') || '- (sin ejemplos)'}\n\nDevuelve JSON: {"gancho": "..."}`;
+  const sistema = `Eres el redactor de BluCop, una app de preparación para la oposición a Policía Nacional (Escala Básica). Escribes la PRIMERA LÍNEA de un caption de Instagram/TikTok: el gancho. Reglas: español de España, tuteo, máximo 90 caracteres, una sola línea, como mucho un emoji, sin hashtags, SIN NINGUNA CIFRA ni porcentaje ni dato inventado (ni dígitos ni números escritos como dato), sin prometer resultados. BluCop es una app, no una persona: PROHIBIDO narrar anécdotas o vivencias en primera persona («ayer pensé…», «cuando me presenté…»); si el gancho ganador es de tipo «historia», plantéalo como la situación del opositor en segunda persona («si te ha pasado que…»). El gancho debe hablar de lo que la pieza enseña de verdad (se te dice abajo), nunca de otra cosa. No copies los ejemplos: inspírate en su mecánica.`;
+  const usuario = `Tipo de gancho que está ganando: ${gancho_tipo}\nTema caliente del nicho: ${tema}\nTipo de pieza que vamos a publicar: ${tipo_motor}\nLo que la pieza enseña de verdad: ${QUE_ES_LA_PIEZA[tipo_motor] ?? 'contenido real del temario o del banco de preguntas'}\nEjemplos de ganchos que funcionan en el nicho:\n${ejemplos.slice(0, 5).map(e => `- ${e}`).join('\n') || '- (sin ejemplos)'}\n\nDevuelve JSON: {"gancho": "..."}`;
   const esquema = { type: 'object', additionalProperties: false, required: ['gancho'], properties: { gancho: { type: 'string' } } };
   try {
     const j = jsonDe(await mensaje({ modelo: MODELO_REDACTAR, system: sistema, usuario, schema: esquema, maxTokens: 2000, effort: 'low' }));
     const g = String(j.gancho ?? '').replace(/\s+/g, ' ').trim();
-    if (!g || g.length > 90 || /\d/.test(g) || g.includes('#') || (g.match(EMOJIS) ?? []).length > 2) return null;
+    if (!g || g.length > 90 || /\d/.test(g) || g.includes('#') || (g.match(EMOJIS) ?? []).length > 2 || RE_ANECDOTA.test(g)) return null;
     return g;
   } catch (e) { console.error(`  IA: gancho no redactado (${e.message}).`); return null; }
 }

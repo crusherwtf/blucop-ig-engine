@@ -72,15 +72,18 @@ const propias = piezas.filter(p => p.propia);
 const ganadoras = mercado.filter(p => esGanadora(p, p.puntuacion)).sort((a, b) => b.puntuacion - a.puntuacion);
 const estrellas = ganadoras.filter(p => esEstrella(p, p.puntuacion));
 
-// ── Clasificación: ganadoras + todas las propias (lo ya clasificado no se repite) ──
-const objetivo = [...ganadoras, ...propias].filter(p => args.has('--reclasificar') || !p.clasificacion);
+// ── Clasificación: ganadoras + todas las propias ──
+// Lo ya clasificado no se repite, salvo que lo clasificaran las palabras clave y hoy haya IA:
+// entonces se mejora (la ficha guarda `via`: 'ia' o 'palabras').
+const objetivo = [...ganadoras, ...propias].filter(p => args.has('--reclasificar') || !p.clasificacion || (usarIA && p.clasificacion.via !== 'ia'));
 if (objetivo.length) {
   const entrada = objetivo.map(p => ({ id_externo: p.id_externo, cuenta: p.cuenta, texto: p.texto, duracion_s: p.duracion_s, propia: p.propia }));
   const fichas = usarIA ? await ia.clasificarPiezas(entrada) : entrada.map(ia.clasificarPorPalabras);
   let deIA = 0;
   await enParalelo(objetivo.map((p, i) => [p, fichas[i]]), async ([p, f]) => {
-    const { origen, id_externo, ...clasificacion } = f;
+    const { origen, id_externo, ...resto } = f;
     if (origen === 'ia') deIA++;
+    const clasificacion = { ...resto, via: origen === 'ia' ? 'ia' : 'palabras' };
     p.clasificacion = clasificacion;
     await patchPieza(p.plataforma, p.id_externo, { clasificacion });
   });
