@@ -17,7 +17,7 @@ import { chromium } from 'playwright';
 import { writeFileSync, readFileSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import {
-  RAIZ, sql, rngConSemilla, elegir, leerEstado, guardarEstado,
+  RAIZ, sql, rngConSemilla, elegir, leerEstado, guardarEstado, kvLeer,
   hoyMadrid, asegurarDir, ffmpeg, asegurarMedia,
 } from './lib/util.mjs';
 import * as T from './plantillas.mjs';
@@ -134,8 +134,43 @@ if (tipo === 'estatico') {
   const dias = Math.floor(Date.parse(fecha + 'T12:00:00Z') / 86400000);
   tipo = POOL_ESTATICO[dias % POOL_ESTATICO.length];
 }
-const rng = rngConSemilla(fecha + tipo);
+let rng = rngConSemilla(fecha + tipo);
 const estado = await leerEstado();
+
+// ── Radar (radar/decidir.mjs) ────────────────────────────────────────────────
+// Cada día el radar decide por franja (RADAR_FRANJA: manana_tiktok / mediodia / concepto / tarde,
+// la exporta motor.sh o serie-concepto.mjs) qué tipo, qué id del banco, qué gancho y qué hashtags
+// toca. Solo manda si: el tipo viene del calendario (no forzado por argv, salvo RADAR_SOBRE_FORZADO=1
+// que ponen la franja de mañana y el concepto), no hay campaña, no hay IG_SIN_RADAR=1 y la decisión
+// es DE HOY y no es de demostración. Si algo falla, el calendario sigue intacto.
+// OJO: la consola va por stderr; motor.sh lee la carpeta de la salida estándar.
+{
+  const forzado = !!process.argv[2] && !['auto', 'tarde'].includes(process.argv[2]);
+  if (process.env.RADAR_FRANJA && !process.env.IG_SIN_RADAR && !campania && fecha === hoyMadrid()
+      && (!forzado || process.env.RADAR_SOBRE_FORZADO)) {
+    try {
+      const dec = process.env.IG_RADAR_JSON ? JSON.parse(readFileSync(process.env.IG_RADAR_JSON, 'utf8')) : await kvLeer('radar_decision');   // IG_RADAR_JSON: solo para pruebas
+      const f = dec && !dec.demo && dec.fecha === fecha ? dec.franjas?.[process.env.RADAR_FRANJA] : null;
+      const permitidos = JSON.parse(readFileSync(new URL('./radar/config.json', import.meta.url), 'utf8')).franjas_permitidas?.[process.env.RADAR_FRANJA] ?? [];
+      if (f?.tipo && permitidos.includes(f.tipo)) {
+        const USADAS = { IG_DUDA_ID: 'usadas_dudas', IG_DENTRO_ID: 'usados_dentro', IG_QUE_ES_ID: 'usados_que_es', IG_CONCEPTO_ID: 'usados_conceptos_dia' };
+        const calendario = tipo;
+        tipo = f.tipo;
+        rng = rngConSemilla(fecha + tipo);
+        let eligio = false;
+        for (const [k, id] of Object.entries(f.ids ?? {})) {
+          if (USADAS[k] && id && !process.env[k] && !(estado[USADAS[k]] ?? []).includes(id)) { process.env[k] = id; eligio = true; }
+        }
+        // La tarde reconoce su carpeta por el tipo (lib/candado.mjs); un tipo ajeno a la tarde lleva el sufijo `-tarde`.
+        if (process.env.RADAR_FRANJA === 'tarde' && !['reel_duelo', 'reel_numero', 'cuenta_atras'].includes(tipo) && !process.env.IG_SUFIJO && !process.env.IG_CARPETA) process.env.IG_SUFIJO = '-tarde';
+        if (eligio) process.env.IG_RADAR_ELIGIO = '1';   // este id lo eligió el radar aquí: SÍ hay que marcarlo como usado
+        if (f.gancho && !process.env.IG_GANCHO_RADAR) process.env.IG_GANCHO_RADAR = f.gancho;
+        if (f.hashtags?.length && !process.env.IG_HASHTAGS_RADAR) process.env.IG_HASHTAGS_RADAR = f.hashtags.join(' ');
+        console.error(`radar: franja ${process.env.RADAR_FRANJA} → tipo ${tipo}${tipo !== calendario ? ` (calendario: ${calendario})` : ''} (${f.motivo ?? 'sin motivo'})`);
+      }
+    } catch (e) { console.error(`radar: ignorado (${e.message}); sigo con el calendario.`); }
+  }
+}
 
 // Uno de cada cuatro reels es un anuncio ya montado; los otros tres son pregunta en vídeo.
 // La proporción importa: solo hay 4 anuncios (ANUNCIOS), así que al 50% se repetirían cada
@@ -538,6 +573,7 @@ async function plazasFundador() {
 //   3. pregunta abierta       → comentarios
 //   4. CTA de guardado        → guardados (la señal que más alarga la vida del post)
 function montarCaption(gancho, extra = '') {
+  gancho = process.env.IG_GANCHO_RADAR || gancho;   // el radar manda sobre el gancho elegido al azar
   const clave = GANCHOS[tipo] ? tipo : (tipo.startsWith('reel') ? 'reel' : tipo);
   // En campaña, TODOS los captions llevan la línea de cuenta atrás al 26-S.
   const cuentaAtras = campania ? lineaCuentaAtras(fecha) : '';
@@ -552,7 +588,8 @@ function montarCaption(gancho, extra = '') {
 
 // ── Tipos ──────────────────────────────────────────────────────────────────
 const plazas = await plazasFundador();
-const bloqueFinal = [elegir(CTAS, rng), ctaFundadores(plazas), '', hashtagsDelDia(rng)].filter(Boolean).join('\n');
+const hashtagsAzar = hashtagsDelDia(rng);   // se calcula siempre para no mover la secuencia del rng
+const bloqueFinal = [elegir(CTAS, rng), ctaFundadores(plazas), '', process.env.IG_HASHTAGS_RADAR || hashtagsAzar].filter(Boolean).join('\n');
 
 // Todos los carruseles cierran con la misma slide: pide guardar y compartir. Es la que
 // convierte una visita en un guardado, y el guardado es lo que mantiene vivo el post.
@@ -762,7 +799,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   let libres = DENTRO.filter(x => !(estado.usados_dentro ?? []).includes(x.id));
   if (!libres.length) { estado.usados_dentro = []; libres = [...DENTRO]; }   // agotado: se reinicia
   const p = DENTRO.find(x => x.id === process.env.IG_DENTRO_ID) ?? libres[0];
-  if (!process.env.IG_DENTRO_ID) estado.usados_dentro = [...(estado.usados_dentro ?? []), p.id];
+  if (!process.env.IG_DENTRO_ID || process.env.IG_RADAR_ELIGIO) estado.usados_dentro = [...(estado.usados_dentro ?? []), p.id];
   const img = 'data:image/webp;base64,' + readFileSync(path.join(RAIZ, 'marca', 'policia-dentro', `${p.id}.webp`)).toString('base64');
   const OPC_VOZ = { rate: '+12%' };
   const voz1 = sintetizarVoz(p.gancho, path.join(dir, 'voz-gancho.mp3'), OPC_VOZ);
@@ -798,7 +835,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   let libres = DUDAS.filter(x => !(estado.usadas_dudas ?? []).includes(x.id));
   if (!libres.length) { estado.usadas_dudas = []; libres = [...DUDAS]; }   // agotado: se reinicia
   const d = DUDAS.find(x => x.id === process.env.IG_DUDA_ID) ?? libres[0];
-  if (!process.env.IG_DUDA_ID) estado.usadas_dudas = [...(estado.usadas_dudas ?? []), d.id];
+  if (!process.env.IG_DUDA_ID || process.env.IG_RADAR_ELIGIO) estado.usadas_dudas = [...(estado.usadas_dudas ?? []), d.id];
   const OPC_VOZ = { rate: '+12%' };
   const voz1 = sintetizarVoz(d.pregunta, path.join(dir, 'voz-pregunta.mp3'), OPC_VOZ);
   const voz2 = voz1 ? sintetizarVoz(d.explicacion, path.join(dir, 'voz-explicacion.mp3'), OPC_VOZ) : null;
@@ -833,7 +870,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   let libres = QUE_ES.filter(x => !(estado.usados_que_es ?? []).includes(x.id));
   if (!libres.length) { estado.usados_que_es = []; libres = [...QUE_ES]; }   // agotado: se reinicia
   const q = QUE_ES.find(x => x.id === process.env.IG_QUE_ES_ID) ?? libres[0];
-  if (!process.env.IG_QUE_ES_ID) estado.usados_que_es = [...(estado.usados_que_es ?? []), q.id];
+  if (!process.env.IG_QUE_ES_ID || process.env.IG_RADAR_ELIGIO) estado.usados_que_es = [...(estado.usados_que_es ?? []), q.id];
   const res = await fetch(q.imagen);
   if (!res.ok) throw new Error(`imagen ${q.imagen}: ${res.status}`);
   const img = 'data:image/webp;base64,' + Buffer.from(await res.arrayBuffer()).toString('base64');
@@ -867,7 +904,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   if (!libres.length) { estado.usados_conceptos_dia = []; libres = [...CONCEPTOS]; }   // agotado: se reinicia
   // IG_CONCEPTO_ID: la otra máquina ya eligió el de hoy y aquí solo se vuelve a renderizar.
   const c = CONCEPTOS.find(x => x.id === process.env.IG_CONCEPTO_ID) ?? libres[0];   // en orden: el banco alterna leyes
-  if (!process.env.IG_CONCEPTO_ID) estado.usados_conceptos_dia = [...(estado.usados_conceptos_dia ?? []), c.id];
+  if (!process.env.IG_CONCEPTO_ID || process.env.IG_RADAR_ELIGIO) estado.usados_conceptos_dia = [...(estado.usados_conceptos_dia ?? []), c.id];
   const tl = lineaDeTiempoConcepto(c.cita);
   const frames = await capturarFotogramas(reelConcepto(c, tl), { duracion: tl.duracion, fps: 24, dir });
   const musica = estado.reel_idx % 2 === 0

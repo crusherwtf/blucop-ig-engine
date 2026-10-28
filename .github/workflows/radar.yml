@@ -1,0 +1,78 @@
+name: Radar (mercado → patrones → decisión del día)
+
+# 05:30 UTC (07:30 en verano / 06:30 en invierno en Madrid): ANTES de que el motor publique nada
+# (TikTok de mañana a las 07:00 UTC). El radar solo DECIDE: no renderiza ni publica. Deja en
+# Supabase (ig_engine_kv: radar_patrones, radar_decision, radar_historial) lo que generar.mjs lee
+# después, y commitea radar/INFORME.md (+ dudas.json si hubo un borrador nuevo).
+# Contrato completo: radar/ESPECIFICACION.md.
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: 'Demo: usa radar/demo/piezas.json, sin Apify ni IA, y no commitea'
+        type: boolean
+        default: false
+      hoy:
+        description: 'Decidir para HOY en vez de para mañana'
+        type: boolean
+        default: false
+
+# Mismo grupo que el motor: así el radar nunca pisa una publicación en curso (ni al revés).
+concurrency:
+  group: instagram-blucop
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      DEMO: ${{ (github.event_name == 'workflow_dispatch' && inputs.demo) && '--demo' || '' }}
+      HOY: ${{ (github.event_name == 'workflow_dispatch' && inputs.hoy) && '--hoy' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      # Sin ffmpeg ni Playwright: el radar no renderiza nada.
+      - run: npm ci
+
+      # Si Apify falla (o no hay token), el radar sigue con lo que ya hay en la tabla.
+      - name: Explorar (mercado + propias)
+        continue-on-error: true
+        run: node radar/explorar.mjs $DEMO
+
+      - name: Minar (ganadoras, clasificación y patrones)
+        run: node radar/minar.mjs $DEMO
+
+      - name: Decidir (tipo, id, gancho y hashtags por franja)
+        run: node radar/decidir.mjs $DEMO $HOY
+
+      - name: Informe (radar/INFORME.md)
+        run: node radar/informe.mjs $DEMO
+
+      - name: Guardar el informe y los bancos tocados
+        if: env.DEMO == ''
+        run: |
+          git config user.name "radar-blucop"
+          git config user.email "radar-blucop@users.noreply.github.com"
+          git add radar/INFORME.md dudas.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios que commitear."
+          else
+            git commit -m "radar: $(TZ=Europe/Madrid date +%F) [skip ci]"
+            git pull --rebase
+            git push
+          fi

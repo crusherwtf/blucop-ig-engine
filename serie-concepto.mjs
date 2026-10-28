@@ -35,7 +35,7 @@ const correr = (args, env = {}) => spawnSync('node', args, { cwd: RAIZ, stdio: '
 // el Mac remata TikTok), se vuelve a renderizar EL MISMO concepto (IG_CONCEPTO_ID) sin
 // tocar el estado, para que el banco no avance dos veces.
 if (!existsSync(path.join(dir, 'reel.mp4'))) {
-  const env = { IG_CARPETA: nombre };
+  const env = { IG_CARPETA: nombre, RADAR_FRANJA: 'concepto', RADAR_SOBRE_FORZADO: '1' };   // el radar puede elegir el id y el gancho
   if (ensayo || reg.concepto) env.IG_NO_GUARDAR_ESTADO = '1';
   if (reg.concepto) env.IG_CONCEPTO_ID = reg.concepto;
   if (correr(['generar.mjs', 'reel_concepto', hoy], env) !== 0) { console.error('⚠️  No se pudo generar el reel.'); process.exit(1); }

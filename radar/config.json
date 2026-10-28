@@ -1,0 +1,15 @@
+{
+  "presupuesto": { "resultados_dia": 45, "domingo_multiplicador": 3 },
+  "tiktok": { "cuentas": ["comunidadopn", "policia_prime", "aspiranteapolicia", "mdamiancab", "policia"],
+              "busquedas": ["oposiciones policía nacional", "opositor policía nacional", "escala básica policía"],
+              "hashtags": ["policianacional", "oposicionespolicianacional", "opositorpolicia"] },
+  "instagram": { "hashtags": ["policianacional", "oposicionespolicianacional", "opositores"] },
+  "propias": { "tiktok": "blucop.app", "instagram": "blucop_app" },
+  "franjas_permitidas": {
+    "manana_tiktok": ["reel_psico", "reel_trampa", "reel_duda", "reel_dato", "reel_que_es", "reel_dentro"],
+    "mediodia": ["reel", "reel_trampa", "reel_duda", "reel_que_es", "reel_psico", "reel_dentro", "reel_dato"],
+    "concepto": ["reel_concepto"],
+    "tarde": ["reel_duelo", "reel_numero", "reel_dato", "reel_duda"]
+  },
+  "objetivo_diario_puntos": 20
+}

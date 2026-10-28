@@ -18,14 +18,24 @@ echo "── BluCop IG · $(date '+%Y-%m-%d %H:%M') ──"
 # el candado. Un segundo argumento tras `tarde` fuerza el tipo (`./motor.sh tarde reel_numero`)
 # manteniendo la franja `tarde` para el candado.
 FRANJA=""
+TIPO_FORZADO=""
 if [ "${1:-}" = "tarde" ]; then
   FRANJA="tarde"
   if [ -n "${2:-}" ]; then
     set -- "$2"      # tipo forzado: generar.mjs recibe el tipo, no el pseudo-tipo
+    TIPO_FORZADO=1
   fi
 elif [ "${1:-}" = "tiktok" ]; then
   FRANJA="tiktok"    # franja de mañana SOLO para TikTok (desde 2026-10-16), ver abajo
   set --
+fi
+# Radar (radar/decidir.mjs): generar.mjs lee la decisión del día de la franja RADAR_FRANJA.
+# Con un tipo forzado a mano no se exporta: lo que se pide a mano manda. La franja de mañana
+# la gestiona reel_solo_tiktok (más abajo), y el concepto, serie-concepto.mjs.
+if [ "$FRANJA" = "tarde" ]; then
+  if [ -z "$TIPO_FORZADO" ]; then export RADAR_FRANJA=tarde; fi
+elif [ "$FRANJA" != "tiktok" ]; then
+  if [ $# -eq 0 ] || [ "${1:-}" = "auto" ]; then export RADAR_FRANJA=mediodia; fi
 fi
 # Nombre de la franja en el registro de TikTok (mañana / mediodía / tarde).
 FRANJA_TT=${FRANJA:-mediodia}
@@ -54,13 +64,17 @@ reel_solo_tiktok() {
   if [ $(( DIA % 2 )) -eq 1 ]; then A=reel_trampa; B=reel_psico; fi
   if [ "$1" = "manana" ]; then local X=$A; A=$B; B=$X; fi
   local T EXTRA
+  # Radar: solo la franja de mañana, y solo en el primer intento (si falla, el segundo va sin radar).
+  local RAD_FRANJA="" RAD_SOBRE="" RAD_SIN=""
+  if [ "$1" = "manana" ]; then RAD_FRANJA=manana_tiktok; RAD_SOBRE=1; fi
   for T in $A $B; do
     echo "TikTok ($1): genero un ${T} solo para TikTok…"
-    EXTRA=$(IG_SUFIJO=-tiktok IG_NO_GUARDAR_ESTADO=${TIKTOK_ENSAYO:+1} node generar.mjs "$T")
+    EXTRA=$(RADAR_FRANJA=$RAD_FRANJA RADAR_SOBRE_FORZADO=$RAD_SOBRE IG_SIN_RADAR=$RAD_SIN IG_SUFIJO=-tiktok IG_NO_GUARDAR_ESTADO=${TIKTOK_ENSAYO:+1} node generar.mjs "$T")
     if [ $? -eq 0 ] && [ -n "$EXTRA" ]; then
       TIKTOK_FRANJA=$1 node publicar-tiktok.mjs "$EXTRA" || echo "⚠️  TikTok falló con el reel extra ($1)."
       return 0
     fi
+    RAD_FRANJA=""; RAD_SOBRE=""; RAD_SIN=1   # el segundo intento va sin radar
   done
   echo "⚠️  No pude generar ningún reel para TikTok ($1)."
 }
