@@ -61,9 +61,12 @@ if (registro.publicaciones.some(p => p.carpeta === nombre)) {
 // ── Texto ────────────────────────────────────────────────────────────────────
 // El caption de Instagram vale casi tal cual. Lo único que no encaja es «link en bio»:
 // en TikTok el enlace del perfil no siempre está disponible, así que se nombra la web.
+// Desde el 2026-10-29 la web se nombra como blucop.es/tt: redirige al diagnóstico con
+// utm_source=tiktok y así las altas que vienen de TikTok se pueden contar.
 let caption = String(meta.caption ?? '')
   .replace(/→\s*link en bio/gi, '→ blucop.es')
   .replace(/🔗 El enlace está en la bio de este perfil\./g, '🔗 blucop.es')
+  .replace(/blucop\.es(?![\w/-]|\.\w)/g, 'blucop.es/tt')
   .slice(0, 2200);
 // TikTok acepta como mucho 5 hashtags por post (Buffer rechaza el resto); hoy los captions
 // llevan justo 5, pero si algún día llevan más se quedan los primeros.
