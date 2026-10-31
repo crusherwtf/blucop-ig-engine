@@ -58,7 +58,11 @@ intocable: nada de porcentajes ni cifras inventadas; los únicos números son lo
 **Reel animado: cómo se hace.** `plantillas-reel.mjs` devuelve un HTML que expone
 `window.__setT(t)`; `lib/reel.mjs` captura un fotograma por instante (24 fps, Playwright) y
 ffmpeg los cose con música + efectos (`marca/audio/`, pistas propias de Eleven Music y sfx)
-+ voz (edge-tts `es-ES-AlvaroNeural`; sin ella el reel sale igual, más corto). Reglas de
++ voz (locutora de ElevenLabs, Sheila, `eleven_v3`, secreto `ELEVENLABS_API_KEY`;
+si falta la clave, falla la API o se agota el cupo del mes, edge-tts `es-ES-ElviraNeural`;
+sin ninguna, el reel sale igual, más corto; cambiar de voz: `ELEVENLABS_VOZ=<id>`, de modelo:
+`ELEVENLABS_MODELO`). La locución de cada pieza va en UNA toma (`sintetizarSecuencia`) y se corta
+por frases con las marcas de tiempo de ElevenLabs: frase a frase sonaba robótica. Reglas de
 diseño heredadas de los reels de septiembre: el texto entra una vez y se queda quieto, nada
 late con la música; zona segura y=210-1580. Portada del reel en la cuadrícula: el fotograma
 con la pregunta ya en pantalla (`portada_ms` → `thumb_offset`).

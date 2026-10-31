@@ -37,7 +37,7 @@ const DUDAS = JSON.parse(readFileSync(new URL('./dudas.json', import.meta.url), 
 // (validar-dentro.mjs) e ilustraciones en marca/policia-dentro/<id>.webp.
 const DENTRO = JSON.parse(readFileSync(new URL('./dentro.json', import.meta.url), 'utf8'));
 import { DATOS_OPOSICION } from './datos_oposicion.mjs';
-import { sintetizarVoz, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
+import { sintetizarSecuencia, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
 import { GANCHOS, CONTEXTO, CTAS, ctaFundadores, hashtagsDelDia, PIE_ENGAGEMENT, GUARDADO, FRASES_MOTIVACION } from './copys.mjs';
 import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuentaAtras } from './campania.mjs';
 
@@ -663,9 +663,9 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   if (tipo === 'reel_trampa' && !RE_TRAMPA.test(p.enunciado)) throw new Error('La pregunta trampa no contiene palabra trampa');
   const cronometro = esPsico ? 12 : 6;
 
-  // Voz: edge-tts (gratis). Si no está disponible, el reel sale sin voz y más corto.
-  const voz = sintetizarVoz(textoVozPregunta(p, { conOpciones: esPsico ? false : null }), path.join(dir, 'voz.mp3'));
-  const vozExpl = sintetizarVoz(textoVozExplicacion(p), path.join(dir, 'voz-expl.mp3'));
+  // Voz: pregunta y explicación en una sola toma. Sin voz, el reel sale igual y más corto.
+  const [voz, vozExpl] = sintetizarSecuencia([textoVozPregunta(p, { conOpciones: esPsico ? false : null }), textoVozExplicacion(p)],
+    [path.join(dir, 'voz.mp3'), path.join(dir, 'voz-expl.mp3')]);
   const vozDur = voz ? duracionAudio(voz) : 0;
   const explDur = vozExpl ? duracionAudio(vozExpl) : 0;
   const tl = lineaDeTiempo({ vozDur, explDur, cronometro, nOpciones: p.opciones.length });
@@ -707,9 +707,9 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   const p = await traerPreguntaNumero();
   const cronometro = 5;
 
-  const vozHeroe = sintetizarVoz(`${p.heroe}. ¿Sabes de qué va?`, path.join(dir, 'voz-heroe.mp3'));
-  const voz = sintetizarVoz(textoVozPreguntaVF(p, p.heroe), path.join(dir, 'voz.mp3'));
-  const vozExpl = sintetizarVoz(textoVozRevelacionVF(p, p), path.join(dir, 'voz-expl.mp3'));
+  const [vozHeroe, voz, vozExpl] = sintetizarSecuencia(
+    [`${p.heroe}. ¿Sabes de qué va?`, textoVozPreguntaVF(p, p.heroe), textoVozRevelacionVF(p, p)],
+    ['voz-heroe.mp3', 'voz.mp3', 'voz-expl.mp3'].map(f => path.join(dir, f)));
   const vozDur0 = vozHeroe ? duracionAudio(vozHeroe) : 0;
   const vozDur = voz ? duracionAudio(voz) : 0;
   const explDur = vozExpl ? duracionAudio(vozExpl) : 0;
@@ -758,11 +758,13 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
 
   const tx = textosVozDuelo(d, { swap });
   const OPC_VOZ = { rate: '+20%' };
-  const vozIntro = sintetizarVoz(tx.intro, path.join(dir, 'voz-intro.mp3'), OPC_VOZ);
-  // Si edge-tts no está disponible, el reel sale sin voz con 1,6 s por clave (lineaDeTiempoDuelo).
-  const vozClaves = vozIntro ? tx.claves.map((t, k) => sintetizarVoz(t, path.join(dir, `voz-clave-${k}.mp3`), OPC_VOZ)) : tx.claves.map(() => null);
-  const vozQuiz = vozIntro ? sintetizarVoz(tx.quiz, path.join(dir, 'voz-quiz.mp3'), OPC_VOZ) : null;
-  const vozResp = vozIntro ? sintetizarVoz(tx.respuesta, path.join(dir, 'voz-resp.mp3'), OPC_VOZ) : null;
+  // Toda la locución en una toma. Sin voz, el reel sale con 1,6 s por clave (lineaDeTiempoDuelo).
+  const vocesDuelo = sintetizarSecuencia([tx.intro, ...tx.claves, tx.quiz, tx.respuesta],
+    ['voz-intro.mp3', ...tx.claves.map((t, k) => `voz-clave-${k}.mp3`), 'voz-quiz.mp3', 'voz-resp.mp3'].map(f => path.join(dir, f)), OPC_VOZ);
+  const vozIntro = vocesDuelo[0];
+  const vozClaves = vozIntro ? vocesDuelo.slice(1, 1 + tx.claves.length) : tx.claves.map(() => null);
+  const vozQuiz = vozIntro ? vocesDuelo.at(-2) : null;
+  const vozResp = vozIntro ? vocesDuelo.at(-1) : null;
   const dur = f => (f ? duracionAudio(f) : 0);
   const tl = lineaDeTiempoDuelo({ d1: dur(vozIntro), dClaves: vozClaves.map(dur), d2: dur(vozQuiz), d3: dur(vozResp), cronometro });
 
@@ -802,8 +804,8 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   if (!process.env.IG_DENTRO_ID || process.env.IG_RADAR_ELIGIO) estado.usados_dentro = [...(estado.usados_dentro ?? []), p.id];
   const img = 'data:image/webp;base64,' + readFileSync(path.join(RAIZ, 'marca', 'policia-dentro', `${p.id}.webp`)).toString('base64');
   const OPC_VOZ = { rate: '+12%' };
-  const voz1 = sintetizarVoz(p.gancho, path.join(dir, 'voz-gancho.mp3'), OPC_VOZ);
-  const voz2 = voz1 ? sintetizarVoz(p.explicacion, path.join(dir, 'voz-explicacion.mp3'), OPC_VOZ) : null;
+  const [voz1, voz2] = sintetizarSecuencia([p.gancho, p.explicacion],
+    [path.join(dir, 'voz-gancho.mp3'), path.join(dir, 'voz-explicacion.mp3')], OPC_VOZ);
   const dur = f => (f ? duracionAudio(f) : 0);
   const tl = lineaDeTiempoDentro({ d1: dur(voz1), d2: dur(voz2), p });
   const frames = await capturarFotogramas(reelDentro({ ...p, img }, tl), { duracion: tl.duracion, fps: 24, dir });
@@ -837,8 +839,8 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   const d = DUDAS.find(x => x.id === process.env.IG_DUDA_ID) ?? libres[0];
   if (!process.env.IG_DUDA_ID || process.env.IG_RADAR_ELIGIO) estado.usadas_dudas = [...(estado.usadas_dudas ?? []), d.id];
   const OPC_VOZ = { rate: '+12%' };
-  const voz1 = sintetizarVoz(d.pregunta, path.join(dir, 'voz-pregunta.mp3'), OPC_VOZ);
-  const voz2 = voz1 ? sintetizarVoz(d.explicacion, path.join(dir, 'voz-explicacion.mp3'), OPC_VOZ) : null;
+  const [voz1, voz2] = sintetizarSecuencia([d.pregunta, d.explicacion],
+    [path.join(dir, 'voz-pregunta.mp3'), path.join(dir, 'voz-explicacion.mp3')], OPC_VOZ);
   const dur = f => (f ? duracionAudio(f) : 0);
   const tl = lineaDeTiempoDuda({ d1: dur(voz1), d2: dur(voz2), d });
   const frames = await capturarFotogramas(reelDuda(d, tl), { duracion: tl.duracion, fps: 24, dir });
@@ -939,9 +941,8 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   const dato = prepararDato(base, publico);
 
   const OPC_VOZ = { rate: '+14%' };
-  const voz1 = sintetizarVoz(dato.voz1, path.join(dir, 'voz-dato.mp3'), OPC_VOZ);
-  const voz2 = voz1 && dato.voz2 ? sintetizarVoz(dato.voz2, path.join(dir, 'voz-apoyo.mp3'), OPC_VOZ) : null;
-  const vozFin = voz1 ? sintetizarVoz('¿Lo llevas? Comenta sí o no.', path.join(dir, 'voz-fin.mp3'), OPC_VOZ) : null;
+  const [voz1, voz2, vozFin] = sintetizarSecuencia([dato.voz1, dato.voz2, '¿Lo llevas? Comenta sí o no.'],
+    ['voz-dato.mp3', 'voz-apoyo.mp3', 'voz-fin.mp3'].map(f => path.join(dir, f)), OPC_VOZ);
   const dur = f => (f ? duracionAudio(f) : 0);
   const tl = lineaDeTiempoDato({ d1: dur(voz1), d2: dur(voz2), dFin: dur(vozFin), nApoyo: dato.apoyo.length });
 

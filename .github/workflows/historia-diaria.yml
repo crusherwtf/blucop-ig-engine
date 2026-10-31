@@ -48,13 +48,14 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
 
-      # Voz de las historias (edge-tts, gratuita). Si fallara, la historia sale sin voz.
-      - name: Voz (edge-tts)
+      # Voz: locutora de ElevenLabs (secreto ELEVENLABS_API_KEY); edge-tts es el respaldo gratuito.
+      - name: Voz de respaldo (edge-tts)
         run: pip install --quiet edge-tts || true
 
       - name: Publicar la historia (o ensayarla)
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           IG_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && inputs.ensayo) && '1' || '' }}
         run: |

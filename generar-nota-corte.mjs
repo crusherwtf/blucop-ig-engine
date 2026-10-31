@@ -1,5 +1,5 @@
 // Reel ESPECIAL (fuera del calendario): la nota de corte de Escala Básica 2026.
-// 1080x1920, 24 fps, con voz (edge-tts) y música. NO publica nada ni toca el estado de
+// 1080x1920, 24 fps, con voz (ElevenLabs; edge-tts de respaldo) y música. NO publica nada ni toca el estado de
 // Supabase (no usa leerEstado/guardarEstado): esta pieza no consume bancos.
 //
 //   node generar-nota-corte.mjs            → deja el reel en cola/especial-nota-corte-<fecha>/
@@ -19,7 +19,7 @@
 import { writeFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { RAIZ, hoyMadrid, asegurarDir } from './lib/util.mjs';
-import { sintetizarVoz, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
+import { sintetizarSecuencia, duracionAudio, capturarFotogramas, montarReel, audio } from './lib/reel.mjs';
 import { CSS_BASE, CSS_CHIP, CSS_MARCA_FINAL, JS_UTIL, htmlMarca, htmlFinal } from './plantillas-reel.mjs';
 import { CTAS, ctaFundadores } from './copys.mjs';
 
@@ -44,7 +44,9 @@ const NOMINAL = { uno: 2.6, dosA: 3.4, dosB: 2.4, tresA: 2.8, tresB: 4.0, cuatro
 const claves = Object.keys(LOCUCION);
 const ficheros = {};
 // +20 %: un punto más rápido que los reels del calendario para que la pieza quede en ~40 s.
-for (const k of claves) ficheros[k] = sintetizarVoz(LOCUCION[k], path.join(dir, `voz-${k}.mp3`), { rate: '+20%' });
+// Una sola toma para todo el guion (la entonación encadena de un plano al siguiente).
+sintetizarSecuencia(claves.map(k => LOCUCION[k]), claves.map(k => path.join(dir, `voz-${k}.mp3`)), { rate: '+20%' })
+  .forEach((f, i) => { ficheros[claves[i]] = f; });
 const conVoz = claves.every(k => ficheros[k]);
 const D = Object.fromEntries(claves.map(k => [k, conVoz ? duracionAudio(ficheros[k]) : NOMINAL[k]]));
 if (!conVoz) console.error('Aviso: no hay voz completa; el reel sale sin voz (con_voz:false).');

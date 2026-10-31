@@ -48,13 +48,14 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
 
-      # Voz de los reels (edge-tts, gratuita). Si fallara, el motor publica el reel sin voz.
-      - name: Voz (edge-tts)
+      # Voz: locutora de ElevenLabs (secreto ELEVENLABS_API_KEY); edge-tts es el respaldo gratuito.
+      - name: Voz de respaldo (edge-tts)
         run: pip install --quiet edge-tts || true
 
       - name: Publicar (o ensayar)
         env:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
