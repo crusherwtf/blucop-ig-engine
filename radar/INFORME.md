@@ -1,98 +1,98 @@
-# Radar BluCop · 2026-10-31
+# Radar BluCop · 2026-11-01
 
-> Generado por `radar/informe.mjs` el 2026-10-31 11:02 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
+> Generado por `radar/informe.mjs` el 2026-11-01 11:59 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
 
 ## Tablero
 
-**Puntos propios de ayer (2026-10-30):** 45.2 / 20 · ✅ objetivo cumplido · 13 pieza/s medida/s
+**Puntos propios de ayer (2026-10-31):** 149 / 20 · ✅ objetivo cumplido · 11 pieza/s medida/s
 
 | Franja de ayer | Estado |
 |---|---|
-| Mañana · TikTok | ✅ HECHO · publicado reel_trampa (el radar decidió reel_dentro) |
-| Mediodía | ✅ HECHO · publicado especial-saas-web-2026-10-30 (el radar decidió reel_dato) |
+| Mañana · TikTok | ✅ HECHO · publicado reel_psico (el radar decidió reel_dato) |
+| Mediodía | ✅ HECHO · publicado reel_que_es (el radar decidió reel_dentro) |
 | Concepto del día | ✅ HECHO · reel_concepto |
-| Tarde | ❌ NO HECHO · decidido reel_numero |
+| Tarde | ✅ HECHO · publicado reel_numero (el radar decidió reel_duelo) |
 
-Puntos propios por día de publicación (últimos 7): 10-25: 29.8 · 10-26: 13.7 · 10-27: 53.7 · 10-28: 43.7 · 10-29: 33 · 10-30: 45.2 · 10-31: 8.4
+Puntos propios por día de publicación (últimos 7): 10-26: 13.7 · 10-27: 53.7 · 10-28: 43.7 · 10-29: 33.1 · 10-30: 47.2 · 10-31: 149 · 11-01: 10.1
 
 ## Decisión de mañana
 
-Decisión para **2026-11-01**:
+Decisión para **2026-11-02**:
 
 | Franja | Tipo | Id elegido | Gancho | Motivo |
 |---|---|---|---|---|
-| Mañana · TikTok | `reel_dentro` | ufam | — (primera línea propia del tipo) | tema policia_por_dentro 2 % en el mercado; lo nuestro rinde 3 pts de media (×1.36); elegido entre lo no usado del banco por afinidad con lo caliente («Bienvenidos, 42») |
-| Mediodía | `reel_dato` | (orden del banco) | Última hora para opositores: ya sabemos qué temas caen más … | tema convocatoria 29 % en el mercado; sin medición propia (×1) |
-| Concepto del día | `reel_concepto` | (orden del banco) | — (primera línea propia del tipo) | sin tema caliente específico; lo nuestro rinde 7.36 pts de media (×2); sin ganadoras de su tema: sigue el orden del banco |
-| Tarde | `reel_numero` | (orden del banco) | Si llevas semanas sin ganas de abrir el temario, este verda… | tema motivacion 9 % + historia_personal 33 % en el mercado; lo nuestro rinde 0 pts de media (×0.68) |
+| Mañana · TikTok | `reel_dato` | (orden del banco) | ¿Lo llevas? El dato de la semana 📊 | tema convocatoria 22 % en el mercado; sin medición propia (×1) |
+| Mediodía | `reel_dentro` | ufam | — (primera línea propia del tipo) | tema policia_por_dentro 1 % en el mercado; lo nuestro rinde 3 pts de media (×1.13); elegido entre lo no usado del banco por afinidad con lo caliente («Bienvenidos, 42») |
+| Concepto del día | `reel_concepto` | (orden del banco) | — (primera línea propia del tipo) | sin tema caliente específico; lo nuestro rinde 16 pts de media (×2); sin ganadoras de su tema: sigue el orden del banco |
+| Tarde | `reel_duelo` | (orden del banco) | ÚLTIMA HORA en el temario: dos conceptos que todo opositor … | sin tema caliente específico; lo nuestro rinde 1.5 pts de media (×0.84) |
 
-Hashtags: #policianacional #oposiciones #cnp #escalabasica #opositor
+Hashtags: #policianacional #oposiciones #escalabasica #opositores #cnp
 
 ## Mercado: top 10 de los últimos 7 días
 
 | # | Cuenta | Vistas | Puntos | Tema | Pieza |
 |---|---|---:|---:|---|---|
-| 1 | TT @proyecto_cnp | 29.400 ⭐ | 32 | otro | [PARTE DOS: Como empezar en la opo de Policía Nacional.](https://www.tiktok.com/@proyecto_cnp/video/7700190953105018134) |
-| 2 | TT @blueprojectcnp | 7208 ⭐ | 14.4 | motivacion | [8 horas en la biblioteca no te acercan más a la plaza.](https://www.tiktok.com/@blueprojectcnp/video/7701327676082113814) |
-| 3 | TT @carlaaafdez__ | 14.700 ⭐ | 14.2 | motivacion | [vlogggg mis opositoras💙💅🏾](https://www.tiktok.com/@carlaaafdez__/video/7702083857197174048) |
-| 4 | IG @aldemarsaenzyloskarrangueros | 134.374 ⭐ | 6.7 | otro | [Familia carranguera! Ayúdenos a encontrar a este policía y volvámoslo…](https://www.instagram.com/p/DfDcEjGT3Od/) |
-| 5 | TT @carlaaafdez__ | 4799 | 5 | historia_personal | [vlogggggg día 14 de una opositora totalmente nueva en esto](https://www.tiktok.com/@carlaaafdez__/video/7701318767506148641) |
-| 6 | TT @maikoljiordan | 4647 | 3.8 | historia_personal | [Oct Vlog \| day in my life estudiando y entrenado para ser Policía Na…](https://www.tiktok.com/@maikoljiordan/video/7701410381310266646) |
-| 7 | TT @honorispol | 4604 | 3.6 | motivacion | [Prueba de 1000 metros, acceso Policía Nacional.](https://www.tiktok.com/@honorispol/video/7701343237880941846) |
-| 8 | TT @policia | 3.000.000 ⭐ | 1.2 | otro | [Es un bulo](https://www.tiktok.com/@policia/video/7702153787477151009) |
-| 9 | TT @alfrepoloposiciones | 460 | 0.4 | — | [¿Atascado en el salto de valla del circuito de Policía Nacional? 🛑 C…](https://www.tiktok.com/@alfrepoloposiciones/video/7701994671756627233) |
-| 10 | TT @angelnavarra_ | 2967 | 0.3 | — | [Ánimo que podéis! 💙#pruebas #opositor #motivacion #esfuerzo #policia…](https://www.tiktok.com/@angelnavarra_/video/7701101081715133718) |
+| 1 | IG @tpnoticia | 2.437.128 ⭐ | 121.9 | otro | ["ME QUITO EL SOMBRERO ANTE ÉL" El mensaje de Nayib Bukele al presiden…](https://www.instagram.com/p/De_9cuLsnSO/) |
+| 2 | TT @opositx | 31.300 ⭐ | 62.6 | otro | [Pues no es posible 👹](https://www.tiktok.com/@opositx/video/7702441443402485014) |
+| 3 | IG @policia24h | 917.298 ⭐ | 45.9 | otro | [CÓRDOBA: USO EFICAZ Y NECESARIO DEL TASER](https://www.instagram.com/p/DfDf1rDIHqg/) |
+| 4 | TT @carlaaafdez__ | 15.500 ⭐ | 14.6 | motivacion | [vlogggg mis opositoras💙💅🏾](https://www.tiktok.com/@carlaaafdez__/video/7702083857197174048) |
+| 5 | TT @blueprojectcnp | 7208 ⭐ | 14.4 | motivacion | [8 horas en la biblioteca no te acercan más a la plaza.](https://www.tiktok.com/@blueprojectcnp/video/7701327676082113814) |
+| 6 | IG @agustin_redondorios | 253.369 ⭐ | 12.7 | motivacion | [SI ACABAS DE SALIR DEL EXAMEN DE OPOSICIONES DE INSTITUCIONES PENITEN…](https://www.instagram.com/p/De7BPUsNJmI/) |
+| 7 | IG @quepaso.pues | 200.313 ⭐ | 10 | otro | [¡VEA PUES! ENTRE TANTOS OPERATIVOS Y NOTICIAS DE SEGURIDAD, TAMBIÉN H…](https://www.instagram.com/p/DfCu9AJRX_I/) |
+| 8 | IG @aldemarsaenzyloskarrangueros | 157.827 ⭐ | 7.9 | otro | [Familia carranguera! Ayúdenos a encontrar a este policía y volvámoslo…](https://www.instagram.com/p/DfDcEjGT3Od/) |
+| 9 | TT @carlaaafdez__ | 4799 | 5 | historia_personal | [vlogggggg día 14 de una opositora totalmente nueva en esto](https://www.tiktok.com/@carlaaafdez__/video/7701318767506148641) |
+| 10 | TT @maikoljiordan | 4647 | 3.8 | historia_personal | [Oct Vlog \| day in my life estudiando y entrenado para ser Policía Na…](https://www.tiktok.com/@maikoljiordan/video/7701410381310266646) |
 
 ⭐ = estrella (≥ 50.000 vistas o ≥ 10 puntos). Puntos = vistas / seguidores de la cuenta (mín. 500).
 
 ## Patrones
 
-- **Mercado (90 d):** 35 piezas vigiladas, 28 ganadoras (19 ⭐).
-- **Tema caliente:** historia_personal (33 %), convocatoria (29 %), motivacion (9 %).
-- **Gancho que gana:** historia (43 %), noticia (21 %).
+- **Mercado (90 d):** 85 piezas vigiladas, 54 ganadoras (32 ⭐).
+- **Tema caliente:** convocatoria (22 %), historia_personal (16 %), motivacion (11 %).
+- **Gancho que gana:** noticia (35 %), historia (28 %).
 - **Duración mediana de las ganadoras:** 51 s.
-- **Lo nuestro que mejor reparte:** reel_concepto (7.36 puntos de media en 13 pieza/s).
+- **Lo nuestro que mejor reparte:** reel_concepto (16 puntos de media en 14 pieza/s).
 
-**Temas:** historia_personal 33 % (4) · convocatoria 29 % (8) · otro 21 % (9) · motivacion 9 % (3) · test 6 % (1) · policia_por_dentro 2 % (3)
+**Temas:** otro 47 % (24) · convocatoria 22 % (11) · historia_personal 16 % (4) · motivacion 11 % (9) · test 3 % (1) · policia_por_dentro 1 % (3)
 
-**Ganchos:** historia 43 % (9) · noticia 21 % (6) · lista 17 % (5) · dato_cifra 13 % (2) · error_comun 5 % (2) · reto 2 % (1)
+**Ganchos:** noticia 35 % (12) · historia 28 % (16) · reto 10 % (3) · lista 9 % (9) · pregunta_directa 9 % (5) · dato_cifra 7 % (4)
 
-**Formatos:** cara 65 % (11) · texto_sobre_video 32 % (14) · captura_pantalla 2 % (1) · otro 0 % (1) · animacion 0 % (1)
+**Formatos:** cara 57 % (22) · texto_sobre_video 42 % (28) · captura_pantalla 1 % (1) · otro 0 % (2) · animacion 0 % (1)
 
-**CTA:** ninguna 75 % (22) · comentar 18 % (2) · seguir 4 % (1) · compartir 2 % (2) · enlace 1 % (1)
+**CTA:** ninguna 85 % (45) · comentar 10 % (3) · seguir 4 % (2) · compartir 1 % (2) · enlace 1 % (2)
 
-Ejemplos del gancho que gana (historia): «Un porquito de mi día 💙» · «Ayer celebramos en Lloret de Mar el Día de la Policía Nacional, en honor a sus …» · «vlogggg mis opositoras💙💅🏾»
+Ejemplos del gancho que gana (noticia): «"ME QUITO EL SOMBRERO ANTE ÉL" El mensaje de Nayib Bukele al presidente de EE.U…» · «EXAMEN TERMINADO. PRIMERAS IMPRESIONES.» · «CÓRDOBA: USO EFICAZ Y NECESARIO DEL TASER»
 
 ## Lo nuestro por tipo
 
-Seguidores: Instagram 243 · TikTok 622
+Seguidores: Instagram 244 · TikTok 622
 
 | Tipo | Piezas | Puntos (media) | Alcance (mediana) | Vistas (mediana) |
 |---|---:|---:|---:|---:|
-| `reel_concepto` | 13 | 7.36 | 240 | 289 |
-| `especial` | 12 | 4.49 | 14,5 | 23,5 |
-| `reel_dentro` | 1 | 3 | 197 | 219 |
-| `reel_duelo` | 4 | 0.75 | 63,5 | 72 |
-| `reel` | 3 | 0 | 32 | 41 |
+| `reel_concepto` | 14 | 16 | 258,5 | 321 |
+| `especial` | 11 | 5.16 | 18 | 27 |
+| `reel_dentro` | 1 | 3 | 198 | 222 |
+| `reel_duelo` | 4 | 1.5 | 79,5 | 87,5 |
+| `reel` | 2 | 0 | 31 | 42,5 |
 | `test_5` | 1 | 0 | 14 | — |
-| `reel_duda` | 2 | 0 | 93,5 | 107 |
-| `reel_psico` | 2 | 0 | 38 | 46,5 |
-| `reel_numero` | 4 | 0 | 59 | 67 |
-| `reel_que_es` | 2 | 0 | 72 | 89,5 |
+| `reel_duda` | 2 | 0 | 101,5 | 115 |
+| `reel_psico` | 2 | 0 | 38,5 | 47 |
+| `reel_numero` | 4 | 0 | 85,5 | 97 |
+| `reel_que_es` | 3 | 0 | 27 | 37 |
 | `reel_trampa` | 1 | 0 | 44 | 49 |
 
-Mejor: `especial` (50.9 pts, alcance 662) · `reel_concepto` (27.3 pts, alcance 486) · `reel_concepto` (24.1 pts, alcance 484)
-Peor: `reel_numero` (0 pts, alcance 59) · `?` (0 pts, alcance 20) · `reel` (0 pts, alcance 32)
+Mejor: `reel_concepto` (128.7 pts, alcance 1501) · `especial` (50.8 pts, alcance 662) · `reel_concepto` (27.2 pts, alcance 486)
+Peor: `?` (0 pts, alcance 30) · `?` (0 pts, alcance 45) · `?` (0 pts, alcance 132)
 
 ## Presupuesto del explorador
 
 - demo: false
-- cuando: 2026-10-31T11:02:14.697Z
-- porFuente.apify_perfil: 25
-- porFuente.apify_hashtag: 6
-- porFuente.apify_busqueda: 6
-- porFuente.graph_insights: 51
+- cuando: 2026-11-01T11:58:36.160Z
+- porFuente.apify_perfil: 70
+- porFuente.apify_hashtag: 30
+- porFuente.apify_busqueda: 30
+- porFuente.graph_insights: 48
 - sensoresOk: 5
-- propiasMedidas: 61
-- apifyResultados: 37
+- propiasMedidas: 58
+- apifyResultados: 130
 - sensoresFallidos: 0
