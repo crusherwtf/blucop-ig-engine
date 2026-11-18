@@ -137,6 +137,24 @@ if (tipo === 'estatico') {
 let rng = rngConSemilla(fecha + tipo);
 const estado = await leerEstado();
 
+// ── Historias de Lucas (desde 2026-11-18) ────────────────────────────────────
+// Vídeos de historia con muñecos de palo, ya montados (lucas/videos/<slug>.mp4), sobre preguntas
+// oficiales reales. Salen a mediodía en las fechas de lucas/calendario.json, en lugar de la pieza
+// del calendario semanal y por delante del radar. Solo si no hay tipo forzado, no hay campaña, el
+// vídeo existe y esa historia no se ha publicado ya. A mano: `node generar.mjs reel_historia`
+// (la del día o, si no hay, la primera sin publicar; IG_LUCAS=<slug> fuerza una concreta).
+const LUCAS = (() => { try { return JSON.parse(readFileSync(new URL('./lucas/calendario.json', import.meta.url), 'utf8')).historias ?? []; } catch { return []; } })();
+const videoLucas = h => path.join(RAIZ, 'lucas', 'videos', `${h.slug}.mp4`);
+const lucasLibre = h => existsSync(videoLucas(h)) && !(estado.usadas_lucas ?? []).includes(h.slug);
+let historiaLucas = null;
+if ((!process.argv[2] || process.argv[2] === 'auto') && !campania) {
+  historiaLucas = LUCAS.find(h => h.fecha === fecha && lucasLibre(h)) ?? null;
+  if (historiaLucas) { tipo = 'reel_historia'; rng = rngConSemilla(fecha + tipo); console.error(`lucas: hoy toca la historia «${historiaLucas.slug}»`); }
+} else if (tipo === 'reel_historia') {
+  historiaLucas = LUCAS.find(h => h.slug === process.env.IG_LUCAS && existsSync(videoLucas(h)))
+    ?? LUCAS.find(h => h.fecha === fecha && lucasLibre(h)) ?? LUCAS.find(lucasLibre) ?? null;
+}
+
 // ── Radar (radar/decidir.mjs) ────────────────────────────────────────────────
 // Cada día el radar decide por franja (RADAR_FRANJA: manana_tiktok / mediodia / concepto / tarde,
 // la exporta motor.sh o serie-concepto.mjs) qué tipo, qué id del banco, qué gancho y qué hashtags
@@ -146,7 +164,7 @@ const estado = await leerEstado();
 // OJO: la consola va por stderr; motor.sh lee la carpeta de la salida estándar.
 {
   const forzado = !!process.argv[2] && !['auto', 'tarde'].includes(process.argv[2]);
-  if (process.env.RADAR_FRANJA && !process.env.IG_SIN_RADAR && !campania && fecha === hoyMadrid()
+  if (tipo !== 'reel_historia' && process.env.RADAR_FRANJA && !process.env.IG_SIN_RADAR && !campania && fecha === hoyMadrid()
       && (!forzado || process.env.RADAR_SOBRE_FORZADO)) {
     try {
       const dec = process.env.IG_RADAR_JSON ? JSON.parse(readFileSync(process.env.IG_RADAR_JSON, 'utf8')) : await kvLeer('radar_decision');   // IG_RADAR_JSON: solo para pruebas
@@ -1042,6 +1060,18 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   await renderizar([T.slideMotivacion(frase, opciones)], ['1-motivacion.jpg']);
   guardarMeta({ formato: 'imagen', slides: ['1-motivacion.jpg'], frase, fondo: etiquetaFondo,
     caption: montarCaption(elegir(GANCHOS.motivacion, rng)) + '\n\n' + bloqueFinal });
+
+} else if (tipo === 'reel_historia') {
+  // Historia de Lucas: vídeo ya montado + texto propio (no pide «comenta tu letra antes de ver
+  // la respuesta»: aquí la respuesta se cuenta dentro del vídeo).
+  if (!historiaLucas) throw new Error('No hay ninguna historia de Lucas sin publicar (lucas/calendario.json + lucas/videos/)');
+  const h = historiaLucas;
+  copyFileSync(videoLucas(h), path.join(dir, 'reel.mp4'));
+  estado.usadas_lucas = [...(estado.usadas_lucas ?? []), h.slug];
+  const texto = [process.env.IG_GANCHO_RADAR || h.gancho, h.contexto,
+    [h.pie, '📤 Mándaselo a quien oposita contigo.', '🔖 Guárdalo para repasarlo antes del examen.'].filter(Boolean).join('\n')].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', lucas: h.slug, ...(Number.isFinite(h.portada_ms) ? { portada_ms: h.portada_ms } : {}),
+    caption: texto + '\n\n' + bloqueFinal });
 
 } else if (tipo === 'reel_anuncio') {
   const candidatos = (await Promise.all(ANUNCIOS.map(asegurarMedia))).filter(Boolean);

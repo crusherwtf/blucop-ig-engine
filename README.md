@@ -71,6 +71,19 @@ con la pregunta ya en pantalla (`portada_ms` → `thumb_offset`).
 reel_trampa 2026-10-14` (no mueve el estado de Supabase). Tipos antiguos siguen disponibles
 a mano: `pregunta`, `sabias`, `psico`, `esquema`, `concepto`, `tres_claves`, `motivacion`, `reto`.
 
+**Historias de Lucas (desde el 2026-11-20).** Vídeos de historia de 30-37 s con muñecos de palo
+(personaje fijo «Lucas», el opositor) sobre una pregunta REAL de examen oficial: gancho, duda,
+por qué engañan las otras opciones, respuesta y truco. Voz interpretada (`eleven_v3`, etiquetas
+de emoción), música audible y un cambio en pantalla cada 1-1,5 s. Se producen fuera del motor
+(repo de la web: `blucop/tasks/redes-historias/`, un episodio por carpeta) y aquí solo se
+publican ya montados: `lucas/videos/<slug>.mp4` + `lucas/calendario.json` (fecha, gancho,
+contexto y pregunta para comentarios de cada uno). En su fecha, `generar.mjs` cambia la pieza de
+mediodía por `reel_historia` (por delante del radar; nunca con un tipo forzado ni en campaña) y
+la misma pieza va a TikTok. Cada historia sale una sola vez (`estado.usadas_lucas`). Mover una:
+cambiar su fecha en el calendario; quitarla: borrar su entrada. A mano:
+`node generar.mjs reel_historia` (la del día o la primera sin publicar; `IG_LUCAS=<slug>` fuerza
+una). Ensayo sin gastar: `IG_NO_GUARDAR_ESTADO=1 node generar.mjs auto 2026-11-20`.
+
 ### Calendario anterior (2026-08-03 → 2026-10-07), para la historia
 
 4 reels/semana (pregunta en vídeo mudo de 10 s ⇄ anuncio 1 de 4) + 3 estáticos rotando sobre

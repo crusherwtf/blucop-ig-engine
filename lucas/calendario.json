@@ -1,0 +1,61 @@
+{
+  "_nota": "Historias de Lucas: vídeos ya montados en lucas/videos/<slug>.mp4. Cada una sale a mediodía en su fecha (Instagram y TikTok) en lugar de la pieza del calendario semanal. Para mover una, cambia la fecha; para quitarla, borra la entrada. Sin cifras inventadas ni siglas en los textos.",
+  "historias": [
+    {
+      "fecha": "2026-11-20",
+      "slug": "jefaturas",
+      "gancho": "España tiene 17 comunidades. ¿17 jefaturas? 🤔",
+      "contexto": "Pregunta real del examen de Policía Nacional de 2026. Lo lógico parece marcar diecisiete… y ese es justo el fallo. En 30 segundos, el porqué y la cuenta para no olvidarla.",
+      "pie": "💬 ¿Cuál habrías marcado tú? Sé sincero."
+    },
+    {
+      "fecha": "2026-11-22",
+      "slug": "noruega",
+      "gancho": "El país que dijo NO a la Unión Europea. Dos veces 🗳️",
+      "contexto": "Pregunta real del examen de Policía Nacional de 2025. Lucas dudó del país equivocado; el truco para acertarla está en el propio nombre.",
+      "pie": "💬 ¿Te la sabías o habrías dudado como Lucas?"
+    },
+    {
+      "fecha": "2026-11-24",
+      "slug": "consejo-estado",
+      "gancho": "Tres consejos. Solo uno aconseja al Gobierno 🚪",
+      "contexto": "Pregunta real del examen de Policía Nacional de 2025. Si confundes el Consejo de Ministros con el de Estado, este vídeo es para ti.",
+      "pie": "💬 ¿Qué otros órganos se te mezclan? Te leo."
+    },
+    {
+      "fecha": "2026-11-26",
+      "slug": "luxemburgo",
+      "gancho": "Una sola pregunta puede dejarte fuera ⏱️",
+      "contexto": "Pregunta real del examen de Policía Nacional de 2024: la sede del Tribunal de Justicia de la Unión Europea. Tres ciudades que suenan igual de bien y un truco para no fallarla nunca.",
+      "pie": "💬 ¿Con cuál de las tres habrías dudado?"
+    },
+    {
+      "fecha": "2026-11-28",
+      "slug": "portugal",
+      "gancho": "Seis países fundaron la Unión Europea. Uno se quiso colar 📸",
+      "contexto": "Pregunta real del examen de Policía Nacional de 2025. La palabra «NO» del enunciado hace el resto. Te contamos cómo recordar quién estaba en la foto.",
+      "pie": "💬 Sin mirar: ¿sabrías decir los seis fundadores?"
+    },
+    {
+      "fecha": "2026-11-30",
+      "slug": "guarda-rural",
+      "gancho": "Para vigilar el mar, primero el campo 🌊",
+      "contexto": "Pregunta real del examen de Policía Nacional de 2025, de Seguridad Privada. De las que parecen raras hasta que ves el árbol entero.",
+      "pie": "💬 ¿Qué tema de Seguridad Privada llevas peor?"
+    },
+    {
+      "fecha": "2026-12-02",
+      "slug": "articulo-nueve",
+      "gancho": "El artículo que todos buscan en el diez 📜",
+      "contexto": "Pregunta real del examen de Policía Nacional de 2026: dónde está escrita la jerarquía normativa. Nueve, diez y once, ordenados para siempre.",
+      "pie": "💬 ¿Qué artículo de la Constitución se te resiste?"
+    },
+    {
+      "fecha": "2026-12-04",
+      "slug": "titulo-siete",
+      "gancho": "Primero los jueces. Luego el dinero 💰",
+      "contexto": "Pregunta real del examen de Policía Nacional de 2026: qué título de la Constitución regula Economía y Hacienda. Un truco de cinco palabras para no dudar.",
+      "pie": "💬 ¿Te sabes los diez títulos en orden?"
+    }
+  ]
+}
