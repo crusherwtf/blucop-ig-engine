@@ -9,6 +9,13 @@
       "pie": "💬 ¿Cuál habrías marcado tú? Sé sincero."
     },
     {
+      "fecha": "2026-11-18",
+      "slug": "pastilla-roja",
+      "gancho": "¿Pastilla azul o pastilla roja? 💊",
+      "contexto": "Parodia: Lucas tiene que elegir. La azul es seguir leyendo el temario y ya. La roja, ver cómo es el examen de verdad: artículos, plazos y trampas.",
+      "pie": "💬 ¿Tú cuál eliges? Azul o roja."
+    },
+    {
       "fecha": "2026-11-22",
       "slug": "noruega",
       "gancho": "El país que dijo NO a la Unión Europea. Dos veces 🗳️",
