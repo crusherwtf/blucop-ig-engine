@@ -348,7 +348,18 @@ export function ctaFundadores(_plazasRestantes) {
 // prueba de 7 días del plan normal. Misma fecha que `config_pago` en Supabase.
 export const MODO_PAGO_DESDE = Date.parse('2026-10-31T23:00:00Z');
 
+// Black Friday (decisión del 29-oct-2026): hasta el 30-nov-2026 incluido (Madrid), TODA cuenta
+// se suscribe a 5,99 €/mes para siempre, con 7 días gratis. Después vuelve sola la oferta normal.
+export const PRECIO_ESPECIAL_HASTA = Date.parse('2026-11-30T23:00:00Z');
+
 export function ofertaActual(ahora = Date.now()) {
+  if (ahora >= MODO_PAGO_DESDE && ahora < PRECIO_ESPECIAL_HASTA) {
+    return {
+      cta: '🎁 Black Friday: prueba BluCop 7 días gratis en blucop.es y después 5,99 €/mes para siempre. Hasta el 30 de noviembre; cancela cuando quieras.',
+      slide: ['Black Friday:', '5,99 €', 'al mes', 'para siempre'],
+      reel: 'Black Friday: <strong>5,99 €/mes para siempre</strong>',
+    };
+  }
   if (ahora >= MODO_PAGO_DESDE) {
     return {
       cta: '🎁 Prueba BluCop 7 días gratis en blucop.es. Después 8,99 €/mes; cancela cuando quieras.',
