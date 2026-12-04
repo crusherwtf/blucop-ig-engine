@@ -11,6 +11,9 @@ name: Historia diaria
 on:
   schedule:
     - cron: '30 17 * * *'
+    # Campaña del simulacro (dic 2026): GitHub retrasa esta tarea entre 5 y 9 horas, y la
+    # historia del día 26 tiene que salir antes de las 22:00. El candado evita repetirla.
+    - cron: '0 3 12,19,25,26 12 *'
   workflow_dispatch:
     inputs:
       ensayo:

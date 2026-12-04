@@ -23,7 +23,7 @@ export const ESPECIALES = {
   '2026-12-19': { tipo: 'h_especial', params: { titulo: 'Dentro de una semana, simulacro', sub: 'Gratis y en cincuenta minutos. ¿Con quién comparas nota? blucop.es/simulacro', emoji: '⏱️' } },
   '2026-12-24': { tipo: 'h_especial', params: { titulo: 'Nochebuena. Hoy no se estudia.', sub: 'Mañana tampoco. El lunes, sí.', emoji: '🎄' } },
   '2026-12-25': { tipo: 'h_especial', params: { titulo: 'Mañana, simulacro gratis', sub: 'De 10:00 a 22:00. Un solo intento. blucop.es/simulacro', emoji: '🎯' } },
-  '2026-12-26': { tipo: 'h_especial', params: { titulo: 'El simulacro está abierto', sub: 'Hasta las 22:00. Cien preguntas, cincuenta minutos. blucop.es/simulacro', emoji: '🔔' } },
+  '2026-12-26': { tipo: 'h_especial', params: { titulo: 'Hoy, simulacro gratis', sub: 'De 10:00 a 22:00. Cien preguntas, cincuenta minutos. blucop.es/simulacro', emoji: '🔔' } },
   '2026-12-31': { tipo: 'h_especial', params: { titulo: '2027 es el año', sub: 'Lo que estudies hoy es lo que te pregunten mañana. Feliz año.', emoji: '🎆' } },
 };
 
