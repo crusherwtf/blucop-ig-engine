@@ -402,7 +402,12 @@
   },
   {
     "fecha": "2026-12-12",
-    "tipo": "h_frase"
+    "tipo": "h_especial",
+    "params": {
+      "titulo": "Simulacro gratis el sábado 26",
+      "sub": "Cien preguntas oficiales, las mismas para todos. Apúntate en blucop.es/simulacro",
+      "emoji": "📝"
+    }
   },
   {
     "fecha": "2026-12-13",
@@ -437,7 +442,12 @@
   },
   {
     "fecha": "2026-12-19",
-    "tipo": "h_frase"
+    "tipo": "h_especial",
+    "params": {
+      "titulo": "Dentro de una semana, simulacro",
+      "sub": "Gratis y en cincuenta minutos. ¿Con quién comparas nota? blucop.es/simulacro",
+      "emoji": "⏱️"
+    }
   },
   {
     "fecha": "2026-12-20",
@@ -473,11 +483,21 @@
   },
   {
     "fecha": "2026-12-25",
-    "tipo": "h_frase"
+    "tipo": "h_especial",
+    "params": {
+      "titulo": "Mañana, simulacro gratis",
+      "sub": "De 10:00 a 22:00. Un solo intento. blucop.es/simulacro",
+      "emoji": "🎯"
+    }
   },
   {
     "fecha": "2026-12-26",
-    "tipo": "h_frase"
+    "tipo": "h_especial",
+    "params": {
+      "titulo": "El simulacro está abierto",
+      "sub": "Hasta las 22:00. Cien preguntas, cincuenta minutos. blucop.es/simulacro",
+      "emoji": "🔔"
+    }
   },
   {
     "fecha": "2026-12-27",
