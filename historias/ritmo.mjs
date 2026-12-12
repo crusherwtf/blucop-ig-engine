@@ -19,8 +19,11 @@ export const ESPECIALES = {
   '2026-11-01': { tipo: 'h_especial', params: { titulo: 'Desde hoy BluCop es de pago', sub: 'Prueba 7 días gratis en blucop.es. Después 8,99 €/mes; cancela cuando quieras.', emoji: '🚀' } },
   '2026-11-30': { tipo: 'h_especial', params: { titulo: 'Último día del precio especial', sub: 'Hoy acaba 5,99 €/mes para siempre. Mañana, 8,99 €.', emoji: '⏳' } },
   '2026-12-06': { tipo: 'h_articulo', params: { articulo_fijo: 'Art. 1 CE', chip: '6 DE DICIEMBRE · DÍA DE LA CONSTITUCIÓN' } },
+  '2026-12-12': { tipo: 'h_especial', params: { titulo: 'Simulacro gratis el sábado 26', sub: 'Cien preguntas oficiales, las mismas para todos. Apúntate en blucop.es/simulacro', emoji: '📝' } },
+  '2026-12-19': { tipo: 'h_especial', params: { titulo: 'Dentro de una semana, simulacro', sub: 'Gratis y en cincuenta minutos. ¿Con quién comparas nota? blucop.es/simulacro', emoji: '⏱️' } },
   '2026-12-24': { tipo: 'h_especial', params: { titulo: 'Nochebuena. Hoy no se estudia.', sub: 'Mañana tampoco. El lunes, sí.', emoji: '🎄' } },
-  '2026-12-25': { tipo: 'h_frase' },
+  '2026-12-25': { tipo: 'h_especial', params: { titulo: 'Mañana, simulacro gratis', sub: 'De 10:00 a 22:00. Un solo intento. blucop.es/simulacro', emoji: '🎯' } },
+  '2026-12-26': { tipo: 'h_especial', params: { titulo: 'Hoy, simulacro gratis', sub: 'De 10:00 a 22:00. Cien preguntas, cincuenta minutos. blucop.es/simulacro', emoji: '🔔' } },
   '2026-12-31': { tipo: 'h_especial', params: { titulo: '2027 es el año', sub: 'Lo que estudies hoy es lo que te pregunten mañana. Feliz año.', emoji: '🎆' } },
 };
 
