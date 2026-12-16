@@ -1,6 +1,6 @@
 # Radar BluCop · 2026-12-16
 
-> Generado por `radar/informe.mjs` el 2026-12-16 01:27 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
+> Generado por `radar/informe.mjs` el 2026-12-16 16:12 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
 
 ## Tablero
 
@@ -13,7 +13,7 @@
 | Concepto del día | ✅ HECHO · reel_concepto (sin decisión del radar) |
 | Tarde | ✅ HECHO · reel_duelo (sin decisión del radar) |
 
-Puntos propios por día de publicación (últimos 7): 12-09: 106.8 · 12-10: 71.9 · 12-11: 79.4 · 12-12: 63.6 · 12-13: 16.1 · 12-14: 4 · 12-15: 19.3
+Puntos propios por día de publicación (últimos 7): 12-10: 72 · 12-11: 79.5 · 12-12: 63.9 · 12-13: 16.1 · 12-14: 4 · 12-15: 19.3 · 12-16: 17.9
 
 ## Decisión de mañana
 
@@ -21,9 +21,9 @@ Decisión para **2026-12-17**:
 
 | Franja | Tipo | Id elegido | Gancho | Motivo |
 |---|---|---|---|---|
-| Mañana · TikTok | `reel_trampa` | (orden del banco) | ¿Sabrías detectar la palabra trampa que te hace fallar esta… | tema test 3 % en el mercado; sin medición propia (×1) |
-| Mediodía | `reel_dentro` | upr | — (primera línea propia del tipo) | tema policia_por_dentro 3 % en el mercado; sin medición propia (×1); elegido entre lo no usado del banco por afinidad con lo caliente («NÓMINA CNP») |
-| Concepto del día | `reel_concepto` | b29-no-devolucion-asilo | — (primera línea propia del tipo) | tema articulo 1 % en el mercado; lo nuestro rinde 20.46 pts de media (×2); elegido entre lo no usado del banco por afinidad con lo caliente («Si un ladrón entra en tu casa, puedes defenderte. Pero hay una palabra que de… |
+| Mañana · TikTok | `reel_dentro` | asuntos-internos | — (primera línea propia del tipo) | tema policia_por_dentro 3 % en el mercado; sin medición propia (×1); elegido entre lo no usado del banco por afinidad con lo caliente («NÓMINA CNP») |
+| Mediodía | `reel_trampa` | (orden del banco) | ¿Sabrías ver la palabra trampa antes de marcar la respuesta… | tema test 3 % en el mercado; sin medición propia (×1) |
+| Concepto del día | `reel_concepto` | b30-danos-graves | — (primera línea propia del tipo) | tema articulo 1 % en el mercado; lo nuestro rinde 20.53 pts de media (×2); elegido entre lo no usado del banco por afinidad con lo caliente («Si un ladrón entra en tu casa, puedes defenderte. Pero hay una palabra que de… |
 | Tarde | `reel_numero` | (orden del banco) | Cifras que se confunden en el examen 🔢 | tema motivacion 25 % + historia_personal 10 % en el mercado; lo nuestro rinde 0 pts de media (×0.5) |
 
 Hashtags: #policianacional #oposiciones #opositores #oposicionespolicianacional #escalabasica
@@ -34,24 +34,24 @@ Hashtags: #policianacional #oposiciones #opositores #oposicionespolicianacional 
 |---|---|---:|---:|---|---|
 | 1 | TT @alexitto98 | 7045 ⭐ | 13 | historia_personal | [Así es un día mío cualquiera opositando para Policía 👮🏻‍♂️](https://www.tiktok.com/@alexitto98/video/7717678394963528999) |
 | 2 | TT @bombero.riki | 148.700 ⭐ | 4.1 | otro | [Pruebo por primera vez la prueba de dominadas de policía nacional.](https://www.tiktok.com/@bombero.riki/video/7717755161942281511) |
-| 3 | TT @traseluniforme | 8987 | 2.6 | motivacion | [La historia que existe detrás de cada uniforme.](https://www.tiktok.com/@traseluniforme/video/7717328253823847702) |
-| 4 | TT @brimasportfitness | 1150 | 2.3 | otro | [🚨 OPOSITOR, ¡NO TE CUELGUES DE LA BARRA SIN HACER ESTO ANTES!](https://www.tiktok.com/@brimasportfitness/video/7718416669051211030) |
-| 5 | IG @drnicolasmazat | 44.760 | 2.2 | otro | [#autismo #chavistas #opositores #insultos #madreazul](https://www.instagram.com/p/DgxZpuPtDCj/) |
-| 6 | TT @brimasportfitness | 444 | 0.9 | — | [🚨 ¿Opositas a Policía Nacional y todavía no consigues hacer tu prime…](https://www.tiktok.com/@brimasportfitness/video/7719217133560827158) |
-| 7 | TT @pablodelicado_ | 515 | 0.8 | — | [2º Parte de #preguntasyrespuestas sobre las #OposicionesPolicíaNacion…](https://www.tiktok.com/@pablodelicado_/video/7718067355900824854) |
-| 8 | TT @mentopoloposiciones | 26.800 | 0.6 | test | [🚨 Si estás opositando a Policía Nacional, deberías saber responder a…](https://www.tiktok.com/@mentopoloposiciones/video/7718117179266174230) |
-| 9 | IG @acopolacademia | 10.379 | 0.5 | test | [¿Mayoría simple, absoluta, 3/5 o 2/3?](https://www.instagram.com/p/Dg8JjCuhi6T/) |
-| 10 | IG @maria_typedai | 9363 | 0.5 | — | [Generación de preguntas test, flashcards, exámenes oficiales y curva …](https://www.instagram.com/p/Dg4eTObo8RH/) |
+| 3 | TT @brimasportfitness | 1150 | 2.3 | otro | [🚨 OPOSITOR, ¡NO TE CUELGUES DE LA BARRA SIN HACER ESTO ANTES!](https://www.tiktok.com/@brimasportfitness/video/7718416669051211030) |
+| 4 | IG @drnicolasmazat | 44.760 | 2.2 | otro | [#autismo #chavistas #opositores #insultos #madreazul](https://www.instagram.com/p/DgxZpuPtDCj/) |
+| 5 | TT @brimasportfitness | 444 | 0.9 | — | [🚨 ¿Opositas a Policía Nacional y todavía no consigues hacer tu prime…](https://www.tiktok.com/@brimasportfitness/video/7719217133560827158) |
+| 6 | TT @pablodelicado_ | 515 | 0.8 | — | [2º Parte de #preguntasyrespuestas sobre las #OposicionesPolicíaNacion…](https://www.tiktok.com/@pablodelicado_/video/7718067355900824854) |
+| 7 | TT @mentopoloposiciones | 26.800 | 0.6 | test | [🚨 Si estás opositando a Policía Nacional, deberías saber responder a…](https://www.tiktok.com/@mentopoloposiciones/video/7718117179266174230) |
+| 8 | IG @acopolacademia | 10.379 | 0.5 | test | [¿Mayoría simple, absoluta, 3/5 o 2/3?](https://www.instagram.com/p/Dg8JjCuhi6T/) |
+| 9 | IG @maria_typedai | 9363 | 0.5 | — | [Generación de preguntas test, flashcards, exámenes oficiales y curva …](https://www.instagram.com/p/Dg4eTObo8RH/) |
+| 10 | TT @elian._.180 | 808 | 0.4 | — | [LOS TIPO TEST SON HORRIBLES 💔💔 #españa #opositor #policianacional #…](https://www.tiktok.com/@elian._.180/video/7719923636890504470) |
 
 ⭐ = estrella (≥ 50.000 vistas o ≥ 10 puntos). Puntos = vistas / seguidores de la cuenta (mín. 500).
 
 ## Patrones
 
-- **Mercado (90 d):** 377 piezas vigiladas, 179 ganadoras (108 ⭐).
+- **Mercado (90 d):** 379 piezas vigiladas, 179 ganadoras (108 ⭐).
 - **Tema caliente:** motivacion (25 %), convocatoria (24 %), historia_personal (10 %).
 - **Gancho que gana:** historia (42 %), pregunta_directa (16 %).
 - **Duración mediana de las ganadoras:** 51 s.
-- **Lo nuestro que mejor reparte:** reel_duelo (24.83 puntos de media en 4 pieza/s).
+- **Lo nuestro que mejor reparte:** reel_duelo (24.85 puntos de media en 4 pieza/s).
 
 **Temas:** otro 30 % (63) · motivacion 25 % (25) · convocatoria 24 % (39) · historia_personal 10 % (11) · duda_legal 5 % (14) · policia_por_dentro 3 % (11)
 
@@ -65,33 +65,34 @@ Ejemplos del gancho que gana (historia): «Después de tantísimo esfuerzo, nerv
 
 ## Lo nuestro por tipo
 
-Seguidores: Instagram 306 · TikTok 840
+Seguidores: Instagram 305 · TikTok 840
 
 | Tipo | Piezas | Puntos (media) | Alcance (mediana) | Vistas (mediana) |
 |---|---:|---:|---:|---:|
-| `reel_duelo` | 4 | 24.83 | 95 | 105,5 |
-| `reel_concepto` | 11 | 20.46 | 301 | 356 |
-| `reel_historia` | 2 | 1.5 | 150 | 174 |
+| `reel_duelo` | 4 | 24.85 | 95 | 105,5 |
+| `reel_concepto` | 11 | 20.53 | 301 | 356 |
+| `reel_historia` | 1 | 3 | 187 | 219 |
 | `reel_dato` | 3 | 1 | 55 | 62 |
-| `reel` | 1 | 0 | 92 | 111 |
+| `reel` | 1 | 0 | 92 | 112 |
 | `sabias` | 2 | 0 | 17 | — |
 | `especial` | 1 | 0 | 15 | 23 |
-| `reel_duda` | 2 | 0 | 111 | 121,5 |
+| `reel_duda` | 2 | 0 | 121,5 | 132 |
 | `reel_psico` | 1 | 0 | 55 | 66 |
-| `reel_numero` | 2 | 0 | 46 | 58 |
+| `reel_numero` | 1 | 0 | 39 | 49 |
+| `reel_que_es` | 1 | 0 | 119 | 130 |
 
-Mejor: `reel_duelo` (84.3 pts, alcance 409) · `reel_concepto` (71.8 pts, alcance 964) · `reel_concepto` (53.4 pts, alcance 820)
-Peor: `reel_historia` (0 pts, alcance 113) · `reel_concepto` (0 pts, alcance 111) · `reel_numero` (0 pts, alcance 53)
+Mejor: `reel_duelo` (84.4 pts, alcance 409) · `reel_concepto` (71.9 pts, alcance 964) · `reel_concepto` (53.5 pts, alcance 820)
+Peor: `reel_psico` (0 pts, alcance 55) · `reel_numero` (0 pts, alcance 39) · `sabias` (0 pts, alcance 20)
 
 ## Presupuesto del explorador
 
 - demo: false
-- cuando: 2026-12-16T01:27:08.763Z
+- cuando: 2026-12-16T16:12:28.809Z
 - porFuente.apify_perfil: 25
 - porFuente.apify_hashtag: 6
 - porFuente.apify_busqueda: 6
-- porFuente.graph_insights: 29
+- porFuente.graph_insights: 28
 - sensoresOk: 5
-- propiasMedidas: 39
+- propiasMedidas: 38
 - apifyResultados: 37
 - sensoresFallidos: 0
