@@ -109,7 +109,7 @@ export function reelSiNo(d, tl, { clave = d.clave ?? null } = {}) {
   <div class="pie" id="pie"><span>¿Acertaste? Más cada día en <b style="color:${COLORES.amarillo}">@blucop_app</b></span></div>
 <script>${JS}
   const TL = ${JSON.stringify(tl)}, BIN = ${binario}, GANA = '${gana}';
-  ajustar($('q'), 150, 84);
+  ajustar($('q'), 150, 68);
   { const v = $('vered'); for (let s = 330; s >= 110; s -= 10) { v.style.fontSize = s + 'px'; v.style.letterSpacing = (-s / 28) + 'px'; if (v.scrollWidth <= v.clientWidth + 2) break; } }
   window.__setT = t => {
     const rev = t >= TL.tRev, kRev = p(t, TL.tRev, 0.42);

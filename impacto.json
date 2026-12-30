@@ -120,6 +120,206 @@
    "referencia": "Art. 15 · Constitución",
    "ley_larga": "Artículo 15 de la Constitución Española y Ley Orgánica 11/1995",
    "revisado": "2026-12-30"
+  },
+  {
+   "id": "s13-cacheo-calle",
+   "pregunta": "¿Puede un policía cachearte por la calle?",
+   "clave": "cachearte",
+   "veredicto": "SÍ",
+   "razon": "Si hay indicios de que llevas algo relevante: registro externo y superficial.",
+   "referencia": "Art. 20 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículo 20 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s14-cacheo-mismo-sexo",
+   "pregunta": "¿Tiene que cachearte un agente de tu mismo sexo?",
+   "clave": "de tu mismo sexo",
+   "veredicto": "SÍ",
+   "razon": "Salvo urgencia por riesgo grave e inminente para los agentes.",
+   "referencia": "Art. 20.2 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículo 20.2 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s15-negarse-identificarse",
+   "pregunta": "¿Puedes negarte a identificarte ante un policía?",
+   "clave": "negarte a identificarte",
+   "veredicto": "NO",
+   "razon": "Si el requerimiento es legal, negarte es infracción grave, o incluso delito.",
+   "referencia": "Art. 36.6 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículo 36.6 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s16-cortar-calle",
+   "pregunta": "¿Puede la policía cortarte el paso por una calle?",
+   "clave": "cortarte el paso",
+   "veredicto": "SÍ",
+   "razon": "Puede limitar la circulación si se altera la seguridad ciudadana, el tiempo imprescindible.",
+   "referencia": "Art. 17.1 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículo 17.1 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s17-autorizacion-manifestacion",
+   "pregunta": "¿Hace falta autorización para manifestarse?",
+   "clave": "autorización",
+   "veredicto": "NO",
+   "razon": "No se pide autorización: basta comunicarlo antes a la autoridad.",
+   "referencia": "Art. 21 · Constitución",
+   "ley_larga": "Artículo 21 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s18-juez-partido",
+   "pregunta": "¿Puede un juez en activo afiliarse a un partido político?",
+   "clave": "afiliarse a un partido",
+   "veredicto": "NO",
+   "razon": "Jueces, magistrados y fiscales en activo no pueden pertenecer a partidos ni sindicatos.",
+   "referencia": "Art. 127.1 · Constitución",
+   "ley_larga": "Artículo 127.1 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s19-extranjero-votar",
+   "pregunta": "¿Puede votar un extranjero en unas elecciones en España?",
+   "clave": "un extranjero",
+   "veredicto": "SÍ",
+   "razon": "En municipales, con reciprocidad; los ciudadanos de la Unión Europea, también en europeas.",
+   "referencia": "Art. 13.2 · Constitución",
+   "ley_larga": "Artículo 13.2 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s20-comparecer-congreso",
+   "pregunta": "¿Puede el Congreso obligarte a comparecer?",
+   "clave": "obligarte",
+   "veredicto": "SÍ",
+   "razon": "Es obligatorio comparecer ante una comisión de investigación si te lo requieren.",
+   "referencia": "Art. 76.2 · Constitución",
+   "ley_larga": "Artículo 76.2 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s21-disolver-congreso-alarma",
+   "pregunta": "¿Se puede disolver el Congreso durante un estado de alarma?",
+   "clave": "disolver el Congreso",
+   "veredicto": "NO",
+   "razon": "No puede disolverse mientras esté declarado alguno de estos estados.",
+   "referencia": "Art. 116.5 · Constitución",
+   "ley_larga": "Artículo 116.5 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s22-censura-previa",
+   "pregunta": "¿Puede el Gobierno revisar una noticia antes de que se publique?",
+   "clave": "revisar una noticia",
+   "veredicto": "NO",
+   "razon": "No puede haber censura previa de la información ni de las opiniones.",
+   "referencia": "Art. 20.2 · Constitución",
+   "ley_larga": "Artículo 20.2 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s23-secuestro-publicaciones",
+   "pregunta": "¿Puede la policía retirar un libro de las tiendas sin un juez?",
+   "clave": "sin un juez",
+   "veredicto": "NO",
+   "razon": "El secuestro de publicaciones solo puede acordarse por resolución judicial.",
+   "referencia": "Art. 20.5 · Constitución",
+   "ley_larga": "Artículo 20.5 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s24-declarar-religion",
+   "pregunta": "¿Te pueden obligar a decir cuál es tu religión?",
+   "clave": "tu religión",
+   "veredicto": "NO",
+   "razon": "Nadie puede ser obligado a declarar sobre su ideología, religión o creencias.",
+   "referencia": "Art. 16.2 · Constitución",
+   "ley_larga": "Artículo 16.2 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s25-religion-oficial",
+   "pregunta": "¿Tiene España una religión oficial?",
+   "clave": "religión oficial",
+   "veredicto": "NO",
+   "razon": "Ninguna confesión tendrá carácter estatal.",
+   "referencia": "Art. 16.3 · Constitución",
+   "ley_larga": "Artículo 16.3 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s26-avisar-familia",
+   "pregunta": "¿Tienen que avisar a tu familia si te detienen?",
+   "clave": "avisar a tu familia",
+   "veredicto": "SÍ",
+   "razon": "Es tu derecho, sin demora injustificada; puede restringirse si hay incomunicación.",
+   "referencia": "Art. 520.2 · Ley de Enjuiciamiento Criminal",
+   "ley_larga": "Artículo 520.2 e) de la Ley de Enjuiciamiento Criminal",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s27-quitar-nacionalidad",
+   "pregunta": "¿Pueden quitarle la nacionalidad a un español de origen?",
+   "clave": "quitarle la nacionalidad",
+   "veredicto": "NO",
+   "razon": "Ningún español de origen podrá ser privado de su nacionalidad.",
+   "referencia": "Art. 11.2 · Constitución",
+   "ley_larga": "Artículo 11.2 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s28-deber-castellano",
+   "pregunta": "¿Estás obligado a saber castellano?",
+   "clave": "obligado",
+   "veredicto": "SÍ",
+   "razon": "Todos los españoles tienen el deber de conocerlo y el derecho a usarlo.",
+   "referencia": "Art. 3.1 · Constitución",
+   "ley_larga": "Artículo 3.1 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s29-uniforme-sin-serlo",
+   "pregunta": "¿Es delito llevar en público un uniforme de policía sin serlo?",
+   "clave": "un uniforme de policía",
+   "veredicto": "SÍ",
+   "razon": "Usarlo en público, indebidamente y sin autorización: multa de uno a tres meses.",
+   "referencia": "Art. 402 bis · Código Penal",
+   "ley_larga": "Artículo 402 bis del Código Penal",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s30-hacerse-pasar-policia",
+   "pregunta": "¿Es delito actuar como si fueras policía sin serlo?",
+   "clave": "como si fueras policía",
+   "veredicto": "SÍ",
+   "razon": "Ejercer actos propios atribuyéndote carácter oficial: prisión de uno a tres años.",
+   "referencia": "Art. 402 · Código Penal",
+   "ley_larga": "Artículo 402 del Código Penal",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s31-faltar-respeto-delito",
+   "pregunta": "¿Es delito, sin más, faltarle al respeto a un policía?",
+   "clave": "delito",
+   "veredicto": "NO",
+   "razon": "Es infracción leve (100 a 600 €); amenazas o injurias graves sí pueden ser delito.",
+   "referencia": "Arts. 37.4 y 39.1 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículos 37.4 y 39.1 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s32-conducir-sin-carne",
+   "pregunta": "¿Es delito conducir sin haber sacado nunca el carné?",
+   "clave": "sin haber sacado nunca el carné",
+   "veredicto": "SÍ",
+   "razon": "Prisión de 3 a 6 meses, multa de 12 a 24 meses o trabajos de 31 a 90 días.",
+   "referencia": "Art. 384 · Código Penal",
+   "ley_larga": "Artículo 384 del Código Penal",
+   "revisado": "2026-12-30"
   }
  ],
  "ruleta": [
@@ -233,6 +433,246 @@
    "razon": "Es obligatorio para los mayores de catorce años residentes en España.",
    "referencia": "Art. 4.2 · Real Decreto 255/2025",
    "ley_larga": "Artículo 4.2 del Real Decreto 255/2025, por el que se regula el Documento Nacional de Identidad",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r08-alarma-15",
+   "pregunta": "¿Cuántos días dura como máximo el estado de alarma sin prórroga?",
+   "clave": "estado de alarma",
+   "opciones": [
+    "7 DÍAS",
+    "15 DÍAS",
+    "30 DÍAS",
+    "60 DÍAS"
+   ],
+   "correcta": 1,
+   "razon": "Quince días como máximo; para prorrogarlo hace falta autorización del Congreso.",
+   "referencia": "Art. 116.2 · Constitución",
+   "ley_larga": "Artículo 116.2 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r09-excepcion-30",
+   "pregunta": "¿Cuántos días puede durar el estado de excepción antes de prorrogarse?",
+   "clave": "estado de excepción",
+   "opciones": [
+    "15 DÍAS",
+    "30 DÍAS",
+    "60 DÍAS",
+    "90 DÍAS"
+   ],
+   "correcta": 1,
+   "razon": "No más de treinta días, prorrogables por otro plazo igual.",
+   "referencia": "Art. 116.3 · Constitución",
+   "ley_larga": "Artículo 116.3 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r10-magistrados-tc",
+   "pregunta": "¿Cuántos magistrados tiene el Tribunal Constitucional?",
+   "clave": "magistrados",
+   "opciones": [
+    "9",
+    "12",
+    "15",
+    "20"
+   ],
+   "correcta": 1,
+   "razon": "Se compone de doce miembros nombrados por el Rey.",
+   "referencia": "Art. 159.1 · Constitución",
+   "ley_larga": "Artículo 159.1 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r11-mandato-tc",
+   "pregunta": "¿Cuántos años dura el mandato de un magistrado del Tribunal Constitucional?",
+   "clave": "años",
+   "opciones": [
+    "4 AÑOS",
+    "6 AÑOS",
+    "9 AÑOS",
+    "12 AÑOS"
+   ],
+   "correcta": 2,
+   "razon": "Nueve años, y se renuevan por terceras partes cada tres.",
+   "referencia": "Art. 159.3 · Constitución",
+   "ley_larga": "Artículo 159.3 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r12-vocales-cgpj",
+   "pregunta": "¿Cuántos vocales tiene el Consejo General del Poder Judicial?",
+   "clave": "vocales",
+   "opciones": [
+    "12",
+    "15",
+    "20",
+    "25"
+   ],
+   "correcta": 2,
+   "razon": "Lo integran el Presidente del Tribunal Supremo y veinte miembros.",
+   "referencia": "Art. 122.3 · Constitución",
+   "ley_larga": "Artículo 122.3 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r13-defensor-pueblo",
+   "pregunta": "¿Cuántos años dura el mandato del Defensor del Pueblo?",
+   "clave": "Defensor del Pueblo",
+   "opciones": [
+    "4 AÑOS",
+    "5 AÑOS",
+    "6 AÑOS",
+    "9 AÑOS"
+   ],
+   "correcta": 1,
+   "razon": "Lo eligen las Cortes Generales para un periodo de cinco años.",
+   "referencia": "Art. 2.1 · Ley del Defensor del Pueblo",
+   "ley_larga": "Artículo 2.1 de la Ley Orgánica 3/1981, del Defensor del Pueblo",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r14-senadores-provincia",
+   "pregunta": "¿Cuántos senadores elige cada provincia peninsular?",
+   "clave": "cada provincia",
+   "opciones": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "correcta": 2,
+   "razon": "Cuatro por provincia peninsular; en las islas se eligen por isla.",
+   "referencia": "Art. 69 · Constitución",
+   "ley_larga": "Artículo 69.2 y 69.3 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r15-sancion-ley",
+   "pregunta": "¿Cuántos días tiene el Rey para sancionar una ley?",
+   "clave": "sancionar una ley",
+   "opciones": [
+    "10 DÍAS",
+    "15 DÍAS",
+    "20 DÍAS",
+    "30 DÍAS"
+   ],
+   "correcta": 1,
+   "razon": "El Rey sanciona en quince días las leyes aprobadas por las Cortes.",
+   "referencia": "Art. 91 · Constitución",
+   "ley_larga": "Artículo 91 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r16-multa-grave-minima",
+   "pregunta": "¿Cuál es la multa mínima por una infracción grave de seguridad ciudadana?",
+   "clave": "multa mínima",
+   "opciones": [
+    "101 €",
+    "301 €",
+    "601 €",
+    "1.001 €"
+   ],
+   "correcta": 2,
+   "razon": "Las infracciones graves se multan con 601 a 30.000 euros.",
+   "referencia": "Art. 39.1 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículo 39.1 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r17-constituir-congreso",
+   "pregunta": "¿Cuántos días hay para convocar el Congreso tras las elecciones?",
+   "clave": "tras las elecciones",
+   "opciones": [
+    "15 DÍAS",
+    "20 DÍAS",
+    "25 DÍAS",
+    "30 DÍAS"
+   ],
+   "correcta": 2,
+   "razon": "El Congreso electo debe ser convocado dentro de los veinticinco días siguientes.",
+   "referencia": "Art. 68.6 · Constitución",
+   "ley_larga": "Artículo 68.6 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r18-habeas-corpus-24",
+   "pregunta": "¿En cuántas horas debe resolver el juez un habeas corpus?",
+   "clave": "habeas corpus",
+   "opciones": [
+    "12 HORAS",
+    "24 HORAS",
+    "48 HORAS",
+    "72 HORAS"
+   ],
+   "correcta": 1,
+   "razon": "Veinticuatro horas desde que se dicta el auto de incoación.",
+   "referencia": "Art. 7 · Ley de habeas corpus",
+   "ley_larga": "Artículo 7 de la Ley Orgánica 6/1984, reguladora del procedimiento de habeas corpus",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r19-prorroga-terrorismo",
+   "pregunta": "¿Cuántas horas más puede prorrogarse la detención por terrorismo?",
+   "clave": "prorrogarse",
+   "opciones": [
+    "24 HORAS",
+    "48 HORAS",
+    "72 HORAS",
+    "96 HORAS"
+   ],
+   "correcta": 1,
+   "razon": "Hasta cuarenta y ocho horas más, con autorización del juez.",
+   "referencia": "Art. 520 bis · Ley de Enjuiciamiento Criminal",
+   "ley_larga": "Artículo 520 bis de la Ley de Enjuiciamiento Criminal",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r20-incomunicacion-5",
+   "pregunta": "¿Cuántos días dura como máximo la incomunicación sin prórroga?",
+   "clave": "incomunicación",
+   "opciones": [
+    "3 DÍAS",
+    "5 DÍAS",
+    "10 DÍAS",
+    "13 DÍAS"
+   ],
+   "correcta": 1,
+   "razon": "El tiempo estrictamente necesario, sin pasar de cinco días.",
+   "referencia": "Art. 509.2 · Ley de Enjuiciamiento Criminal",
+   "ley_larga": "Artículo 509.2 de la Ley de Enjuiciamiento Criminal",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r21-mocion-censura",
+   "pregunta": "¿Qué parte de los diputados hace falta para proponer una moción de censura?",
+   "clave": "moción de censura",
+   "opciones": [
+    "1 DE CADA 3",
+    "1 DE CADA 5",
+    "1 DE CADA 10",
+    "LA MITAD"
+   ],
+   "correcta": 2,
+   "razon": "Debe proponerla al menos la décima parte de los diputados.",
+   "referencia": "Art. 113.2 · Constitución",
+   "ley_larga": "Artículo 113.2 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r22-diputados-minimo-provincia",
+   "pregunta": "¿Cuántos diputados tiene como mínimo cada provincia?",
+   "clave": "como mínimo",
+   "opciones": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "correcta": 1,
+   "razon": "A cada provincia le corresponde un mínimo inicial de dos diputados.",
+   "referencia": "Art. 162.2 · Ley electoral",
+   "ley_larga": "Artículo 162.2 de la Ley Orgánica 5/1985, del Régimen Electoral General",
    "revisado": "2026-12-30"
   }
  ]
