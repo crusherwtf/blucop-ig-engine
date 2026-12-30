@@ -1,30 +1,30 @@
-# Radar BluCop · 2026-12-29
+# Radar BluCop · 2026-12-30
 
-> Generado por `radar/informe.mjs` el 2026-12-29 13:49 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
+> Generado por `radar/informe.mjs` el 2026-12-30 13:01 UTC. El radar decide solo; este informe es para mirar, no para aprobar.
 
 ## Tablero
 
-**Puntos propios de ayer (2026-12-28):** 13.3 / 20 · ❌ faltaron 6.7 · 3 pieza/s medida/s
+**Puntos propios de ayer (2026-12-29):** 12.8 / 20 · ❌ faltaron 7.2 · 3 pieza/s medida/s
 
 | Franja de ayer | Estado |
 |---|---|
-| Mañana · TikTok | ❌ NO HECHO · decidido reel_trampa |
-| Mediodía | ✅ HECHO · reel_dato |
+| Mañana · TikTok | ✅ HECHO · publicado reel_psico (el radar decidió reel_duda) |
+| Mediodía | ✅ HECHO · publicado sabias (el radar decidió reel_trampa) |
 | Concepto del día | ✅ HECHO · reel_concepto |
-| Tarde | ❌ NO HECHO · decidido reel_numero |
+| Tarde | ✅ HECHO · publicado reel_duelo (el radar decidió reel_numero) |
 
-Puntos propios por día de publicación (últimos 7): 12-23: 0 · 12-24: 0 · 12-25: 27.6 · 12-26: 113.8 · 12-27: 30.1 · 12-28: 13.3 · 12-29: 5.1
+Puntos propios por día de publicación (últimos 7): 12-23: 0 · 12-24: 0 · 12-25: 27.6 · 12-26: 113.8 · 12-27: 30.2 · 12-28: 13.3 · 12-29: 12.8
 
 ## Decisión de mañana
 
-Decisión para **2026-12-30**:
+Decisión para **2026-12-31**:
 
 | Franja | Tipo | Id elegido | Gancho | Motivo |
 |---|---|---|---|---|
-| Mañana · TikTok | `reel_trampa` | (orden del banco) | ¿Sabrías ver la palabra trampa antes de marcar la respuesta… | tema test 3 % en el mercado; sin medición propia (×1) |
-| Mediodía | `reel_duda` | d13-desobedecer-policia-delito | — (primera línea propia del tipo) | tema duda_legal 7 % en el mercado; lo nuestro rinde 1.5 pts de media (×0.87); elegido entre lo no usado del banco por afinidad con lo caliente («DOS AGENTES DEL DICRIM ME DETUVIERON, INTENTARON QUITARME LA CÁMARA Y TERM… |
-| Concepto del día | `reel_concepto` | a09-cualquiera-puede-detener | — (primera línea propia del tipo) | tema articulo 1 % en el mercado; lo nuestro rinde 5.59 pts de media (×1.66); elegido entre lo no usado del banco por afinidad con lo caliente («Si un ladrón entra en tu casa, puedes defenderte. Pero hay una palabra que … |
-| Tarde | `reel_numero` | (orden del banco) | Si llevas semanas estudiando y dudas de ti, a ver si aciert… | tema motivacion 25 % + historia_personal 12 % en el mercado; lo nuestro rinde 9.67 pts de media (×2); repetía el de ayer (×0,4) |
+| Mañana · TikTok | `reel_duda` | d13-desobedecer-policia-delito | — (primera línea propia del tipo) | tema duda_legal 7 % en el mercado; lo nuestro rinde 1.5 pts de media (×0.84); elegido entre lo no usado del banco por afinidad con lo caliente («DOS AGENTES DEL DICRIM ME DETUVIERON, INTENTARON QUITARME LA CÁMARA Y TERM… |
+| Mediodía | `reel_trampa` | (orden del banco) | ¿Sabrías ver la palabra trampa antes de marcar la respuesta… | tema test 3 % en el mercado; sin medición propia (×1) |
+| Concepto del día | `reel_concepto` | a10-detenido-24-horas | — (primera línea propia del tipo) | tema articulo 1 % en el mercado; lo nuestro rinde 6.1 pts de media (×1.71); elegido entre lo no usado del banco por afinidad con lo caliente («Si un ladrón entra en tu casa, puedes defenderte. Pero hay una palabra que d… |
+| Tarde | `reel_numero` | (orden del banco) | Si llevas semanas estudiando sin ver avances, este verdader… | tema motivacion 24 % + historia_personal 12 % en el mercado; lo nuestro rinde 9.67 pts de media (×2); repetía el de ayer (×0,4) |
 
 Hashtags: #policianacional #oposiciones #opositores #oposicionespolicianacional #escalabasica
 
@@ -34,32 +34,32 @@ Hashtags: #policianacional #oposiciones #opositores #oposicionespolicianacional 
 |---|---|---:|---:|---|---|
 | 1 | TT @opopnyiipp | 839 | 1.7 | — | [Después de más de cinco años opositando, Policía Nacional me encuentr…](https://www.tiktok.com/@opopnyiipp/video/7724665643928161538) |
 | 2 | TT @kyman.opositor | 108 | 0.2 | — | [#opositorpolicianacional #opositorapolicianacional #oposicionpolician…](https://www.tiktok.com/@kyman.opositor/video/7724644120186096918) |
-| 3 | IG @indicativopoli | 1692 | 0.1 | — | [¿Quién ejerce el mando directo de la Policía Nacional? 👮 A) El Direc…](https://www.instagram.com/p/DhaKhd3K3MG/) |
-| 4 | IG @police.pics2 | 1529 | 0.1 | — | [Ouch. But LOL. #foreigncops #policianacional #policinginlatinamerica …](https://www.instagram.com/p/DhXJoqYRNR6/) |
-| 5 | TT @aspiranteapolicia | 924 | 0 | — | [🚨 ¡Gritos y golpes en el piso de arriba! ¿Puedes entrar sin orden ju…](https://www.tiktok.com/@aspiranteapolicia/video/7720792182004813058) |
-| 6 | TT @policia | 71.700 ⭐ | 0 | duda_legal | [Que unos cacos mojados no te estropeen las Navidades🎄 Si vas a ausen…](https://www.tiktok.com/@policia/video/7722826193510141206) |
-| 7 | TT @aspiranteapolicia | 711 | 0 | — | [🔦 Mucho más que pistola y grilletes: ¿qué puede llevar encima un pol…](https://www.tiktok.com/@aspiranteapolicia/video/7720792601854741762) |
-| 8 | TT @aspiranteapolicia | 593 | 0 | — | [🧴 Espray de defensa: ¿es legal en España? #defensapersonal #polician…](https://www.tiktok.com/@aspiranteapolicia/video/7720966610500095234) |
-| 9 | TT @aspiranteapolicia | 488 | 0 | — | [💶 500 € en la calle: ¿son tuyos? #dinero #policianacional #oposicion…](https://www.tiktok.com/@aspiranteapolicia/video/7720966289287630102) |
-| 10 | TT @aspiranteapolicia | 350 | 0 | — | [🛡️ Espada, haz de varas con hacha y corona. ¿Sabes qué significa el …](https://www.tiktok.com/@aspiranteapolicia/video/7720791227121093910) |
+| 3 | TT @insigna.escala.bs | 103 | 0.2 | — | [Opositor de Policía Nacional: 2026 ha cambiado tu temario más de lo q…](https://www.tiktok.com/@insigna.escala.bs/video/7725041333454277910) |
+| 4 | IG @indicativopoli | 1692 | 0.1 | — | [¿Quién ejerce el mando directo de la Policía Nacional? 👮 A) El Direc…](https://www.instagram.com/p/DhaKhd3K3MG/) |
+| 5 | IG @police.pics2 | 1529 | 0.1 | — | [Ouch. But LOL. #foreigncops #policianacional #policinginlatinamerica …](https://www.instagram.com/p/DhXJoqYRNR6/) |
+| 6 | TT @policia_prime | 748 | 0.1 | — | [¿Estudiar muchísimo para perder un año entero? 🚨 No dejes que te pas…](https://www.tiktok.com/@policia_prime/video/7724788920637984039) |
+| 7 | TT @aspiranteapolicia | 934 | 0 | — | [🔦 Mucho más que pistola y grilletes: ¿qué puede llevar encima un pol…](https://www.tiktok.com/@aspiranteapolicia/video/7720792601854741762) |
+| 8 | TT @aspiranteapolicia | 924 | 0 | — | [🚨 ¡Gritos y golpes en el piso de arriba! ¿Puedes entrar sin orden ju…](https://www.tiktok.com/@aspiranteapolicia/video/7720792182004813058) |
+| 9 | TT @policia | 72.500 ⭐ | 0 | duda_legal | [Que unos cacos mojados no te estropeen las Navidades🎄 Si vas a ausen…](https://www.tiktok.com/@policia/video/7722826193510141206) |
+| 10 | TT @aspiranteapolicia | 759 | 0 | — | [👮 Fuera de servicio y ve un robo: ¿debe actuar? #policia #policianac…](https://www.tiktok.com/@aspiranteapolicia/video/7720966978957085974) |
 
 ⭐ = estrella (≥ 50.000 vistas o ≥ 10 puntos). Puntos = vistas / seguidores de la cuenta (mín. 500).
 
 ## Patrones
 
-- **Mercado (90 d):** 406 piezas vigiladas, 177 ganadoras (98 ⭐).
-- **Tema caliente:** motivacion (25 %), convocatoria (17 %), historia_personal (12 %).
-- **Gancho que gana:** historia (46 %), pregunta_directa (22 %).
+- **Mercado (90 d):** 407 piezas vigiladas, 176 ganadoras (97 ⭐).
+- **Tema caliente:** motivacion (24 %), convocatoria (17 %), historia_personal (12 %).
+- **Gancho que gana:** historia (47 %), pregunta_directa (22 %).
 - **Duración mediana de las ganadoras:** 51 s.
 - **Lo nuestro que mejor reparte:** reel_numero (9.67 puntos de media en 3 pieza/s).
 
-**Temas:** otro 33 % (63) · motivacion 25 % (25) · convocatoria 17 % (31) · historia_personal 12 % (12) · duda_legal 7 % (16) · test 3 % (11)
+**Temas:** otro 34 % (63) · motivacion 24 % (23) · convocatoria 17 % (32) · historia_personal 12 % (12) · duda_legal 7 % (16) · test 3 % (11)
 
-**Ganchos:** historia 46 % (48) · pregunta_directa 22 % (55) · noticia 12 % (22) · lista 8 % (17) · reto 7 % (7) · dato_cifra 3 % (13)
+**Ganchos:** historia 47 % (47) · pregunta_directa 22 % (55) · noticia 12 % (22) · reto 7 % (7) · lista 6 % (17) · dato_cifra 3 % (13)
 
-**Formatos:** cara 60 % (63) · texto_sobre_video 37 % (97) · otro 1 % (7) · animacion 1 % (7) · captura_pantalla 0 % (3)
+**Formatos:** cara 61 % (62) · texto_sobre_video 36 % (97) · otro 1 % (7) · animacion 1 % (7) · captura_pantalla 0 % (3)
 
-**CTA:** ninguna 70 % (115) · comentar 15 % (30) · enlace 6 % (9) · compartir 4 % (8) · seguir 4 % (9) · guardar 1 % (6)
+**CTA:** ninguna 70 % (114) · comentar 15 % (30) · enlace 7 % (9) · compartir 5 % (8) · seguir 4 % (9) · guardar 1 % (6)
 
 Ejemplos del gancho que gana (historia): «Después de tantísimo esfuerzo, nervios, sacrificios y meses viviendo cada paso …» · «Un porquito de mi día 💙» · «DOS AGENTES DEL DICRIM ME DETUVIERON, INTENTARON QUITARME LA CÁMARA Y TERMINAMO…»
 
@@ -70,22 +70,22 @@ Seguidores: Instagram 311 · TikTok 843
 | Tipo | Piezas | Puntos (media) | Alcance (mediana) | Vistas (mediana) |
 |---|---:|---:|---:|---:|
 | `reel_numero` | 3 | 9.67 | 114 | 127 |
-| `reel_concepto` | 12 | 5.59 | 175,5 | 211 |
-| `reel_duelo` | 5 | 1.8 | 55 | 66 |
+| `reel_concepto` | 11 | 6.1 | 179 | 220 |
+| `reel_duelo` | 4 | 2.25 | 80,5 | 86 |
 | `reel_duda` | 4 | 1.5 | 84 | 97,5 |
-| `reel_que_es` | 3 | 1 | 37 | 47 |
+| `reel_que_es` | 2 | 1.5 | 26 | 34 |
 | `reel` | 1 | 0 | 24 | 32 |
 | `reel_dato` | 3 | 0 | 49 | 57 |
 | `reel_psico` | 1 | 0 | 35 | 48 |
 | `reel_dentro` | 1 | 0 | 112 | 120 |
 
-Mejor: `reel_concepto` (61.1 pts, alcance 922) · `reel_numero` (26 pts, alcance 158) · `reel_numero` (16.2 pts)
-Peor: `reel_duelo` (0 pts, alcance 55) · `reel_que_es` (0 pts, alcance 131) · `reel_concepto` (0 pts, alcance 172)
+Mejor: `reel_concepto` (61.1 pts, alcance 922) · `reel_numero` (26 pts, alcance 158) · `reel_numero` (16.22 pts)
+Peor: `reel_concepto` (0 pts, alcance 128) · `reel_psico` (0 pts, alcance 35) · `reel_duelo` (0 pts, alcance 50)
 
 ## Presupuesto del explorador
 
 - demo: false
-- cuando: 2026-12-29T13:49:20.653Z
+- cuando: 2026-12-30T13:01:03.977Z
 - porFuente.apify_perfil: 25
 - porFuente.apify_hashtag: 6
 - porFuente.apify_busqueda: 6
