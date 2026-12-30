@@ -26,6 +26,7 @@ import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_
   reelNumero, lineaDeTiempoNumero, textoVozPreguntaVF, textoVozRevelacionVF,
   reelConcepto, lineaDeTiempoConcepto, reelQueEs, lineaDeTiempoQueEs, reelDuda, lineaDeTiempoDuda, reelDentro, lineaDeTiempoDentro } from './plantillas-reel.mjs';
 import { DUELOS } from './duelos.mjs';
+import { reelSiNo, lineaDeTiempoSiNo, reelRuleta, lineaDeTiempoRuleta } from './plantillas-v2.mjs';
 // Banco de «El concepto del día»: citas LITERALES de ley_articulos (BOE), validadas con
 // `node validar-conceptos.mjs` antes de entrar en el repo.
 const CONCEPTOS = JSON.parse(readFileSync(new URL('./conceptos.json', import.meta.url), 'utf8'));
@@ -73,7 +74,13 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 // Martes y viernes: «La duda del opositor» (reel_duda), el formato que más se ve en TikTok en el
 // nicho (análisis de cuentas ajenas del 23-oct: dudas reales respondidas, 130K-800K).
 // Domingo: «La policía por dentro» (reel_dentro), unidades y la Escuela de Ávila (mismo análisis).
-const TIPO_POR_DIA = { 1: 'reel', 2: 'reel_duda', 3: 'reel_que_es', 4: 'reel_psico', 5: 'reel_duda', 6: 'reel_que_es', 0: 'reel_dentro' };
+// 2026-12-30: entran los formatos v2 (plantillas-v2.mjs: «¿Sí o no?» y «Páralo en la correcta»),
+// 10 s y con el gancho ya en el fotograma 0. Sustituyen a lo que peor rendía a mediodía
+// (reel_que_es 37 de alcance, reel_psico 55, reel 95). Antes: 1 reel, 2 reel_duda, 3 reel_que_es,
+// 4 reel_psico, 5 reel_duda, 6 reel_que_es, 0 reel_dentro.
+const TIPO_POR_DIA = { 1: 'reel_sino', 2: 'reel_ruleta', 3: 'reel_sino', 4: 'reel_duda', 5: 'reel_ruleta', 6: 'reel_sino', 0: 'reel_dentro' };
+// Los días v2 no los cambia el radar: aún no los conoce y los sustituiría por un tipo antiguo.
+const TIPOS_V2 = ['reel_sino', 'reel_ruleta'];
 
 // Los tipos antiguos (sabias, psico, esquema, concepto, tres_claves, motivacion, reto…)
 // siguen existiendo y se pueden forzar a mano (`node generar.mjs sabias`), pero ya no
@@ -164,7 +171,7 @@ if ((!process.argv[2] || process.argv[2] === 'auto') && !campania) {
 // OJO: la consola va por stderr; motor.sh lee la carpeta de la salida estándar.
 {
   const forzado = !!process.argv[2] && !['auto', 'tarde'].includes(process.argv[2]);
-  if (tipo !== 'reel_historia' && process.env.RADAR_FRANJA && !process.env.IG_SIN_RADAR && !campania && fecha === hoyMadrid()
+  if (tipo !== 'reel_historia' && !TIPOS_V2.includes(tipo) && process.env.RADAR_FRANJA && !process.env.IG_SIN_RADAR && !campania && fecha === hoyMadrid()
       && (!forzado || process.env.RADAR_SOBRE_FORZADO)) {
     try {
       const dec = process.env.IG_RADAR_JSON ? JSON.parse(readFileSync(process.env.IG_RADAR_JSON, 'utf8')) : await kvLeer('radar_decision');   // IG_RADAR_JSON: solo para pruebas
@@ -618,7 +625,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   const dificil = tipo === 'pregunta_dificil';
   const p = await traerPregunta({ dificil });
   await renderizar(
-    [T.slidePregunta(p, { dificil }), T.slideRespuesta(p), T.slideCierre('pregunta', { plazas, dato: '60.070 preguntas como esta' })],
+    [T.slidePregunta(p, { dificil }), T.slideRespuesta(p), T.slideCierre('pregunta', { plazas, dato: '+45.000 preguntas como esta' })],
     ['1-pregunta.jpg', '2-respuesta.jpg', CIERRE]);
   const letras = ['A', 'B', 'C', 'D'];
   const correcta = p.opciones.findIndex(o => o.correcta);
@@ -885,6 +892,42 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000),
     con_voz: !!voz1, duda: d.id, ley: d.ley_id, articulo: d.articulo_num, caption });
 
+} else if (tipo === 'reel_sino' || tipo === 'reel_ruleta') {
+  // Formatos v2 (plantillas-v2.mjs). Banco: impacto.json, donde solo vale lo que lleva `revisado`
+  // (revisión independiente contra el Boletín Oficial). Sin voz: golpes de sonido y música.
+  const esSiNo = tipo === 'reel_sino';
+  const banco = JSON.parse(readFileSync(new URL('./impacto.json', import.meta.url), 'utf8'))[esSiNo ? 'sino' : 'ruleta'].filter(x => x.revisado);
+  const clave = esSiNo ? 'usadas_sino' : 'usadas_ruleta';
+  let libres = banco.filter(x => !(estado[clave] ?? []).includes(x.id));
+  if (!libres.length) { estado[clave] = []; libres = [...banco]; }   // agotado: se reinicia
+  const q = banco.find(x => x.id === process.env.IG_IMPACTO_ID) ?? libres[0];
+  if (!process.env.IG_IMPACTO_ID) estado[clave] = [...(estado[clave] ?? []), q.id];
+  const tl = esSiNo ? lineaDeTiempoSiNo() : lineaDeTiempoRuleta();
+  const frames = await capturarFotogramas(esSiNo ? reelSiNo(q, tl) : reelRuleta(q, tl), { duracion: tl.duracion, fps: 30, dir });
+  const pistas = [
+    { fichero: audio('boom.mp3'), t: 0, volumen: 0.6 },
+    { fichero: audio('boom.mp3'), t: tl.tRev, volumen: 0.8 },
+    { fichero: audio('correct_answer.mp3'), t: tl.tRev + 0.05, volumen: 0.6 },
+    ...(esSiNo
+      ? [...[0, 1, 2].map(i => ({ fichero: audio('tap.mp3'), t: tl.tCuenta + i * tl.paso, volumen: 0.9 })), { fichero: audio('pop.mp3'), t: tl.tRazon, volumen: 0.6 }]
+      : [{ fichero: audio('riser.mp3'), t: tl.tFreno - 0.4, volumen: 0.5, hasta: 2 }]),
+  ];
+  const musica = estado.reel_idx % 2 === 0
+    ? { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.22 }
+    : { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.22 };
+  estado.reel_idx = (estado.reel_idx ?? 0) + 1;
+  montarReel({ dirFrames: frames, fps: 30, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica, pistas });
+  const respuesta = esSiNo ? q.veredicto.charAt(0) + q.veredicto.slice(1).toLowerCase() : q.opciones[q.correcta].toLowerCase();
+  const caption = [
+    esSiNo ? `${q.pregunta} Responde antes de que acabe la cuenta atrás ⏱️` : `✋ Páralo en la correcta: ${q.pregunta}`,
+    q.razon.toLowerCase().startsWith(respuesta.toLowerCase()) || !esSiNo ? `Respuesta: ${q.razon}` : `Respuesta: ${respuesta}. ${q.razon}`,
+    `📖 ${q.ley_larga}.`,
+    esSiNo ? '💬 ¿Acertaste? Cuéntalo en comentarios, sin trampas.' : '💬 ¿Cuántos intentos te ha costado pararlo en la buena?',
+    bloqueFinal,
+  ].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000),
+    con_voz: false, impacto: q.id, caption });
+
 } else if (tipo === 'reel_que_es') {
   // «¿SABRÍAS DECIR QUÉ…?»: quiz visual con las ilustraciones del Laboratorio (ver plantillas-reel.mjs).
   let libres = QUE_ES.filter(x => !(estado.usados_que_es ?? []).includes(x.id));
@@ -1003,7 +1046,7 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
   const nombres = ['1-portada.jpg', ...preguntas.map((_, i) => `${i + 2}-pregunta.jpg`), '7-soluciones.jpg', CIERRE];
   await renderizar(
     [T.slidePortadaTest({ anios, n: 5 }), ...preguntas.map((p, i) => T.slidePreguntaNumerada(p, i, 5)),
-     T.slideSoluciones(preguntas), T.slideCierre('test_5', { plazas, dato: '60.070 preguntas y simulacros con nota real' })],
+     T.slideSoluciones(preguntas), T.slideCierre('test_5', { plazas, dato: '+45.000 preguntas y simulacros con nota real' })],
     nombres);
   const letras = ['A', 'B', 'C', 'D'];
   guardarMeta({ formato: 'carrusel', slides: nombres, anios,

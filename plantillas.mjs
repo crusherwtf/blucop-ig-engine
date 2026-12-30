@@ -103,7 +103,7 @@ export function slideRespuesta(p) {
     <div class="titulo" style="font-size:42px; color:#C7D8F8;">${escaparHtml(recortar(p.enunciado, 140))}</div>
     <div style="display:flex; flex-direction:column; gap:18px; margin-top:36px;">${ops}</div>
     ${exp}
-    ${pie('<strong>60.070 preguntas</strong> como esta en blucop.es')}`);
+    ${pie('<strong>+45.000 preguntas</strong> como esta en blucop.es')}`);
 }
 
 // ── ¿Sabías que…? ──────────────────────────────────────────────────────────
@@ -336,7 +336,7 @@ export function overlayReelRespuesta(p) {
       <div style="font-size:58px; font-weight:800; line-height:1.25; text-align:center; background:rgba(7,13,31,.85);
         padding:44px 40px; border-radius:30px; border:3px solid #10B981;">${escaparHtml(correcta?.texto ?? '')}</div>
       <div style="text-align:center; font-size:36px; font-weight:800; background:rgba(7,13,31,.85); padding:30px 36px; border-radius:24px;">
-        📲 <span style="color:#60A5FA">60.070 preguntas más</span> en <span style="color:#7CB1FF">blucop.es</span></div>
+        📲 <span style="color:#60A5FA">+45.000 preguntas más</span> en <span style="color:#7CB1FF">blucop.es</span></div>
     </div>`, { alto: 1920, transparente: true });
 }
 

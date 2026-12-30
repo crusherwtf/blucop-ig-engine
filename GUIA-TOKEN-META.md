@@ -15,6 +15,12 @@ Esta guía se conserva solo como historial y por si hay que rehacerlo.
   `~/.zshenv`). La tarea semanal lo renueva con `refrescar-token.mjs`.
 - IG user id de publicación: `17841421480964495` (se autodetecta con `/me`).
 
+## Si Instagram anula el token (error 190, «session has been invalidated»)
+
+Pasa al cambiar la contraseña o si Meta cierra la sesión (ocurrió el 2026-12-29). `refrescar-token.mjs` no lo arregla: hay que generar otro (paso 3 de abajo, app **BluCop Publicador**) y guardarlo, para el Mac y para GitHub a la vez, con:
+
+    node guardar-token-instagram.mjs
+
 ## Los tres atascos que costaron la mañana (por si se repiten)
 
 1. **La verificación por SMS de Meta nunca llega.** Se resolvió verificando la cuenta de

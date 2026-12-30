@@ -1,0 +1,239 @@
+{
+ "nota": "Banco de preguntas de impacto para las plantillas v2 (¿Sí o no? y Páralo en la correcta). Cada una con su artículo; solo entra lo que pasa la revisión independiente (campo revisado).",
+ "sino": [
+  {
+   "id": "s01-grabar-policia",
+   "pregunta": "¿Te pueden multar por grabar a un policía?",
+   "clave": "grabar a un policía",
+   "veredicto": "NO",
+   "razon": "Grabar no. Se multa difundirlo si puede poner en riesgo a agentes u operaciones.",
+   "referencia": "Art. 36.23 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículo 36.23 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana, y Sentencia del Tribunal Constitucional 172/2020",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s02-entrar-casa-sin-orden",
+   "pregunta": "¿Puede la policía entrar en tu casa sin orden de un juez?",
+   "clave": "sin orden de un juez",
+   "veredicto": "SÍ",
+   "razon": "Si hay flagrante delito, no hace falta ni tu permiso ni resolución judicial.",
+   "referencia": "Art. 18.2 · Constitución",
+   "ley_larga": "Artículo 18.2 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s03-detener-sin-ser-policia",
+   "pregunta": "¿Puede detenerte alguien que no es policía?",
+   "clave": "no es policía",
+   "veredicto": "SÍ",
+   "razon": "En flagrante delito puede cualquiera; si el delito es leve, solo por excepción.",
+   "referencia": "Arts. 490 y 495 · Ley de Enjuiciamiento Criminal",
+   "ley_larga": "Artículos 490 y 495 de la Ley de Enjuiciamiento Criminal",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s04-policia-fuera-de-servicio",
+   "pregunta": "¿Puede detenerte un policía en su día libre?",
+   "clave": "en su día libre",
+   "veredicto": "SÍ",
+   "razon": "Debe intervenir siempre, en cualquier tiempo y lugar, esté o no de servicio.",
+   "referencia": "Art. 5.4 · Ley de Fuerzas y Cuerpos de Seguridad",
+   "ley_larga": "Artículo 5.4 de la Ley Orgánica 2/1986, de Fuerzas y Cuerpos de Seguridad",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s05-negarse-a-soplar",
+   "pregunta": "¿Es delito negarte a soplar en un control?",
+   "clave": "negarte a soplar",
+   "veredicto": "SÍ",
+   "razon": "Prisión de 6 meses a 1 año y sin carné más de 1 año y hasta 4.",
+   "referencia": "Art. 383 · Código Penal",
+   "ley_larga": "Artículo 383 del Código Penal",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s06-nino-de-13",
+   "pregunta": "¿Puede ser condenado un niño de 13 años que comete un delito?",
+   "clave": "un niño de 13 años",
+   "veredicto": "NO",
+   "razon": "Por debajo de 14 años no hay responsabilidad penal: se aplican las normas de protección de menores.",
+   "referencia": "Art. 3 · Ley de responsabilidad penal de los menores",
+   "ley_larga": "Artículo 3 de la Ley Orgánica 5/2000, reguladora de la responsabilidad penal de los menores",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s07-rey-juzgado",
+   "pregunta": "¿Se puede juzgar al Rey?",
+   "clave": "juzgar al Rey",
+   "veredicto": "NO",
+   "razon": "La persona del Rey es inviolable y no está sujeta a responsabilidad.",
+   "referencia": "Art. 56.3 · Constitución",
+   "ley_larga": "Artículo 56.3 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s08-extradicion-delito-politico",
+   "pregunta": "¿Te pueden extraditar por un delito político?",
+   "clave": "delito político",
+   "veredicto": "NO",
+   "razon": "Los delitos políticos quedan excluidos de la extradición. El terrorismo no cuenta como tal.",
+   "referencia": "Art. 13.3 · Constitución",
+   "ley_larga": "Artículo 13.3 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s09-policia-huelga",
+   "pregunta": "¿Puede un policía hacer huelga?",
+   "clave": "hacer huelga",
+   "veredicto": "NUNCA",
+   "razon": "Ni huelga, ni acciones que la sustituyan o concertadas para alterar el servicio.",
+   "referencia": "Art. 6.8 · Ley de Fuerzas y Cuerpos de Seguridad",
+   "ley_larga": "Artículo 6.8 de la Ley Orgánica 2/1986, de Fuerzas y Cuerpos de Seguridad",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s10-mas-de-seis-horas-identificar",
+   "pregunta": "¿Pueden tenerte todo el día en comisaría solo para identificarte?",
+   "clave": "todo el día",
+   "veredicto": "NO",
+   "razon": "Solo el tiempo estrictamente necesario, que en ningún caso podrá superar las seis horas.",
+   "referencia": "Art. 16.2 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículo 16.2 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s11-obligado-declarar",
+   "pregunta": "¿Estás obligado a declarar si te detienen?",
+   "clave": "obligado a declarar",
+   "veredicto": "NO",
+   "razon": "La Constitución lo dice claro: no puedes ser obligado a declarar.",
+   "referencia": "Art. 17.3 · Constitución",
+   "ley_larga": "Artículo 17.3 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "s12-pena-de-muerte",
+   "pregunta": "¿Dice la Constitución que la pena de muerte está abolida del todo?",
+   "clave": "pena de muerte",
+   "veredicto": "NO",
+   "razon": "La salva para la guerra, pero una ley de 1995 la abolió también en ese caso.",
+   "referencia": "Art. 15 · Constitución",
+   "ley_larga": "Artículo 15 de la Constitución Española y Ley Orgánica 11/1995",
+   "revisado": "2026-12-30"
+  }
+ ],
+ "ruleta": [
+  {
+   "id": "r01-detencion-72",
+   "pregunta": "¿Qué plazo máximo de detención preventiva fija la Constitución?",
+   "clave": "plazo máximo",
+   "opciones": [
+    "24 HORAS",
+    "48 HORAS",
+    "72 HORAS",
+    "96 HORAS"
+   ],
+   "correcta": 2,
+   "razon": "72 horas. En terrorismo, el juez puede prorrogarlo 48 horas más.",
+   "referencia": "Art. 17.2 · Constitución",
+   "ley_larga": "Artículo 17.2 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r02-identificacion-6",
+   "pregunta": "¿Cuántas horas pueden retenerte solo para identificarte?",
+   "clave": "solo para identificarte",
+   "opciones": [
+    "2 HORAS",
+    "6 HORAS",
+    "12 HORAS",
+    "24 HORAS"
+   ],
+   "correcta": 1,
+   "razon": "El tiempo estrictamente necesario y nunca más de seis horas.",
+   "referencia": "Art. 16.2 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículo 16.2 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r03-alcohol-delito",
+   "pregunta": "¿Qué tasa en aire marca el Código Penal como delito en todo caso?",
+   "clave": "delito en todo caso",
+   "opciones": [
+    "0,15 mg/l",
+    "0,25 mg/l",
+    "0,40 mg/l",
+    "0,60 mg/l"
+   ],
+   "correcta": 3,
+   "razon": "Más de 0,60 mg/l es delito siempre; con menos, si conduces bajo su efecto.",
+   "referencia": "Art. 379.2 · Código Penal",
+   "ley_larga": "Artículo 379.2 del Código Penal",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r04-diputados-maximo",
+   "pregunta": "¿Cuántos diputados puede tener como máximo el Congreso?",
+   "clave": "como máximo",
+   "opciones": [
+    "300",
+    "350",
+    "400",
+    "450"
+   ],
+   "correcta": 2,
+   "razon": "Hoy son 350, pero la Constitución dice: mínimo 300 y máximo 400.",
+   "referencia": "Art. 68.1 · Constitución",
+   "ley_larga": "Artículo 68.1 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r05-multa-muy-grave",
+   "pregunta": "¿Cuál es la multa máxima por una infracción muy grave de seguridad ciudadana?",
+   "clave": "multa máxima",
+   "opciones": [
+    "30.000 €",
+    "100.000 €",
+    "300.000 €",
+    "600.000 €"
+   ],
+   "correcta": 3,
+   "razon": "Las infracciones muy graves se multan con 30.001 a 600.000 euros.",
+   "referencia": "Art. 39.1 · Ley de Seguridad Ciudadana",
+   "ley_larga": "Artículo 39.1 de la Ley Orgánica 4/2015, de protección de la seguridad ciudadana",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r06-firmas-iniciativa-popular",
+   "pregunta": "¿Cuántas firmas exige la iniciativa legislativa popular?",
+   "clave": "firmas",
+   "opciones": [
+    "100.000",
+    "250.000",
+    "500.000",
+    "1.000.000"
+   ],
+   "correcta": 2,
+   "razon": "La iniciativa legislativa popular exige no menos de 500.000 firmas acreditadas.",
+   "referencia": "Art. 87.3 · Constitución",
+   "ley_larga": "Artículo 87.3 de la Constitución Española",
+   "revisado": "2026-12-30"
+  },
+  {
+   "id": "r07-dni-obligatorio",
+   "pregunta": "¿A qué edad es obligatorio tener el DNI?",
+   "clave": "obligatorio",
+   "opciones": [
+    "12 AÑOS",
+    "14 AÑOS",
+    "16 AÑOS",
+    "18 AÑOS"
+   ],
+   "correcta": 1,
+   "razon": "Es obligatorio para los mayores de catorce años residentes en España.",
+   "referencia": "Art. 4.2 · Real Decreto 255/2025",
+   "ley_larga": "Artículo 4.2 del Real Decreto 255/2025, por el que se regula el Documento Nacional de Identidad",
+   "revisado": "2026-12-30"
+  }
+ ]
+}

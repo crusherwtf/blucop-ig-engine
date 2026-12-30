@@ -64,7 +64,7 @@ export const htmlFinal = ({ titular, cta }) => `<div class="final anim" id="fina
     <img src="${LOGO}">
     <h1>${titular}</h1>
     <div class="cta">${cta}</div>
-    <div class="dato">60.070 preguntas reales, temario y psicos<br>en <strong style="color:#7CB1FF">blucop.es</strong> · link en la bio</div>
+    <div class="dato">+45.000 preguntas reales, temario y psicos<br>en <strong style="color:#7CB1FF">blucop.es</strong> · link en la bio</div>
     <div class="prueba"><span>🎁</span><span>${ofertaActual().reel}</span></div>
   </div>`;
 
