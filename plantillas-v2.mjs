@@ -87,9 +87,9 @@ export function reelSiNo(d, tl, { clave = d.clave ?? null } = {}) {
   #cuenta { position:absolute; left:440px; top:1010px; width:200px; height:200px; border-radius:50%; background:${COLORES.noche}; color:${COLORES.amarillo};
     display:flex; align-items:center; justify-content:center; font-size:130px; border:10px solid #fff; opacity:0; }
   #pista { position:absolute; left:0; right:0; top:1300px; text-align:center; font-size:46px; opacity:0; }
-  #vered { position:absolute; left:40px; right:40px; top:900px; height:330px; display:flex; align-items:center; justify-content:center; text-align:center;
+  #vered { position:absolute; left:40px; right:40px; top:935px; height:330px; display:flex; align-items:center; justify-content:center; text-align:center;
     font-size:330px; line-height:.9; letter-spacing:-12px; opacity:0; text-shadow:0 12px 0 rgba(0,0,0,.18); white-space:nowrap; }
-  #razon { position:absolute; left:64px; right:64px; top:1250px; text-align:center; font-size:54px; line-height:1.16; letter-spacing:-1px; opacity:0; }
+  #razon { position:absolute; left:64px; right:64px; top:1275px; text-align:center; font-size:54px; line-height:1.16; letter-spacing:-1px; opacity:0; }
   #ref { position:absolute; left:0; right:0; top:1440px; text-align:center; font-size:34px; font-weight:600; opacity:0; }
   #ref span { display:inline-block; padding:14px 28px; border-radius:999px; background:rgba(11,15,26,.9); }
   #blu1 { left:395px; top:1390px; width:290px; } #blu2 { left:390px; top:1560px; width:300px; opacity:0; }
@@ -111,6 +111,7 @@ export function reelSiNo(d, tl, { clave = d.clave ?? null } = {}) {
   const TL = ${JSON.stringify(tl)}, BIN = ${binario}, GANA = '${gana}';
   ajustar($('q'), 150, 68);
   { const v = $('vered'); for (let s = 330; s >= 110; s -= 10) { v.style.fontSize = s + 'px'; v.style.letterSpacing = (-s / 28) + 'px'; if (v.scrollWidth <= v.clientWidth + 2) break; } }
+  { const y = $('razon').offsetTop + $('razon').offsetHeight + 28; $('ref').style.top = y + 'px'; $('pie').style.top = y + 'px'; }
   window.__setT = t => {
     const rev = t >= TL.tRev, kRev = p(t, TL.tRev, 0.42);
     const tx = temblor(t, TL.tRev, 0.5, 16);
@@ -185,6 +186,7 @@ export function reelRuleta(r, tl) {
   const total = Math.ceil(giro + frenada), desfase = ((OK - total) % OPS.length + OPS.length) % OPS.length;
   const pasoEn = t => { if (t <= TL.tRuleta) return 0; if (t <= TL.tFreno) return (t - TL.tRuleta) * TL.vel;
     const k = p(t, TL.tFreno, TL.tRev - TL.tFreno); return giro + (total - giro) * (1 - Math.pow(1 - k, 2)); };
+  { const y = $('razon').offsetTop + $('razon').offsetHeight + 28; $('ref').style.top = y + 'px'; $('pie').style.top = y + 'px'; }
   window.__setT = t => {
     const rev = t >= TL.tRev, kRev = p(t, TL.tRev, 0.42);
     const tx = temblor(t, TL.tRev, 0.5, 16);
