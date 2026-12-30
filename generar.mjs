@@ -27,6 +27,8 @@ import { reelPregunta, lineaDeTiempo, textoVozPregunta, textoVozExplicacion, RE_
   reelConcepto, lineaDeTiempoConcepto, reelQueEs, lineaDeTiempoQueEs, reelDuda, lineaDeTiempoDuda, reelDentro, lineaDeTiempoDentro } from './plantillas-reel.mjs';
 import { DUELOS } from './duelos.mjs';
 import { reelSiNo, lineaDeTiempoSiNo, reelRuleta, lineaDeTiempoRuleta } from './plantillas-v2.mjs';
+import { reelTest, lineaDeTiempoTest, reelVF, lineaDeTiempoVF, reelDuelo2, lineaDeTiempoDuelo2, reelDato2, lineaDeTiempoDato2,
+  reelConcepto2, lineaDeTiempoConcepto2, reelDentro2, lineaDeTiempoDentro2 } from './plantillas-v2b.mjs';
 // Banco de «El concepto del día»: citas LITERALES de ley_articulos (BOE), validadas con
 // `node validar-conceptos.mjs` antes de entrar en el repo.
 const CONCEPTOS = JSON.parse(readFileSync(new URL('./conceptos.json', import.meta.url), 'utf8'));
@@ -81,6 +83,11 @@ import { enCampania, tipoMediodiaCampania, diasParaExamen, datoDelDia, lineaCuen
 const TIPO_POR_DIA = { 1: 'reel_sino', 2: 'reel_ruleta', 3: 'reel_sino', 4: 'reel_duda', 5: 'reel_ruleta', 6: 'reel_sino', 0: 'reel_dentro' };
 // Los días v2 no los cambia el radar: aún no los conoce y los sustituiría por un tipo antiguo.
 const TIPOS_V2 = ['reel_sino', 'reel_ruleta'];
+// Segunda tanda de plantillas v2 (plantillas-v2b.mjs): los formatos de siempre con el diseño nuevo.
+// Solo salen así los tipos apuntados en V2_EN_VIVO (o todos con IG_V2=1, que es como se montan las
+// muestras). Quitar un tipo de la lista lo devuelve al diseño antiguo, que sigue entero más abajo.
+const V2_EN_VIVO = ['reel', 'reel_trampa', 'reel_psico', 'reel_que_es', 'reel_numero', 'reel_duelo', 'reel_dato', 'reel_concepto', 'reel_duda', 'reel_dentro'];   // visto bueno del usuario: 30-dic-2026
+const esV2 = t => process.env.IG_V2 === '1' || V2_EN_VIVO.includes(t);
 
 // Los tipos antiguos (sabias, psico, esquema, concepto, tres_claves, motivacion, reto…)
 // siguen existiendo y se pueden forzar a mano (`node generar.mjs sabias`), pero ya no
@@ -217,7 +224,7 @@ const dir = asegurarDir(path.join(RAIZ, 'cola', process.env.IG_CARPETA || `${fec
 const SQL_TRAMPA = `p.enunciado ~ '\\m(NO|EXCEPTO|excepto|salvo|incorrecta|falsa|NUNCA|nunca|SIEMPRE|siempre)\\M'`;
 
 async function traerPregunta({ dificil = false, maxEnunciado = 200, maxOpcion = 90, trampa = false, n = 1, excluir = [] } = {}) {
-  const fuera = [...estado.usadas_preguntas, ...excluir];
+  const fuera = process.env.IG_REPETIR ? [] : [...estado.usadas_preguntas, ...excluir];   // IG_REPETIR=1: solo para montar muestras
   const usadas = fuera.length ? `and p.id not in (${fuera.map(id => `'${id}'`).join(',')})` : '';
   const filtro = dificil
     ? `and p.dificultad = 'dificil'`
@@ -611,6 +618,23 @@ function montarCaption(gancho, extra = '') {
   ].filter(Boolean).join('\n\n');
 }
 
+// ── Ayudas de las plantillas v2 (sin voz: golpes de sonido y música más alta) ──
+const cuentaAtrasV2 = (t0, paso) => [0, 1, 2].map(i => ({ fichero: audio('tap.mp3'), t: t0 + i * paso, volumen: 0.9 }));
+const revelacionV2 = (t) => [{ fichero: audio('boom.mp3'), t, volumen: 0.8 }, { fichero: audio('correct_answer.mp3'), t: t + 0.05, volumen: 0.6 }];
+const golpesOpciones = (tl, n) => Array.from({ length: n }, (_, i) => ({ fichero: audio('pop.mp3'), t: tl.tOps + i * tl.pasoOp, volumen: 0.5 }));
+// En el pie de foto las normas van con su nombre, no con siglas.
+const sinSiglas = (x) => x.replace(/\bLECrim\b/g, 'Ley de Enjuiciamiento Criminal').replace(/\bTFUE\b/g, 'Tratado de Funcionamiento de la Unión Europea')
+  .replace(/\bTUE\b/g, 'Tratado de la Unión Europea').replace(/\bCE\b/g, 'de la Constitución').replace(/\bCP\b/g, 'del Código Penal').replace(/\bLO\b/g, 'Ley Orgánica');
+async function renderV2(html, tl, pistas = [], { golpeInicial = true } = {}) {
+  const frames = await capturarFotogramas(html, { duracion: tl.duracion, fps: 30, dir });
+  const musica = (estado.reel_idx ?? 0) % 2 === 0
+    ? { fichero: audio('musica-launch.mp3'), desde: 8.4, volumen: 0.22 }
+    : { fichero: audio('musica-tap.mp3'), desde: 14.32, volumen: 0.22 };
+  estado.reel_idx = (estado.reel_idx ?? 0) + 1;
+  montarReel({ dirFrames: frames, fps: 30, duracion: tl.duracion, salida: path.join(dir, 'reel.mp4'), musica,
+    pistas: [...(golpeInicial ? [{ fichero: audio('boom.mp3'), t: 0, volumen: 0.6 }] : []), ...pistas] });
+}
+
 // ── Tipos ──────────────────────────────────────────────────────────────────
 const plazas = await plazasFundador();
 const hashtagsAzar = hashtagsDelDia(rng);   // se calcula siempre para no mover la secuencia del rng
@@ -676,6 +700,131 @@ if (tipo === 'pregunta' || tipo === 'pregunta_dificil') {
     ['1-reto.jpg', CIERRE]);
   guardarMeta({ formato: 'carrusel', slides: conCierre(['1-reto.jpg']),
     caption: montarCaption(elegir(GANCHOS.reto, rng)) + '\n\n' + bloqueFinal });
+
+} else if (esV2(tipo) && ['reel', 'reel_trampa', 'reel_psico'].includes(tipo)) {
+  // v2 · PREGUNTA DE EXAMEN: mismas preguntas del banco, más cortas para que quepan en letra grande.
+  const esPsico = tipo === 'reel_psico';
+  const p = esPsico ? await traerPsicoTexto() : await traerPregunta(tipo === 'reel_trampa' ? { maxEnunciado: 175, maxOpcion: 80, trampa: true } : { maxEnunciado: 130, maxOpcion: 60 });
+  if (tipo === 'reel_trampa' && !RE_TRAMPA.test(p.enunciado)) throw new Error('La pregunta trampa no contiene palabra trampa');
+  const tl = lineaDeTiempoTest(p);
+  const opciones = esPsico ? { chip: '🧩 PSICOTÉCNICO', fondo: '#7C5CFF', serie: p.serie ?? null }
+    : tipo === 'reel_trampa' ? { chip: '⚠️ OJO: TIENE TRAMPA', fondo: '#0B0F1A', clave: RE_TRAMPA.exec(p.enunciado)?.[0] ?? null }
+    : { chip: p.anio_examen ? `EXAMEN OFICIAL ${p.anio_examen}` : 'EXAMEN OFICIAL' };
+  await renderV2(reelTest(p, tl, opciones), tl, [...golpesOpciones(tl, p.opciones.length), ...cuentaAtrasV2(tl.tRev - 3, 1), ...revelacionV2(tl.tRev)]);
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000), v2: true,
+    respuesta_correcta: 'ABCD'[p.opciones.findIndex(o => o.correcta)] ?? null, con_voz: false, anio_examen: p.anio_examen ?? null, bloque: p.bloque ?? null,
+    caption: montarCaption(elegir(GANCHOS[tipo], rng), p.anio_examen && !esPsico ? `📅 Examen oficial ${p.anio_examen}${p.tema_numero ? ` · Tema ${p.tema_numero}` : ''}.` : '') + '\n\n' + bloqueFinal });
+
+} else if (esV2(tipo) && tipo === 'reel_numero') {
+  // v2 · ¿VERDADERO O FALSO?
+  const p = await traerPreguntaNumero();
+  const tl = lineaDeTiempoVF(p);
+  const ref = p.anio_examen ? `Examen oficial ${p.anio_examen}${p.tema_numero ? ` · Tema ${p.tema_numero}` : ''}` : (p.tema_numero ? `Tema ${p.tema_numero} del temario` : '');
+  await renderV2(reelVF(p, tl, { heroe: p.heroe, esVerdadero: p.esVerdadero, correctaTxt: p.correctaTxt, ref }), tl,
+    [...cuentaAtrasV2(tl.tCuenta, tl.paso), ...revelacionV2(tl.tRev), { fichero: audio('pop.mp3'), t: tl.tRazon, volumen: 0.6 }]);
+  const gancho = elegir(GANCHOS.reel_numero, rng).replaceAll('{heroe}', p.heroe);
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000), v2: true,
+    es_verdadero: p.esVerdadero, heroe: p.heroe, respuesta_correcta: p.correctaTxt, con_voz: false, tema: p.tema_numero ?? null, anio_examen: p.anio_examen ?? null,
+    caption: montarCaption(gancho, p.anio_examen ? `📅 Examen oficial ${p.anio_examen}${p.tema_numero ? ` · Tema ${p.tema_numero}` : ''}.` : (p.tema_numero ? `📚 Tema ${p.tema_numero}.` : '')) + '\n\n' + bloqueFinal });
+
+} else if (esV2(tipo) && tipo === 'reel_duelo') {
+  // v2 · NO LO CONFUNDAS
+  let libres = DUELOS.filter(x => !(estado.usados_duelos ?? []).includes(x.id));
+  if (!libres.length) { estado.usados_duelos = []; libres = [...DUELOS]; }
+  const d = DUELOS.find(x => x.id === process.env.IG_DUELO_ID) ?? elegir(libres, rng);
+  estado.usados_duelos = [...(estado.usados_duelos ?? []), d.id];
+  const swap = rng() < 0.5;
+  const tl = lineaDeTiempoDuelo2();
+  await renderV2(reelDuelo2(d, tl, { swap }), tl, [{ fichero: audio('boom.mp3'), t: 0.25, volumen: 0.6 }, { fichero: audio('whoosh.mp3'), t: tl.tCarta - 0.1, volumen: 0.5 },
+    ...cuentaAtrasV2(tl.tCuenta, tl.paso), ...revelacionV2(tl.tRev), { fichero: audio('whoosh.mp3'), t: tl.tChuleta - 0.05, volumen: 0.5 },
+    { fichero: audio('pop.mp3'), t: tl.tChuleta + 0.3, volumen: 0.7 }, { fichero: audio('pop.mp3'), t: tl.tChuleta + 0.48, volumen: 0.7 }]);
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000), v2: true,
+    respuesta_correcta: (d.quiz.respuesta === 'a') === !swap ? 'A' : 'B', con_voz: false, duelo: d.id, tema: d.tema, izquierda: swap ? 'b' : 'a',
+    caption: montarCaption(elegir(GANCHOS.reel_duelo, rng), `🧠 Tema ${d.tema} · ${sinSiglas(d.norma)}`) + '\n\n' + bloqueFinal });
+
+} else if (esV2(tipo) && tipo === 'reel_dato') {
+  // v2 · EL DATO (misma rotación y mismas cuentas que el antiguo)
+  const modos = DATOS_OPOSICION.length ? [...MODOS_DATOS, 'publico'] : MODOS_DATOS;
+  const modo = (modos.includes(process.env.IG_DATO_MODO) && process.env.IG_DATO_MODO) || modos[(estado.datos_idx ?? 0) % modos.length];
+  estado.datos_idx = (estado.datos_idx ?? 0) + 1;
+  let base, publico = null;
+  if (modo === 'publico') {
+    const i = (estado.datos_publico_idx ?? 0) % DATOS_OPOSICION.length;
+    publico = DATOS_OPOSICION[i]; estado.datos_publico_idx = i + 1; base = { modo, anios: [] };
+  } else base = await traerDatos(modo);
+  const dato = prepararDato(base, publico);
+  const tl = lineaDeTiempoDato2({ nApoyo: Math.min(3, dato.apoyo.length) });
+  await renderV2(reelDato2(dato, tl), tl, [...Array.from({ length: 4 }, (_, k) => ({ fichero: audio('tap.mp3'), t: 0.1 + k * 0.2, volumen: 0.4 })),
+    { fichero: audio('boom.mp3'), t: tl.roll, volumen: 0.7 }, ...tl.tApoyo.map(t => ({ fichero: audio('pop.mp3'), t, volumen: 0.8 })),
+    { fichero: audio('whoosh.mp3'), t: tl.tPista - 0.1, volumen: 0.5 }], { golpeInicial: false });
+  let extra;
+  if (publico) extra = `📊 ${publico.titular} (Fuente: ${publico.fuente}).`;
+  else if (modo === 'tema') extra = `📊 Tema ${base.tema} · ${base.titulo}: ${base.totalTema} preguntas en ${base.porAnio.length} exámenes oficiales (${base.posicion}º de ${base.nTemas}).`;
+  else extra = `📊 ${base.total} preguntas oficiales (${Math.min(...base.anios)}-${Math.max(...base.anios)}) contadas tema a tema. ${modo === 'mas' ? 'Los que más caen' : 'Los que menos caen'}: ${base.ranking.slice(0, 3).map(r => `Tema ${r.tema} (${r.n})`).join(' · ')}.`;
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000), v2: true, con_voz: false, modo,
+    cifra: dato.cifra, tema: base.tema ?? null, ranking: base.ranking ?? null,
+    caption: montarCaption(elegir(GANCHOS.reel_dato, rng), extra) + '\n\n' + bloqueFinal });
+
+} else if (esV2(tipo) && tipo === 'reel_concepto') {
+  // v2 · EL CONCEPTO DEL DÍA
+  let libres = CONCEPTOS.filter(x => !(estado.usados_conceptos_dia ?? []).includes(x.id));
+  if (!libres.length) { estado.usados_conceptos_dia = []; libres = [...CONCEPTOS]; }
+  const c = CONCEPTOS.find(x => x.id === process.env.IG_CONCEPTO_ID) ?? libres[0];
+  if (!process.env.IG_CONCEPTO_ID || process.env.IG_RADAR_ELIGIO) estado.usados_conceptos_dia = [...(estado.usados_conceptos_dia ?? []), c.id];
+  const tl = lineaDeTiempoConcepto2(c);
+  await renderV2(reelConcepto2(c, tl), tl, [{ fichero: audio('pop.mp3'), t: tl.tCita, volumen: 0.7 }, { fichero: audio('whoosh.mp3'), t: tl.tSub, volumen: 0.5 },
+    { fichero: audio('pop.mp3'), t: tl.tPie, volumen: 0.7 }]);
+  const caption = [`🧠 El concepto del día: ${c.titular}`, `«${c.cita}»\n— ${c.ley_larga}`, c.contexto, `💬 ${c.pregunta}`,
+    `📚 Lo tienes en BluCop, en el bloque de ${c.bloque}.`, bloqueFinal].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000), v2: true, con_voz: false,
+    concepto: c.id, ley: c.ley_id, articulo: c.articulo_num, caption });
+
+} else if (esV2(tipo) && tipo === 'reel_que_es') {
+  // v2 · ¿SABRÍAS DECIR QUÉ…? (la pregunta de examen con la ilustración del Laboratorio encima)
+  let libres = QUE_ES.filter(x => !(estado.usados_que_es ?? []).includes(x.id));
+  if (!libres.length) { estado.usados_que_es = []; libres = [...QUE_ES]; }
+  const q = QUE_ES.find(x => x.id === process.env.IG_QUE_ES_ID) ?? libres[0];
+  if (!process.env.IG_QUE_ES_ID || process.env.IG_RADAR_ELIGIO) estado.usados_que_es = [...(estado.usados_que_es ?? []), q.id];
+  const res = await fetch(q.imagen);
+  if (!res.ok) throw new Error(`imagen ${q.imagen}: ${res.status}`);
+  const img = 'data:image/webp;base64,' + Buffer.from(await res.arrayBuffer()).toString('base64');
+  const p = { enunciado: q.pregunta, opciones: q.opciones.map((t, i) => ({ texto: t, correcta: i === q.correcta })) };
+  const tl = lineaDeTiempoTest({ ...p, enunciado: q.pregunta + q.pista }, { extra: q.revelacion });
+  await renderV2(reelTest(p, tl, { chip: q.kicker, fondo: '#0EA5A3', imagen: img, pista: q.pista, extra: q.revelacion }), tl,
+    [...golpesOpciones(tl, 3), ...cuentaAtrasV2(tl.tRev - 3, 1), ...revelacionV2(tl.tRev)]);
+  const caption = [q.titular, ...(q.titular.includes(q.pista.replace(/[«»]/g, '')) ? [] : [`🔎 ${q.pista}`]),
+    '💬 Comenta tu letra (A, B o C) y mándaselo a quien esté opositando contigo.',
+    `📚 Esta y más, ilustradas, en el Laboratorio de BluCop (${q.kicker.split(' · ')[0].toLowerCase().replace('tema', 'Tema')}).`, bloqueFinal].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000), v2: true,
+    con_voz: false, que_es: q.id, serie: q.serie, respuesta_correcta: 'ABC'[q.correcta], caption });
+
+} else if (esV2(tipo) && tipo === 'reel_duda') {
+  // v2 · LA DUDA DEL OPOSITOR: la plantilla de «¿Sí o no?» con el banco de dudas (dudas.json).
+  let libres = DUDAS.filter(x => !(estado.usadas_dudas ?? []).includes(x.id));
+  if (!libres.length) { estado.usadas_dudas = []; libres = [...DUDAS]; }
+  const d = DUDAS.find(x => x.id === process.env.IG_DUDA_ID) ?? libres[0];
+  if (!process.env.IG_DUDA_ID || process.env.IG_RADAR_ELIGIO) estado.usadas_dudas = [...(estado.usadas_dudas ?? []), d.id];
+  const tl = lineaDeTiempoSiNo();
+  await renderV2(reelSiNo(d, tl, { chip: '🤔 LA DUDA DEL OPOSITOR' }), tl,
+    [...cuentaAtrasV2(tl.tCuenta, tl.paso), ...revelacionV2(tl.tRev), { fichero: audio('pop.mp3'), t: tl.tRazon, volumen: 0.6 }]);
+  const caption = [d.pregunta, `Respuesta corta: ${d.veredicto.toLowerCase().replace(/…$/, '…')}`, d.explicacion, `📖 ${d.ley_larga}.`,
+    '💬 ¿Tienes otra duda sobre la policía o la oposición? Déjala en comentarios y la respondemos en otro vídeo.', bloqueFinal].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000), v2: true,
+    con_voz: false, duda: d.id, ley: d.ley_id, articulo: d.articulo_num, caption });
+
+} else if (esV2(tipo) && tipo === 'reel_dentro') {
+  // v2 · LA POLICÍA POR DENTRO
+  let libres = DENTRO.filter(x => !(estado.usados_dentro ?? []).includes(x.id));
+  if (!libres.length) { estado.usados_dentro = []; libres = [...DENTRO]; }
+  const u = DENTRO.find(x => x.id === process.env.IG_DENTRO_ID) ?? libres[0];
+  if (!process.env.IG_DENTRO_ID || process.env.IG_RADAR_ELIGIO) estado.usados_dentro = [...(estado.usados_dentro ?? []), u.id];
+  const img = 'data:image/webp;base64,' + readFileSync(path.join(RAIZ, 'marca', 'policia-dentro', `${u.id}.webp`)).toString('base64');
+  const tl = lineaDeTiempoDentro2();
+  await renderV2(reelDentro2({ ...u, img }, tl), tl, [{ fichero: audio('boom.mp3'), t: tl.tUnidad, volumen: 0.8 },
+    ...tl.tDatos.map(t => ({ fichero: audio('pop.mp3'), t, volumen: 0.8 })), { fichero: audio('whoosh.mp3'), t: tl.tPie, volumen: 0.4 }]);
+  const caption = [`${u.gancho} 👮`, u.explicacion, u.datos.map((x, k) => `${k + 1}️⃣ ${x}`).join('\n'), `📖 ${u.ley_larga}.`,
+    '💬 ¿Qué unidad quieres que te enseñemos la próxima vez? Dínoslo en comentarios.', bloqueFinal].join('\n\n');
+  guardarMeta({ formato: 'reel', video: 'reel.mp4', duracion: tl.duracion, portada_ms: Math.round(tl.tPortada * 1000), v2: true, con_voz: false, dentro: u.id, caption });
 
 } else if (tipo === 'reel' || tipo === 'reel_trampa' || tipo === 'reel_psico') {
   // Reel ANIMADO (desde 2026-10-08): la pregunta entra con barrido, las opciones una a una,

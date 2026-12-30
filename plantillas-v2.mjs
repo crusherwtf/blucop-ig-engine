@@ -58,6 +58,7 @@ const resaltar = (texto, clave) => {
   return escaparHtml(texto.slice(0, i)) + `<b>${escaparHtml(texto.slice(i, i + clave.length))}</b>` + escaparHtml(texto.slice(i + clave.length));
 };
 
+export { CSS as CSS_V2, JS as JS_V2, LOGO, blu, resaltar, fraseCorta };
 const colorDe = (veredicto) => (/^S[IÍ]/i.test(veredicto) ? COLORES.verde : /^(NO|NUNCA)/i.test(veredicto) ? COLORES.rojo : COLORES.ambar);
 const fraseCorta = (texto, max = 84) => {
   const partes = texto.split(/(?<=[.!?])\s+/).filter(x => x.replace(/\W/g, '').length > 3);
@@ -73,7 +74,7 @@ export function lineaDeTiempoSiNo() {
   return { tBotones: 0.35, tCuenta: 1.3, paso: 0.85, tRev: 3.85, tRazon: 4.55, tRef: 5.1, tPie: 7.6, duracion: 10, tPortada: 0.6 };
 }
 
-export function reelSiNo(d, tl, { clave = d.clave ?? null } = {}) {
+export function reelSiNo(d, tl, { clave = d.clave ?? null, chip = '¿SÍ O NO?', razon = null } = {}) {
   const color = colorDe(d.veredicto);
   const binario = /^(S[IÍ]|NO|NUNCA)/i.test(d.veredicto);
   const gana = /^S[IÍ]/i.test(d.veredicto) ? 'bs' : 'bn';
@@ -95,23 +96,24 @@ export function reelSiNo(d, tl, { clave = d.clave ?? null } = {}) {
   #blu1 { left:395px; top:1390px; width:290px; } #blu2 { left:390px; top:1560px; width:300px; opacity:0; }
 </style></head><body>
   <div id="fondo"><div class="rayo" style="top:520px"></div><div class="rayo" style="top:1340px"></div><div id="onda"></div></div>
-  <div class="chip" id="chip">¿SÍ O NO?</div>
+  <div class="chip" id="chip">${escaparHtml(chip)}</div>
   <div class="marca"><img src="${LOGO}">@blucop_app</div>
   <div id="q"><div>${resaltar(d.pregunta, clave)}</div></div>
   ${binario ? `<div class="bot" id="bs"><small>A</small>SÍ</div><div class="bot" id="bn"><small>B</small>NO</div>` : ''}
   <div id="cuenta">3</div>
   <div id="pista">${binario ? 'Comenta A o B antes de que acabe 👇' : '¿Lo sabes? Dilo antes de que acabe 👇'}</div>
   <div id="vered">${escaparHtml(d.veredicto)}</div>
-  <div id="razon">${escaparHtml(d.razon ?? fraseCorta(d.explicacion.replace(/^(S[ií]|No)\.\s+/, '')).replace(/^Y (\w)/, (m, c) => c.toUpperCase()))}</div>
+  <div id="razon">${escaparHtml(razon ?? d.razon ?? fraseCorta(d.explicacion.replace(/^(S[ií]|No)\.\s+/, '')).replace(/^Y (\w)/, (m, c) => c.toUpperCase()))}</div>
   <div id="ref"><span>📖 ${escaparHtml(d.referencia)}</span></div>
   <img class="blu" id="blu1" src="${blu('pensando')}">
   <img class="blu" id="blu2" src="${blu('ok')}">
   <div class="pie" id="pie"><span>¿Acertaste? Más cada día en <b style="color:${COLORES.amarillo}">@blucop_app</b></span></div>
 <script>${JS}
+function __montar() {
   const TL = ${JSON.stringify(tl)}, BIN = ${binario}, GANA = '${gana}';
   ajustar($('q'), 150, 68);
-  { const v = $('vered'); for (let s = 330; s >= 110; s -= 10) { v.style.fontSize = s + 'px'; v.style.letterSpacing = (-s / 28) + 'px'; if (v.scrollWidth <= v.clientWidth + 2) break; } }
-  { const y = $('razon').offsetTop + $('razon').offsetHeight + 28; $('ref').style.top = y + 'px'; $('pie').style.top = y + 'px'; }
+  { const v = $('vered'); for (let s = 330; s >= 80; s -= 10) { v.style.fontSize = s + 'px'; v.style.letterSpacing = (-s / 28) + 'px'; if (v.scrollWidth <= v.clientWidth + 2) break; } }
+  { const y = $('razon').offsetTop + $('razon').offsetHeight + 28; $('ref').style.top = y + 'px'; $('pie').style.top = y + 'px'; $('blu2').style.top = Math.max(1560, y + 96) + 'px'; }
   window.__setT = t => {
     const rev = t >= TL.tRev, kRev = p(t, TL.tRev, 0.42);
     const tx = temblor(t, TL.tRev, 0.5, 16);
@@ -135,7 +137,8 @@ export function reelSiNo(d, tl, { clave = d.clave ?? null } = {}) {
     $('pie').style.opacity = 0;
     if (t >= TL.tPie) { $('ref').style.opacity = 1 - p(t, TL.tPie, 0.3); salta($('pie'), t, TL.tPie + 0.15, 0.4, 40); }
   };
-</script></body></html>`;
+}
+__montar(); document.fonts.ready.then(__montar);</script></body></html>`;
 }
 
 // ═════════════════════════════════════════════════════════════════════════
@@ -178,6 +181,7 @@ export function reelRuleta(r, tl) {
   <img class="blu" id="blu1" src="${blu('lupa')}">
   <div class="pie" id="pie"><span>¿Lo paraste bien? Otro mañana en <b style="color:${COLORES.amarillo}">@blucop_app</b></span></div>
 <script>${JS}
+function __montar() {
   const TL = ${JSON.stringify(tl)}, OPS = ${JSON.stringify(r.opciones)}, OK = ${r.correcta};
   ajustar($('q'), 132, 80);
   { const o = $('op'); let s = 190; for (const txt of OPS) { o.textContent = txt; for (; s >= 80; s -= 6) { o.style.fontSize = s + 'px'; o.style.letterSpacing = (-s / 28) + 'px'; if (o.scrollWidth <= 780) break; } } }
@@ -205,5 +209,6 @@ export function reelRuleta(r, tl) {
     $('pie').style.opacity = 0;
     if (t >= TL.tPie) { $('ref').style.opacity = 1 - p(t, TL.tPie, 0.3); salta($('pie'), t, TL.tPie + 0.15, 0.4, 40); }
   };
-</script></body></html>`;
+}
+__montar(); document.fonts.ready.then(__montar);</script></body></html>`;
 }
